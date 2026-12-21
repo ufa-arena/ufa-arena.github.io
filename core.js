@@ -146,7 +146,7 @@ function runMove(M,f,o,inp){
     if(!f.hitThis&&inRange(f,o,m)){applyHit(M,f,o,m,f.face);f.hitThis=1}
   }
   if(m.ult&&t===a1&&f.hits>0&&inRange(f,o,{rng:110})&&o.state!=='ko')applyHit(M,f,o,{lvl:'U',dmg:m.fin,kb:9,hs:30,bs:14,launch:1},f.face);
-  if(f.hitThis&&t>=a0&&!m.ult){
+  if((f.hitThis||(!f.cpu&&t>=a0&&(f.mkey==='L'||f.mkey==='H')))&&t>=a0&&!m.ult){
     if((f.mkey==='L'||f.mkey==='H'||f.mkey==='C')&&(peek(inp,'L')||peek(inp,'S'))&&motion(f,/23?6$/)){take(inp,'L');take(inp,'S');f.taps=[];startMove(M,f,'SC');return}
     if((f.mkey==='L'||f.mkey==='H')&&f.seq.length<3){for(const k of ['L','H'])if(take(inp,k)){const sq=f.seq+k;f.seq=sq;if(sq===f.c.combo){M.st.combos[f.idx]++;startMove(M,f,'C')}else startMove(M,f,k);return}}
     if(peek(inp,'S')&&(f.meter>=100||(f.meter>=SPC&&f.mkey!=='C'&&f.mkey!=='S'))){take(inp,'S');startMove(M,f,f.meter>=100?'U':'S');return}
