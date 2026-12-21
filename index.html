@@ -66,7 +66,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .bio{font-size:11px;line-height:1.35;color:#d9cbbd;min-height:30px;text-align:center;padding:0 40px}
 /* pad */
 #pad{position:absolute;inset:0;pointer-events:none}
-#joyZone{position:absolute;left:0;bottom:0;width:46%;height:72%;pointer-events:auto;touch-action:none}
+#joyZone{position:absolute;left:0;bottom:0;width:50%;height:84%;pointer-events:auto;touch-action:none}
 #joy{position:absolute;left:44px;bottom:26px;width:140px;height:140px;transform:scale(var(--bs,1));transform-origin:center;opacity:.75;transition:opacity .2s}
 #joy.act{opacity:1}
 #joy svg{width:100%;height:100%}
@@ -76,6 +76,9 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .gb svg{width:52%;height:52%}
 .gb small{position:absolute;bottom:-15px;font-size:8.5px;font-weight:800;letter-spacing:.8px;color:rgba(232,246,255,.85);text-shadow:0 1px 2px #000;white-space:nowrap}
 .gb.on{transform:scale(.9);filter:brightness(1.35)}
+.gb.pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:3px solid rgba(160,230,255,.9);animation:gbp .35s ease-out forwards;pointer-events:none}
+@keyframes gbp{from{transform:scale(.9);opacity:1}to{transform:scale(1.45);opacity:0}}
+.gb.done{box-shadow:0 0 0 3px rgba(10,16,24,.55),0 0 22px #ffd86a!important;border-color:#ffd86a!important}
 .gb .cd{position:absolute;inset:-1px;border-radius:50%;pointer-events:none;background:conic-gradient(rgba(0,0,0,.55) calc(var(--cd,0)*1turn),transparent 0)}
 #bA{width:96px;height:96px;right:14px;bottom:16px;border-width:3px;border-color:rgba(190,235,255,.9);background:radial-gradient(circle at 50% 35%,rgba(80,110,135,.95),rgba(16,26,38,.96));color:#cfeeff}
 #bA svg{width:62%;height:62%}
@@ -326,7 +329,7 @@ const IN={l:0,r:0,u:0,d:0,b:0,buf:{}};
 let TOUCH=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
 addEventListener('touchstart',()=>{if(!TOUCH){TOUCH=true;$('pad').classList.remove('nopad')}},{passive:true});
 function applyBsize(){document.documentElement.style.setProperty('--bs',BSIZE)}
-function press(k,v){if(k in IN&&k!=='buf'){IN[k]=v}else if(v){IN.buf[k]=8}}
+function press(k,v){if(k in IN&&k!=='buf'){IN[k]=v}else if(v){IN.buf[k]=12}}
 const WPAL={blades:['#fff3b0','#ff9f1c','#ffffff'],katana:['#e8e0ff','#a080ff','#ffffff'],spear:['#fff3c0','#ffd86a','#ffffff'],fists:['#ff4d6d','#ffb703','#fb8500'],gauntlet:['#ffb703','#fb8500','#ffe0a0'],flame:['#ff7a2a','#ffd060','#ff3a10'],whip:['#9affc0','#4af08a','#e0fff0'],staff:['#4cc9f0','#bfe0ff','#e0fbfc']};
 function wfx(d,x,y){const w=d.f.c.wpn,fc=d.f.face,big=d.lvl!=='L',pal=WPAL[w]||WPAL.fists;
   for(let i=0;i<(big?22:10);i++){const a=Math.random()*Math.PI*2,s=(big?4:2)+Math.random()*6;G.parts.push({x,y,vx:Math.cos(a)*s+fc*2,vy:Math.sin(a)*s,l:14+Math.random()*10|0,c:pal[i%3],k:'pix'})}
@@ -340,6 +343,7 @@ function wfx(d,x,y){const w=d.f.c.wpn,fc=d.f.face,big=d.lvl!=='L',pal=WPAL[w]||W
 function fx(type,d){
   if(G.mode!=='fight')return;
   tutEv(type,d);
+  if(type==='swing'&&TOUCH&&d.f.idx===(G.net==='guest'?1:0)){const bid={L:'bA',CL:'bA',JL:'bA',H:'bB',CH:'bB',JH:'bB',C:'bB',S:'bX',SC:'bX',U:'bX',KC:'bB'}[d.key];if(bid){const el=$(bid);el.classList.add('done');setTimeout(()=>el.classList.remove('done'),160)}}
   if(type==='swing'){const k=d.key;if(k==='U')voice(d.f.c,'ult');else if(k==='S'||k==='SC'||k==='C'||k==='KC')voice(d.f.c,'hyah');else if((k==='H'||k==='CH'||k==='JH')&&Math.random()<.7)voice(d.f.c,'hah');else if(Math.random()<.22)voice(d.f.c,'ha')}
   if(type==='hit'&&(d.lvl!=='L'||Math.random()<.45))voice(d.o.c,'ugh');
   if(navigator.vibrate&&TOUCH){const me=G.net==='guest'?1:0;try{if(type==='hit'&&d.o.idx===me)navigator.vibrate(d.lvl==='L'?18:40);else if(type==='hit'&&d.f.idx===me&&d.lvl!=='L')navigator.vibrate(12);else if(type==='parry'&&d.f.idx===me)navigator.vibrate([10,30,10]);else if(type==='ko')navigator.vibrate(90)}catch(e){}}
@@ -1076,7 +1080,8 @@ function buildSelect(){
   $('turn').textContent=G.net==='guest'?t('waitHost'):G.storySel?s2('st'):G.step===1?t('t1'):t('t2');$('pan2').style.display=G.storySel?'none':'';$('arenas').parentElement.querySelectorAll('#arenas,[data-t=arena]').forEach(e=>e.style.visibility=G.storySel?'hidden':'visible');$('goFight').style.visibility=G.net==='guest'?'hidden':'visible';$('turn').style.color=G.step===1?'#f29a52':'#5fd6ca';
   const ar=$('arenas');ar.innerHTML='';ARENAS.forEach((a,i)=>{const b=document.createElement('button');b.className='pill'+(G.arena===i?' on':'');b.style.flex='1';b.textContent=a[LANG];b.onclick=()=>{if(G.net==='guest')return;G.arena=i;send({t:'arena',a:i});buildSelect()};ar.appendChild(b)});
   drawPortraits()}
-function drawPortraits(){document.querySelectorAll('#grid canvas').forEach((cvs,i)=>{const c=CH[i],x=cvs.getContext('2d'),im=IMG[c.id+'_front'],mt=META[c.id].front;x.clearRect(0,0,200,220);if(!im.complete||!im.naturalWidth)return;const s=330/mt.h;x.drawImage(im,100-mt.ax*s,10,mt.w*s,mt.h*s)})}
+const HEADTOP={};function headTop(c,im,mt){if(HEADTOP[c.id]!=null)return HEADTOP[c.id];const cv=document.createElement('canvas');cv.width=mt.w;cv.height=mt.h;const x=cv.getContext('2d');x.drawImage(im,0,0,mt.w,mt.h);let top=0;try{const band=Math.max(6,mt.w*.12)|0,x0=Math.max(0,(mt.ax-band)|0),d=x.getImageData(x0,0,Math.min(mt.w-x0,band*2),mt.h).data,w=Math.min(mt.w-x0,band*2);outer:for(let y=0;y<mt.h;y++){let n=0;for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>120)n++;if(n>w*.25){top=y;break outer}}}catch(e){}HEADTOP[c.id]=top;return top}
+function drawPortraits(){document.querySelectorAll('#grid canvas').forEach((cvs,i)=>{const c=CH[i],x=cvs.getContext('2d'),im=IMG[c.id+'_front'],mt=META[c.id].front;x.clearRect(0,0,200,220);if(!im.complete||!im.naturalWidth)return;const ht=headTop(c,im,mt),s=300/(mt.h-ht);x.drawImage(im,100-mt.ax*s,14-ht*s,mt.w*s,mt.h*s)})}
 function buildMoves(){$('helpTxt').innerHTML=$('movelist').innerHTML=`<div style="grid-column:1/3;text-align:center;margin-bottom:4px">${t('ctrl')} · A ${t('kA')} · B ${t('kB')} · X ${t('kX')} · Y ${t('kY')}</div>`+CH.map(c=>`<div><b style="color:${c.acc}">${c.name}</b> · ${cmbTxt(c)} → ${c.spN[LANG]} · ${t('ultK')} : ${c.ulN[LANG]}</div>`).join('')}
 function startFight(o){o=o||{};G.lastOpt=o;if(G.net==='host')send({t:'start',p1:G.p1,p2:G.p2,a:G.arena});G.M=newMatch(CH[G.p1],CH[G.p2],G.arena,{fx:G.net?netFx:fx,diff2:o.diff||DIFF,training:!!G.training&&!G.net,cpu2:!G.net,pers2:o.pers2});G.M.p[0].cpu=false;if(!G.net){G.M.p[0].skin=G.skin1;G.M.p[1].skin=o.skin2!=null?o.skin2:(G.p1===G.p2?(G.skin1===1?2:1):0);G.M.p.forEach(preSkin)}tutStart();if(!G.training&&!G.net&&!G.S)G.banner={txt:PERSN[G.M.p[1].pers][LANG].toUpperCase(),sub:CH[G.p2].name,c:'#c9b8a6',t:90,side:1};G.mode='fight';G.paused=false;G.resShown=0;G.parts=[];G.banner=null;show('fight');for(const k of ['l','r','u','d','b'])IN[k]=0;IN.buf={}}
 $('goFight').onclick=()=>{snd('sp');if(G.storySel&&!G.net){G.storySel=false;storyBegin();return}startFight()};
@@ -1090,15 +1095,19 @@ function showResult(){const M=G.M,me=G.net==='guest'?1:0,won=M.winner===M.p[me];
   $('again').textContent=G.S?(won?s2('next'):s2('retry')):t('rematch');voice(M.winner.c,'win');$('resultOv').classList.remove('hidden')}
 // buttons
 document.querySelectorAll('.gb').forEach(b=>{const k=b.dataset.k;
-  const dn=e=>{e.preventDefault();b.classList.add('on');press(k,1);snd('x');try{b.setPointerCapture(e.pointerId)}catch(_){}},up=()=>{b.classList.remove('on');if(k==='b')press('b',0)};
+  const dn=e=>{e.preventDefault();b.classList.add('on');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');press(k,1);snd('x');if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}try{b.setPointerCapture(e.pointerId)}catch(_){}},up=()=>{b.classList.remove('on');if(k==='b')press('b',0)};
   b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
 const jz=$('joyZone'),joy=$('joy'),joyK=$('joyK'),jW=$('jWedge');let jId=null,jC=null;
 function zoneLocal(e){const r=jz.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;if(ROT){const t=u;u=v;v=1-t}return[u*jz.offsetWidth,v*jz.offsetHeight]}
 function joyPlace(x,y){const bs=BSIZE,R=70*bs;x=Math.max(R+6,Math.min(jz.offsetWidth-R-6,x));y=Math.max(R+6,Math.min(jz.offsetHeight-R-6,y));joy.style.left=(x-70)+'px';joy.style.top=(y-70)+'px';joy.style.bottom='auto';jC=[x,y]}
 function joySet(e){const[x,y]=zoneLocal(e);let dx=x-jC[0],dy=y-jC[1];const bs=BSIZE,max=46*bs,l=Math.hypot(dx,dy);if(l>max){dx*=max/l;dy*=max/l}joyK.style.transform=`translate(${dx/bs}px,${dy/bs}px)`;
-  const dz=14*bs;if(l<dz){IN.l=IN.r=IN.u=IN.d=0;jW.setAttribute('opacity',0);return}const cs=dx/l,sn=dy/l,ox=cs>.5?1:cs<-.5?-1:0,oy=sn<-.62?-1:sn>.55?1:0,oct=Math.round(Math.atan2(oy,ox)/(Math.PI/4));
+  const dz=9*bs;if(l<dz){IN.l=IN.r=IN.u=IN.d=0;jW.setAttribute('opacity',0);return}const cs=dx/l,sn=dy/l,ox=cs>.5?1:cs<-.5?-1:0,oy=sn<-.62?-1:sn>.55?1:0,oct=Math.round(Math.atan2(oy,ox)/(Math.PI/4));
   IN.l=ox<0?1:0;IN.r=ox>0?1:0;IN.u=oy<0?1:0;IN.d=oy>0?1:0;jW.setAttribute('opacity',1);jW.setAttribute('transform',`rotate(${oct*45+90-22.5} 70 70)`)}
 function joyOff(){IN.l=IN.r=IN.u=IN.d=0;jId=null;joy.classList.remove('act');joyK.style.transform='';jW.setAttribute('opacity',0);joy.style.left='44px';joy.style.top='';joy.style.bottom='26px'}
+if(!window.PointerEvent){let tid=null;const T=t=>({clientX:t.clientX,clientY:t.clientY,pointerId:t.identifier});
+  jz.addEventListener('touchstart',e=>{e.preventDefault();if(tid!==null)return;const t=e.changedTouches[0];tid=t.identifier;const[x,y]=zoneLocal(T(t));joyPlace(x,y);joy.classList.add('act');joySet(T(t))},{passive:false});
+  jz.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches)if(t.identifier===tid)joySet(T(t))},{passive:false});
+  const te=e=>{for(const t of e.changedTouches)if(t.identifier===tid){tid=null;joyOff()}};jz.addEventListener('touchend',te);jz.addEventListener('touchcancel',te)}
 jz.addEventListener('pointerdown',e=>{e.preventDefault();if(jId!==null)return;jId=e.pointerId;try{jz.setPointerCapture(e.pointerId)}catch(_){}const[x,y]=zoneLocal(e);joyPlace(x,y);joy.classList.add('act');joySet(e)});
 jz.addEventListener('pointermove',e=>{if(e.pointerId===jId)joySet(e)});
 jz.addEventListener('pointerup',e=>{if(e.pointerId===jId)joyOff()});jz.addEventListener('pointercancel',e=>{if(e.pointerId===jId)joyOff()});
