@@ -84,7 +84,7 @@ function startMove(M,f,key){const m=f.M[key];f.move=m;f.mkey=key;setS(f,'atk');f
 const NEUTRAL={idle:1,walk:1,crouch:1,block:1};
 function numpad(f,inp){const fw=f.face>0?inp.r:inp.l,bk=f.face>0?inp.l:inp.r;const h=fw?6:bk?4:5;if(inp.d)return h===6?3:h===4?1:2;if(inp.u)return h===6?9:h===4?7:8;return h}
 function motion(f,re,win){const tp=f.taps.filter(x=>f.clock-x.t<=(win||16)).map(x=>x.d).join('');return re.test(tp)}
-function stepF(M,f,o,inp){
+function stepF(M,f,o,inp){if(f.seqT>0&&--f.seqT===0&&f.state!=='atk')f.seq='';
   f.clock++;f.t++;
   {const d=numpad(f,inp);if(d!==f.pdir){if(d!==5)f.taps.push({d,t:f.clock});if(f.taps.length>10)f.taps.shift();f.pdir=d}}
   if(f.inv>0)f.inv--;
@@ -99,6 +99,7 @@ function stepF(M,f,o,inp){
       if(take(inp,'S')){if(f.meter>=100){startMove(M,f,'U');break}if(f.meter>=SPC){startMove(M,f,'S');break}}
       if(inp.d&&ground&&peek(inp,'H')){take(inp,'H');f.seq='';startMove(M,f,'CH');break}
       if(inp.d&&ground&&peek(inp,'L')){take(inp,'L');f.seq='';startMove(M,f,'CL');break}
+      if(!f.cpu&&f.seqT>0&&f.seq&&f.seq.length<3){let done=0;for(const k of ['L','H'])if(!done&&take(inp,k)){const sq=f.seq+k;f.seq=sq;f.seqT=0;if(sq===f.c.combo){M.st.combos[f.idx]++;startMove(M,f,'C')}else startMove(M,f,k);done=1}if(done)break}
       if(take(inp,'H')){f.seq='H';startMove(M,f,'H');break}
       if(take(inp,'L')){f.seq='L';startMove(M,f,'L');break}
       const blocking=inp.b||(away&&oAtk&&Math.abs(o.x-f.x)<280);
@@ -151,7 +152,7 @@ function runMove(M,f,o,inp){
     if((f.mkey==='L'||f.mkey==='H')&&f.seq.length<3){for(const k of ['L','H'])if(take(inp,k)){const sq=f.seq+k;f.seq=sq;if(sq===f.c.combo){M.st.combos[f.idx]++;startMove(M,f,'C')}else startMove(M,f,k);return}}
     if(peek(inp,'S')&&(f.meter>=100||(f.meter>=SPC&&f.mkey!=='C'&&f.mkey!=='S'))){take(inp,'S');startMove(M,f,f.meter>=100?'U':'S');return}
   }
-  if(t>=end){f.seq='';if(f.y<0)setS(f,'jump');else setS(f,'idle')}
+  if(t>=end){if(!f.cpu&&(f.mkey==='L'||f.mkey==='H')&&f.seq&&f.seq.length<3){f.seqT=16}else f.seq='';if(f.y<0)setS(f,'jump');else setS(f,'idle')}
 }
 function inRange(f,o,m){
   if(o.inv>0||o.state==='down'||o.state==='ko'||o.state==='getup')return false;

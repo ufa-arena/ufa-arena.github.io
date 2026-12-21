@@ -219,7 +219,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
   <div class="opt"><span data-t="oLang"></span><div><button class="pill" data-ol="fr">Français</button><button class="pill" data-ol="en">English</button></div></div>
   <div class="opt"><span data-t="oMus"></span><div><button class="pill" data-om="1" data-t="on"></button><button class="pill" data-om="0" data-t="off"></button></div></div>
   <div class="opt"><span data-t="oSnd"></span><div><button class="pill" data-os="1" data-t="on"></button><button class="pill" data-os="0" data-t="off"></button></div></div>
-  <div class="opt"><span data-t="oDiff"></span><div><button class="pill" data-od=".35" data-t="easy"></button><button class="pill" data-od=".6" data-t="normal"></button><button class="pill" data-od="1" data-t="hard"></button></div></div>
+  <div class="opt"><span data-t="oDiff"></span><div><button class="pill" data-od=".7" data-t="easy"></button><button class="pill" data-od=".95" data-t="normal"></button><button class="pill" data-od="1.15" data-t="hard"></button></div></div>
   <div class="opt"><span data-t="oQual"></span><div><button class="pill" data-oq="auto" data-t="qAuto"></button><button class="pill" data-oq="high" data-t="qHigh"></button><button class="pill" data-oq="low" data-t="qLow"></button></div></div>
   <div class="opt"><span data-t="oBs"></span><div><button class="pill" data-ob=".85" data-t="bsS"></button><button class="pill" data-ob="1" data-t="bsM"></button><button class="pill" data-ob="1.2" data-t="bsL"></button></div></div>
   <div class="opt"><span data-t="oAnim"></span><div><button class="pill" data-oa="1" data-t="on"></button><button class="pill" data-oa="0" data-t="off"></button></div></div>
@@ -307,7 +307,7 @@ const t=k=>TX[LANG][k]||k;
 const $=id=>document.getElementById(id);
 const stageEl=$('stage'),cv=$('cv'),g=cv.getContext('2d');
 let SC=1,DPR=1;
-let HV=440,QUAL=2,QMODE='auto',BSIZE=1,ROT=false,WARP=true,SOUND=true,DIFF=1;try{QMODE=localStorage.getItem('ufa_q')||'auto';BSIZE=+(localStorage.getItem('ufa_bs')||1);QUAL=QMODE==='low'?0:2;SOUND=localStorage.getItem('ufa_snd')!=='0';DIFF=+(localStorage.getItem('ufa_diff2')||.6)}catch(e){}if(![.35,.6,1].includes(DIFF))DIFF=.6;
+let HV=440,QUAL=2,QMODE='auto',BSIZE=1,ROT=false,WARP=true,SOUND=true,DIFF=1;try{QMODE=localStorage.getItem('ufa_q')||'auto';BSIZE=+(localStorage.getItem('ufa_bs')||1);QUAL=QMODE==='low'?0:2;SOUND=localStorage.getItem('ufa_snd')!=='0';DIFF=+(localStorage.getItem('ufa_diff3')||.95)}catch(e){}if(![.7,.95,1.15].includes(DIFF))DIFF=.95;
 function resize(){const dpr=devicePixelRatio||1;DPR=Math.min(dpr,QUAL>=2?2:QUAL===1?1.5:1);const wr=document.getElementById('wrap').getBoundingClientRect(),vw=wr.width||innerWidth,vh=wr.height||innerHeight;ROT=vh>vw;const LW=ROT?vh:vw,LH=ROT?vw:vh;
  SC=Math.min(LH/H,LW/GW);W=Math.ceil(LW/SC);HV=Math.ceil(LH/SC);
  stageEl.style.width=W+'px';stageEl.style.height=HV+'px';cv.style.width=W+'px';cv.style.height=HV+'px';stageEl.style.transform=`translate(-50%,-50%) rotate(${ROT?90:0}deg) scale(${SC})`;cv.width=Math.round(W*SC*DPR);cv.height=Math.round(HV*SC*DPR);$('rotate').style.display='none'}
@@ -1053,7 +1053,7 @@ $('selBack').onclick=openMenu;
 function syncOpts(){document.querySelectorAll('[data-ol]').forEach(b=>b.classList.toggle('on',b.dataset.ol===LANG));document.querySelectorAll('[data-os]').forEach(b=>b.classList.toggle('on',(b.dataset.os==='1')===SOUND));document.querySelectorAll('[data-od]').forEach(b=>b.classList.toggle('on',+b.dataset.od===DIFF));document.querySelectorAll('[data-oa]').forEach(b=>b.classList.toggle('on',(b.dataset.oa==='1')===WARP));document.querySelectorAll('[data-om]').forEach(b=>b.classList.toggle('on',(b.dataset.om==='1')===MUS.on));document.querySelectorAll('[data-oq]').forEach(b=>b.classList.toggle('on',b.dataset.oq===QMODE));document.querySelectorAll('[data-ob]').forEach(b=>b.classList.toggle('on',+b.dataset.ob===BSIZE))}
 document.querySelectorAll('[data-ol]').forEach(b=>b.onclick=()=>{LANG=b.dataset.ol;try{localStorage.setItem('ufa_lang',LANG)}catch(e){}applyLang();syncOpts()});
 document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{SOUND=b.dataset.os==='1';try{localStorage.setItem('ufa_snd',SOUND?'1':'0')}catch(e){}syncOpts()});
-document.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{DIFF=+b.dataset.od;try{localStorage.setItem('ufa_diff2',DIFF)}catch(e){}syncOpts()});
+document.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{DIFF=+b.dataset.od;try{localStorage.setItem('ufa_diff3',DIFF)}catch(e){}syncOpts()});
 document.querySelectorAll('[data-oq]').forEach(b=>b.onclick=()=>{QMODE=b.dataset.oq;QUAL=QMODE==='low'?0:2;try{localStorage.setItem('ufa_q',QMODE)}catch(e){}resize();syncOpts()});
 document.querySelectorAll('[data-ob]').forEach(b=>b.onclick=()=>{BSIZE=+b.dataset.ob;try{localStorage.setItem('ufa_bs',BSIZE)}catch(e){}applyBsize();syncOpts()});
 document.querySelectorAll('[data-om]').forEach(b=>b.onclick=()=>{MUS.on=b.dataset.om==='1';try{localStorage.setItem('ufa_mus',MUS.on?'1':'0')}catch(e){}snd('x');if(!MUS.on)MUS.cur=null;musicFor();syncOpts()});
