@@ -216,7 +216,7 @@ function aiScript(f,o,I){if(!f.aiS||!f.aiS.length)return false;const st=f.aiS[0]
   const d=st.d;if(d===2||d===1||d===3)I.d=1;if(d===6||d===3||d===9)I[fw]=1;if(d===4||d===1||d===7)I[bk]=1;if(d===8||d===7||d===9)I.u=1;if(st.b)I.buf[st.b]=1;
   if(--st.n<=0)f.aiS.shift();return true}
 function scriptFor(seq,btn){const out=[];[...seq].forEach((ch,i)=>{if(i&&seq[i-1]===ch)out.push({d:5,n:2});out.push({d:+ch,n:3})});out.push({d:+seq[seq.length-1],n:1,b:btn});return out}
-function reach(f,o,k){const m=f.M[k];if(!m||!m.rng)return 0;const back=(o.state==='walk'&&Math.sign(o.vx||0)===Math.sign(o.x-f.x))?(m.st||4)*2.2:0;return m.rng+20*o.c.bw-6-(m.st||4)*.8-back}
+function reach(f,o,k){const m=f.M[k];if(!m||!m.rng)return 0;const back=(o.state==='walk'&&Math.sign(o.vx||0)===Math.sign(o.x-f.x))?(m.st||4)*2.2:0;return m.rng+20*o.c.bw-6-(m.st||4)*.8-back-(f.c.id==='nyx'||f.c.id==='selene'?12:0)}
 function ai(M,f,o){
   const I=NOIN();const h=f.hab;if(o.state!==h.ls){if(o.state==='jump')h.jump++;if(o.state==='crouch')h.low++;if(o.state==='bstun'){if(o.blockLow)h.loB++;else h.hiB++}if(o.state==='atk'&&o.move){if(o.move.lvl==='H')h.heavy++;if(o.move.proj)h.proj++;if(o.move.low)h.lows++}h.ls=o.state;if(++h.n%60===0)for(const k of ['jump','low','hiB','loB','heavy','proj','lows'])h[k]*=.85}
   if(aiScript(f,o,I))return I;const d=Math.abs(o.x-f.x),dir=o.x>f.x?1:-1,tow=dir>0?'r':'l',away=dir>0?'l':'r';const D=M.diff[f.idx],P=f.pers;
