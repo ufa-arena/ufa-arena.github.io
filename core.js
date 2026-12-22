@@ -233,7 +233,7 @@ function applyHit(M,f,o,m,dir){
   if(m.grab&&o.y<0)return;
   let ch=false;if(o.state==='atk'&&o.move&&o.t<o.move.st&&!m.isProj){ch=true;dmg*=1.3;M.st.counters[f.idx]++}
   if(f.M.tip&&!m.isProj&&m.rng&&Math.abs(o.x-f.x)>hitDist(f,o,f.mkey)*.82){dmg*=1.15;M.st.tips[f.idx]++;M.fx('tip',{f,o})}
-  if(!NEUTRAL[o.state]&&f.combo>=(m.lvl==='U'?8:5))return;
+  if(f.combo>=(m.lvl==='U'?8:5))return;
   dmg*=Math.max(.45,1-f.combo*.08);if(!f.combo)o.cD=0;dmg=Math.min(dmg,Math.max(0,o.c.hp*.4-(o.cD||0)));o.cD=(o.cD||0)+dmg;
   if(m.low)M.st.lows[f.idx]++;
   o.hp-=dmg;f.combo++;f.hits++;M.st.hits[f.idx]++;M.st.dmg[f.idx]+=dmg;
@@ -347,7 +347,7 @@ function stepMatch(M,in1,in2){
     const mid0=(a.x+b.x)/2;M.cam+=(Math.max(GW/2,Math.min(STAGE-GW/2,mid0))-M.cam)*.12;return}
   if(M.phase==='fatal'){const w=M.p[M.fatal.i],l=M.p[M.fatal.i^1];M.fatal.t++;stepF(M,w,l,NOIN());if(M.fatal.t===50){setS(l,'launch');l.vy=-12;l.vx=w.face*7;l.ko=1}stepF(M,l,w,NOIN());if(M.fatal.t===50)M.shake=16;if(M.fatal.t>=200){setS(w,'win');M.phase='ko';M.phaseT=150;M.ann='victory'}return}
   const i1=act?(a.cpu?ai(M,a,b):in1):NOIN(),i2=act?(M.training?(M.dummy?dummyIn(M,b,a):NOIN()):b.cpu?ai(M,b,a):in2):NOIN();
-  stepF(M,a,b,i1);stepF(M,b,a,i2);
+  if(M.clock&1){stepF(M,a,b,i1);stepF(M,b,a,i2)}else{stepF(M,b,a,i2);stepF(M,a,b,i1)}
   // push apart
   if(Math.abs(a.y-b.y)<100&&a.state!=='ko'&&b.state!=='ko'){const minD=28*(a.c.bw+b.c.bw),dx=b.x-a.x;if(Math.abs(dx)<minD){const s=(minD-Math.abs(dx))/2*(dx>=0?1:-1);a.x-=s;b.x+=s}}
   updProjs(M);
