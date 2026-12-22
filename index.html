@@ -734,7 +734,7 @@ const TIERS=[[0,'Bronze','#c88a5a'],[900,'Argent','#c9d3dc'],[1100,'Or','#ffd86a
 function tier(r){let t=TIERS[0];for(const x of TIERS)if(r>=x[0])t=x;return t}
 function rankInfo(){const r=PROG.elo||1000,tt=tier(r);$('onRankInfo').textContent=`${tt[1]} · ${r} pts`;$('onRankInfo').style.color=tt[2]}
 // Recherche d'adversaire : le serveur n'accepte qu'un seul titulaire par place. Place libre = on attend dessus, place prise = on rejoint celui qui l'occupe.
-const QSLOTS=6,QWAIT=9000;
+const QSLOTS=6,QWAIT=12000;
 function qAlive(pr){return G.queue&&!G.net&&NET.peer===pr}
 function qDrop(){clearTimeout(NET.qt);clearTimeout(NET.qr);const c=NET.conn,p=NET.peer;NET.conn=NET.pend=NET.peer=null;try{c&&c.close()}catch(e){}try{p&&p.destroy()}catch(e){}}
 function qRetry(ms){qDrop();NET.qt=setTimeout(()=>{if(G.queue&&!G.net)qClaim(0)},ms)}
@@ -756,7 +756,7 @@ function qJoin(i){if(!G.queue||G.net)return;qDrop();NET.role='guest';const pr=NE
   pr.on('open',()=>{if(!qAlive(pr))return;clearTimeout(NET.qt);NET.qt=setTimeout(next,QWAIT);const c=pr.connect((G.ranked?'ufa-c1-':'ufa-p1-')+i,{reliable:true});wire(c)});
   pr.on('error',e=>{if(!qAlive(pr))return;if(e&&e.type==='peer-unavailable')next();else qFail()})}
 function qFail(){NET.qErr=(NET.qErr||0)+1;if(NET.qErr>=4){netReset();netStatus('qerr')}else qRetry(1500*NET.qErr)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G.queue&&!G.net&&!NET.conn&&NET.role==='host')qRetry(200)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G.queue&&!G.net&&!NET.conn&&NET.role==='host'&&!(NET.peer&&NET.peer.open))qRetry(200)});
 function send(o){try{NET.conn&&NET.conn.open&&NET.conn.send(o)}catch(e){}}
 function onlineOpen(){rankInfo();$('onRankBox').style.display='flex'}
 $('onRank').onclick=()=>{snd('sp');queueStart(true)};$('onQuick').onclick=()=>{snd('sp');queueStart(false)};
