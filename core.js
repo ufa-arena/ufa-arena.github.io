@@ -1,35 +1,35 @@
 //CORE-START
 let W=960;const GW=960,H=440,FLOOR=378,STAGE=1600;
 const CH=[
-{id:'kair',fin:{seq:'262',btn:'H',dist:'close',n:{fr:'Ensevelissement',en:'Buried in Sand'}},combo:'LLH',name:'Kaïr Sablenoir',nat:-1,bh:1.0,bw:1.0,acc:'#ffb347',fx:'#f3c98a',wpn:'blades',sp:'dash',spd:1.25,pow:0.891,hp:108,
+{id:'kair',fin:{seq:'262',btn:'H',dist:'close',n:{fr:'Ensevelissement',en:'Buried in Sand'}},combo:'LLH',name:'Kaïr Sablenoir',nat:-1,bh:1.0,bw:1.0,acc:'#ffb347',fx:'#f3c98a',wpn:'blades',sp:'dash',spd:1.25,pow:0.942,hp:108,
  title:{fr:'Le Fantôme des Dunes',en:'The Dune Ghost'},
  bio:{fr:'Dernier gardien d’une tribu engloutie par les sables. On lui a promis qu’en gagnant, son peuple reverrait l’eau.',en:'Last guardian of a tribe swallowed by the sands. He was promised that if he wins, his people will see water again.'},
  spN:{fr:'Lame des Sables',en:'Sand Blade'},ulN:{fr:'Tempête Écarlate',en:'Scarlet Storm'}},
-{id:'selene',fin:{seq:'646',btn:'H',dist:'far',n:{fr:'Jugement Stellaire',en:'Stellar Judgement'}},combo:'LHH',name:'Séléné Astrée',nat:1,bh:0.99,bw:1.0,acc:'#ffd86a',fx:'#fff3c0',wpn:'spear',sp:'reach',spd:1.0,pow:0.950,hp:90,
+{id:'selene',fin:{seq:'646',btn:'H',dist:'far',n:{fr:'Jugement Stellaire',en:'Stellar Judgement'}},combo:'LHH',name:'Séléné Astrée',nat:1,bh:0.99,bw:1.0,acc:'#ffd86a',fx:'#fff3c0',wpn:'spear',sp:'reach',spd:1.0,pow:1.038,hp:90,
  title:{fr:'La Lance des Étoiles',en:'The Star Lance'},
  bio:{fr:'Chevalière chassée de son ordre céleste pour une faute qu’elle n’a pas commise. Elle se bat pour retrouver son nom.',en:'A knight cast out of her celestial order for a crime she did not commit. She fights to win back her name.'},
  spN:{fr:'Lance Polaire',en:'Polar Lance'},ulN:{fr:'Chute des Constellations',en:'Falling Constellations'}},
-{id:'dario',fin:{seq:'228',btn:'H',dist:'close',n:{fr:'Dernier K.O.',en:'Last K.O.'}},combo:'LLL',name:'Dario Vance',nat:-1,bh:1.04,bw:1.08,acc:'#ff3a4a',fx:'#ff8a8a',wpn:'fists',sp:'rising',spd:1.05,pow:1.058,hp:106,
+{id:'dario',fin:{seq:'228',btn:'H',dist:'close',n:{fr:'Dernier K.O.',en:'Last K.O.'}},combo:'LLL',name:'Dario Vance',nat:-1,bh:1.04,bw:1.08,acc:'#ff3a4a',fx:'#ff8a8a',wpn:'fists',sp:'rising',spd:1.05,pow:1.065,hp:106,
  title:{fr:'Le Poing de la Rue',en:'The Street Fist'},
  bio:{fr:'Roi des combats clandestins, criblé de dettes. Une seule victoire ici effacerait tout.',en:'King of underground fights, buried in debt. One win here would wipe it all away.'},
  spN:{fr:'Uppercut Rage',en:'Rage Uppercut'},ulN:{fr:'Dernier Round',en:'Final Round'}},
-{id:'ren',fin:{seq:'442',btn:'L',dist:'mid',n:{fr:'Mille Coupures',en:'Thousand Cuts'}},combo:'LHL',name:'Ren Kageyuki',nat:-1,bh:0.96,bw:.95,acc:'#a080ff',fx:'#c8b0ff',wpn:'katana',sp:'proj',proj:'shuriken',spd:1.28,pow:1.006,hp:93,
+{id:'ren',fin:{seq:'442',btn:'L',dist:'mid',n:{fr:'Mille Coupures',en:'Thousand Cuts'}},combo:'LHL',name:'Ren Kageyuki',nat:-1,bh:0.96,bw:.95,acc:'#a080ff',fx:'#c8b0ff',wpn:'katana',sp:'proj',proj:'shuriken',spd:1.28,pow:1.090,hp:93,
  title:{fr:'L’Ombre Sans Clan',en:'The Clanless Shadow'},
  bio:{fr:'Ninja banni de son clan pour avoir refusé une mission. Il veut savoir qui a sonné la Grande Cloche.',en:'A ninja banished for refusing a mission. He wants to know who rang the Great Bell.'},
  spN:{fr:'Shuriken d’Ombre',en:'Shadow Shuriken'},ulN:{fr:'Mille Ombres',en:'Thousand Shadows'}},
-{id:'greta',fin:{seq:'662',btn:'H',dist:'close',n:{fr:'Presse Hydraulique',en:'Hydraulic Press'}},combo:'HHH',name:'Greta Rivet',nat:-1,bh:1.05,bw:1.25,acc:'#ff8a2a',fx:'#ffc27a',wpn:'gauntlet',sp:'grab',spd:.82,pow:0.901,hp:119,
+{id:'greta',fin:{seq:'662',btn:'H',dist:'close',n:{fr:'Presse Hydraulique',en:'Hydraulic Press'}},combo:'HHH',name:'Greta Rivet',nat:-1,bh:1.05,bw:1.25,acc:'#ff8a2a',fx:'#ffc27a',wpn:'gauntlet',sp:'grab',spd:.82,pow:0.797,hp:119,
  title:{fr:'La Forge Vivante',en:'The Living Forge'},
  bio:{fr:'Forgeronne du Nord qui a fabriqué son propre bras d’acier. Elle veut prouver que sa machine vaut tous les dons.',en:'A northern smith who built her own steel arm. She wants to prove her machine beats any gift.'},
  spN:{fr:'Étau de Vapeur',en:'Steam Vice'},ulN:{fr:'Surchauffe',en:'Overheat'}},
-{id:'ashar',fin:{seq:'246',btn:'S',dist:'far',n:{fr:'Bûcher Sacré',en:'Sacred Pyre'}},combo:'HLL',name:'Frère Ashar',nat:-1,bh:1.0,bw:1.0,acc:'#ffb347',fx:'#ff7a2a',wpn:'flame',sp:'proj',proj:'fire',spd:1.0,pow:1.091,hp:104,
+{id:'ashar',fin:{seq:'246',btn:'S',dist:'far',n:{fr:'Bûcher Sacré',en:'Sacred Pyre'}},combo:'HLL',name:'Frère Ashar',nat:-1,bh:1.0,bw:1.0,acc:'#ffb347',fx:'#ff7a2a',wpn:'flame',sp:'proj',proj:'fire',spd:1.0,pow:1.107,hp:104,
  title:{fr:'Le Moine Braise',en:'The Ember Monk'},
  bio:{fr:'Moine qui a fait vœu de ne jamais frapper. La Cloche l’a appelé quand même. Il se bat pour comprendre pourquoi.',en:'A monk who swore never to strike. The Bell called him anyway. He fights to understand why.'},
  spN:{fr:'Paume de Braise',en:'Ember Palm'},ulN:{fr:'Cent Flammes',en:'Hundred Flames'}},
-{id:'nyx',fin:{seq:'462',btn:'L',dist:'mid',n:{fr:'Baiser de Venin',en:'Venom Kiss'}},combo:'HLH',name:'Nyx Velours',nat:-1,bh:0.95,bw:.92,acc:'#4af08a',fx:'#9affc0',wpn:'whip',sp:'reach',spd:1.18,pow:1.350,hp:101,
+{id:'nyx',fin:{seq:'462',btn:'L',dist:'mid',n:{fr:'Baiser de Venin',en:'Venom Kiss'}},combo:'HLH',name:'Nyx Velours',nat:-1,bh:0.95,bw:.92,acc:'#4af08a',fx:'#9affc0',wpn:'whip',sp:'reach',spd:1.18,pow:1.292,hp:101,
  title:{fr:'La Chaîne Venimeuse',en:'The Venom Chain'},
  bio:{fr:'Assassin d’une cour masquée. Sa dernière cible était déjà dans l’arène. Son contrat n’est pas fini.',en:'Assassin of a masked court. Her last target was already in the arena. Her contract is not done.'},
  spN:{fr:'Morsure de Chaîne',en:'Chain Bite'},ulN:{fr:'Venin Noir',en:'Black Venom'}},
-{id:'ogun',fin:{seq:'222',btn:'H',dist:'mid',n:{fr:'Foudre Ancestrale',en:'Ancestral Lightning'}},combo:'HHL',name:'Ogun',nat:-1,bh:1.2,bw:1.3,acc:'#6ab0ff',fx:'#bfe0ff',wpn:'staff',sp:'quake',spd:.76,pow:1.026,hp:112,
+{id:'ogun',fin:{seq:'222',btn:'H',dist:'mid',n:{fr:'Foudre Ancestrale',en:'Ancestral Lightning'}},combo:'HHL',name:'Ogun',nat:-1,bh:1.2,bw:1.3,acc:'#6ab0ff',fx:'#bfe0ff',wpn:'staff',sp:'quake',spd:.76,pow:0.953,hp:112,
  title:{fr:'Le Tonnerre Ancien',en:'The Ancient Thunder'},
  bio:{fr:'Chaman géant qui parle aux orages. Les esprits lui ont dit qu’un monde mourra si le mauvais champion gagne.',en:'A giant shaman who speaks with storms. The spirits warned him a world will die if the wrong champion wins.'},
  spN:{fr:'Onde Tonnerre',en:'Thunder Wave'},ulN:{fr:'Colère des Cieux',en:'Wrath of the Skies'}}
@@ -91,8 +91,8 @@ function hitDist(f,o,k){const m=f.M[k];if(!m||m.proj||m.quake)return 0;const tp=
 function mkMoves(c){
   const p=c.pow,wr={spear:26,staff:18,whip:24,blades:4,katana:10,flame:8}[c.wpn]||0;
   const M={
-    L:{lvl:'L',wh:0,st:3,ac:5,rc:7,dmg:5*p,rng:62+wr,kb:2.2,hs:12,bs:8,anim:'L'},
-    H:{lvl:'H',wh:0,st:7,ac:6,rc:14,dmg:10.5*p,rng:82+wr,kb:6,hs:20,bs:13,anim:'H'}
+    L:{lvl:'L',wh:0,st:3,ac:5,rc:7,dmg:5*p,rng:62+wr,kb:2.2,hs:12,bs:6,anim:'L'},
+    H:{lvl:'H',wh:0,st:7,ac:6,rc:14,dmg:10.5*p,rng:82+wr,kb:6,hs:20,bs:9,anim:'H'}
   };
   const sp=c.sp;
   if(sp==='dash')M.S={lvl:'S',st:7,ac:16,rc:14,dmg:12*p,rng:60,kb:7,hs:22,bs:14,anim:'dash',dash:11*c.spd};
@@ -101,8 +101,8 @@ function mkMoves(c){
   if(sp==='rising')M.S={lvl:'S',st:3,ac:14,rc:20,dmg:13*p,rng:58,kb:2,hs:30,bs:14,anim:'rise',rise:13,launch:1,inv0:6};
   if(sp==='grab')M.S={lvl:'S',st:6,ac:4,rc:22,dmg:14.5*p,rng:64,kb:9,hs:40,anim:'S',grab:1,launch:1};
   if(sp==='quake')M.S={lvl:'S',st:14,ac:2,rc:16,anim:'S',quake:1,dmg:12*p};
-  M.CL={lvl:'L',wh:0,st:4,ac:5,rc:7,dmg:4.5*p,rng:58+wr,kb:2,hs:13,bs:9,anim:'CL',low:1};
-  M.CH={lvl:'H',wh:0,st:8,ac:6,rc:16,dmg:8.5*p,rng:84+wr,kb:3,hs:20,bs:13,anim:'CH',low:1,sweep:1,launch:1};
+  M.CL={lvl:'L',wh:0,st:4,ac:5,rc:7,dmg:4.5*p,rng:58+wr,kb:2,hs:12,bs:6,anim:'CL',low:1};
+  M.CH={lvl:'H',wh:0,st:14,ac:6,rc:16,dmg:8.5*p,rng:84+wr,kb:3,hs:20,bs:9,anim:'CH',low:1,sweep:1,launch:1};
   M.JL={lvl:'L',wh:0,st:3,ac:10,rc:4,dmg:5.5*p,rng:62+wr,kb:2.5,hs:15,bs:10,anim:'JL',high:1};
   M.JH={lvl:'H',wh:0,st:5,ac:10,rc:8,dmg:9*p,rng:78+wr,kb:5,hs:20,bs:13,anim:'JH',high:1};
   M.C=Object.assign({},M.S,{lvl:'C',combo:1});
@@ -125,7 +125,7 @@ function newMatch(c1,c2,arena,o){o=o||{};
   M.p[0].pers=o.pers1||PERS[Math.random()*3|0];M.p[1].pers=o.pers2||PERS[Math.random()*3|0];return M;
 }
 function setS(f,s){f.state=s;f.t=0}
-function startMove(M,f,key){const m=f.M[key];f.move=m;f.mkey=key;setS(f,'atk');f.hitThis=0;f.hits=0;
+function startMove(M,f,key){const m=f.M[key];f.move=m;f.mkey=key;setS(f,'atk');f.hitThis=0;f.hits=0;f.blkd=0;f.bHold=f.gb;
   if(key==='C'){M.fx('combo',{f})}
   if(key==='SC'){M.st.cmd[f.idx]++;M.fx('sp',{f})}
   if(key==='K'){M.fx('stance',{f})}
@@ -143,7 +143,7 @@ function doDash(M,f,tw){setS(f,'dash');f.dd=tw;f.vx=f.face*tw*(tw>0?10.5:9)*f.c.
 function stepF(M,f,o,inp){if(f.seqT>0&&--f.seqT===0&&f.state!=='atk')f.seq='';
   f.clock++;f.t++;
   {const d=numpad(f,inp);if(d!==f.pdir){if(d!==5)f.taps.push({d,t:f.clock});if(f.taps.length>10)f.taps.shift();f.pdir=d}}
-  if(f.inv>0)f.inv--;
+  if(f.inv>0)f.inv--;f.gb=inp.b?1:0;if(!inp.b)f.bHold=0;
   const ground=f.y>=0,c=f.c;
   if(ground&&NEUTRAL[f.state])f.face=o.x>f.x?1:-1;
   const fwd=f.face,away=fwd===1?inp.l:inp.r,tow=fwd===1?inp.r:inp.l;
@@ -173,7 +173,7 @@ function stepF(M,f,o,inp){if(f.seqT>0&&--f.seqT===0&&f.state!=='atk')f.seq='';
       if(take(inp,'H')){startMove(M,f,'JH');f.airAtk=1}else if(take(inp,'L')){startMove(M,f,'JL');f.airAtk=1}
       break;
     case 'atk':runMove(M,f,o,inp);break;
-    case 'hit':case 'bstun':if(f.t>=f.stun){if(f.state==='hit')f.inv=Math.max(f.inv,7);setS(f,'idle')}break;
+    case 'hit':case 'bstun':if(f.state==='bstun'&&(inp.b||away))f.blockLow=!!inp.d;if(f.state==='hit'&&inp.b&&f.y>=0&&o.combo>=2&&f.t>=2){goBlock(f,inp);o.combo=0;f.cD=0;break}if(f.t>=f.stun&&inp.b&&f.y>=0){goBlock(f,inp);f.blockStart=-99}else if(f.t>=f.stun){if(f.state==='hit')f.inv=Math.max(f.inv,7);setS(f,'idle')}break;
     case 'down':if(f.t>=(inp.l||inp.r||inp.u||inp.b||anyBtn(inp)?14:30)){setS(f,'getup');f.inv=18}break;
     case 'getup':if(f.t>=9)setS(f,'idle');break;
     case 'dazed':f.vx*=.8;break;
@@ -192,7 +192,9 @@ function land(M,f){
   else if(f.state==='atk'&&f.airAtk){f.airAtk=0;setS(f,'idle')}
   else if(f.state==='launch'){if(f.ko){setS(f,'ko')}else{setS(f,'down');f.inv=60}M.shake=Math.max(M.shake,5);M.fx('land',{f})}
 }
+function goBlock(f,inp){f.seq='';f.seqT=0;f.state='block';f.t=0;f.blockStart=f.clock;f.blockLow=!!inp.d;f.vx=0}
 function runMove(M,f,o,inp){
+  if(inp.b&&!f.bHold&&f.y>=0&&!f.blkd&&!f.move.ult&&f.mkey!=='KC'&&(f.t<f.move.st||f.t>=f.move.st+f.move.ac)&&!f.move.dash&&!f.move.rise){goBlock(f,inp);return}
   const m=f.move,t=f.t,a0=m.st,a1=m.st+m.ac,end=a1+m.rc+(f.hits||!m.wh?0:m.wh);
   if(t===a1+m.rc&&!f.hits&&m.wh)M.st.whiffs[f.idx]++;
   if(m.dash&&t>=a0&&t<a1)f.vx=f.face*m.dash;
@@ -210,7 +212,7 @@ function runMove(M,f,o,inp){
     if(peek(inp,'S')&&(f.meter>=100||(f.meter>=SPC&&f.mkey!=='C'&&f.mkey!=='S'))){take(inp,'S');startMove(M,f,f.meter>=100?'U':'S');return}
   }
   if(f.y>=0&&!m.dash&&!m.rise&&(m.lvl==='L'||m.lvl==='H')&&t<a1){const ax=(inp.r?1:0)-(inp.l?1:0);if(ax)f.vx=Math.abs(f.vx)>2.2?f.vx:ax*2.2*f.c.spd}
-  if(f.y>=0&&!m.ult&&t>=(m.lvl==='K'?8:a1+(m.lvl==='L'?1:m.lvl==='H'?4:8))&&(inp.l||inp.r||inp.u||inp.d||inp.b||(anyBtn(inp)&&t>=a1+(m.lvl==='L'?3:6))||peek(inp,'D'))){if(!f.cpu&&(f.mkey==='L'||f.mkey==='H')&&f.seq&&f.seq.length<3)f.seqT=16;else f.seq='';setS(f,'idle');return}
+  if(f.y>=0&&!f.blkd&&!m.ult&&t>=(m.lvl==='K'?8:a1+(m.lvl==='L'?1:m.lvl==='H'?4:8))&&(inp.l||inp.r||inp.u||inp.d||inp.b||(anyBtn(inp)&&t>=a1+(m.lvl==='L'?3:6))||peek(inp,'D'))){if(!f.cpu&&(f.mkey==='L'||f.mkey==='H')&&f.seq&&f.seq.length<3)f.seqT=16;else f.seq='';setS(f,'idle');return}
   if(t>=end){if(!f.cpu&&(f.mkey==='L'||f.mkey==='H')&&f.seq&&f.seq.length<3){f.seqT=16}else f.seq='';if(f.y<0)setS(f,'jump');else setS(f,'idle')}
 }
 function inRange(f,o,m,M){
@@ -221,15 +223,16 @@ function inRange(f,o,m,M){
   f.cx=f.face>0?Math.max(f.x+14,Math.min(x1,near+8)):Math.min(f.x-14,Math.max(x1,near-8));f.cy=Math.max(6,Math.min(b[2],tp.hi-f.y));
   return true;
 }
+function guardOk(o,m){if(o.gb)return !(m.sweep&&!o.blockLow);return !(m.low&&!o.blockLow)&&!(m.high&&o.blockLow)}
 function applyHit(M,f,o,m,dir){
   if(o.state==='atk'&&o.mkey==='K'&&o.t>=o.move.st&&o.t<o.move.st+o.move.ac&&!m.grab&&!m.isProj&&M.phase==='fight'){
     M.st.counters[o.idx]++;o.face=f.x>o.x?1:-1;startMove(M,o,'KC');o.inv=16;M.fx('counter',{f:o,o:f,kind:'stance'});applyHit(M,o,f,o.M.KC,o.face);o.hitThis=1;return}
-  if(o.state==='block'&&!m.grab&&o.y>=0&&!(m.low&&!o.blockLow)&&!(m.high&&o.blockLow)&&o.clock-o.blockStart<=4&&!o.cpuParryBlock&&M.phase==='fight'){
+  if(o.state==='block'&&!m.grab&&o.y>=0&&guardOk(o,m)&&o.clock-o.blockStart<=4&&!o.cpuParryBlock&&M.phase==='fight'){
     M.st.parries[o.idx]++;o.meter=Math.min(100,o.meter+12);if(!m.isProj){setS(f,'hit');f.stun=20;f.vx=-dir*3}o.blockStart=-99;M.stop=M.fast?0:8;M.fx('parry',{f:o,o:f});return}
-  const blocking=(o.state==='block'||o.state==='bstun')&&!m.grab&&o.y>=0&&!(m.low&&!o.blockLow)&&!(m.high&&o.blockLow);
+  const blocking=(o.state==='block'||o.state==='bstun')&&!m.grab&&o.y>=0&&guardOk(o,m);
   if((o.state==='block'||o.state==='bstun')&&!blocking&&!m.grab)M.st.mixups[f.idx]++;
   let dmg=m.dmg;
-  if(blocking){if(m.lvl!=='L'&&m.lvl!=='H')o.hp-=dmg*.12;setS(o,'bstun');o.stun=m.bs||10;o.vx=dir*((m.kb||4)*.7+1);f.meter=Math.min(100,f.meter+3);o.meter=Math.min(100,o.meter+4);M.st.blocked[o.idx]++;if(!m.isProj&&Math.abs(o.x-f.x)<130)f.vx-=dir*2.5;if(M.training&&o.hp<=0)o.hp=1;M.stop=M.fast?0:4;M.fx('block',{f,o});if(o.hp<=0){o.hp=0;KO(M,f,o)}return}
+  if(blocking){if(m.lvl!=='L'&&m.lvl!=='H')o.hp-=dmg*.05;setS(o,'bstun');o.stun=m.bs||10;if(!m.isProj)f.blkd=1;o.vx=dir*(m.isProj?3:(m.lvl==='L'?1.4:(m.kb||4)*.3+.6));f.meter=Math.min(100,f.meter+3);o.meter=Math.min(100,o.meter+7);M.st.blocked[o.idx]++;if(M.training&&o.hp<=0)o.hp=1;M.stop=M.fast?0:4;M.fx('block',{f,o});if(o.hp<=0){o.hp=0;KO(M,f,o)}return}
   if(m.grab&&o.y<0)return;
   let ch=false;if(o.state==='atk'&&o.move&&o.t<o.move.st&&!m.isProj){ch=true;dmg*=1.3;M.st.counters[f.idx]++}
   if(f.M.tip&&!m.isProj&&m.rng&&Math.abs(o.x-f.x)>hitDist(f,o,f.mkey)*.82){dmg*=1.15;M.st.tips[f.idx]++;M.fx('tip',{f,o})}
@@ -284,6 +287,7 @@ function ai(M,f,o){
     if(o.state==='jump'&&o.vy>-3&&d<reach(f,o,'H')+25&&Math.random()<(.03+Math.min(.22,h.jump*.035))*D){I.buf.H=1;return I}
     if(o.state==='atk'&&o.move&&!o.hitThis&&o.t>o.move.st+o.move.ac&&d<reach(f,o,'H')&&Math.random()<(P==='pat'?.07:P==='ctr'?.05:.03)*D){I.buf[d<reach(f,o,'L')?'L':'H']=1;return I}
     if(P==='ctr'&&o.state==='atk'&&o.move&&o.move.lvl==='H'&&d<165&&o.t<o.move.st-2&&Math.random()<(.05+Math.min(.12,h.heavy*.02))*D){f.aiS=scriptFor('214','H');aiScript(f,o,I);return I}}
+  if(NEUTRAL[f.state]&&f.y===0&&o.state==='atk'&&o.blkd&&d<reach(f,o,'L')&&Math.random()<.3*D){I.buf.L=1;return I}
   const threat=(o.state==='atk'&&d<240&&o.t<o.move.st+o.move.ac)||M.projs.some(p=>p.o===o&&Math.abs(p.x-f.x)<200&&!p.low);
   const lowThreat=M.projs.some(p=>p.o===o&&p.low&&Math.abs(p.x-f.x)<150);
   if(lowThreat&&Math.random()<.5*D){I.u=1;I[tow]=1;return I}
@@ -292,7 +296,7 @@ function ai(M,f,o){
   if(threat&&NEUTRAL[f.state]&&o.state==='atk'&&Math.abs(o.x-f.x)<165&&o.t<o.move.st-2&&Math.random()<.015*D){f.aiS=scriptFor('214','H');aiScript(f,o,I);return I}
   if(o.state==='atk'){const id=o.clock-o.t;if(f.aiSeen!==id){f.aiSeen=id;f.aiRoll=Math.random()}}else if(M.clock%20===0)f.aiRoll=Math.random();
   const slow=o.state==='atk'&&o.move&&o.move.st>=7,react=o.state!=='atk'||(slow?o.t>=6:true);
-  if(threat&&react&&NEUTRAL[f.state]&&f.aiRoll<(slow?.68:.45)*D*(P==='agg'?.8:P==='pat'?1.2:1)){I.b=1;f.aiLow=o.state==='atk'&&o.move&&o.move.low?Math.random()<.7*D:Math.random()<.15+Math.min(.4,h.lows*.06);f.aiHold=8;f.cpuParryBlock=Math.random()>(P==='ctr'?.35:.15)*D;return I}
+  if(threat&&react&&NEUTRAL[f.state]&&f.aiRoll<(slow?.86:.66)*D*(P==='agg'?.8:P==='pat'?1.2:1)){I.b=1;f.aiLow=o.state==='atk'&&o.move&&o.move.low?Math.random()<.7*D:Math.random()<.15+Math.min(.4,h.lows*.06);f.aiHold=8;f.cpuParryBlock=Math.random()>(P==='ctr'?.35:.15)*D;return I}
   f.aiT--;
   if(f.aiT<=0){f.aiT=(8+Math.random()*18)/D*(P==='agg'?.75:P==='pat'?1.25:1);const r=Math.random(),sp=f.c.sp,ranged=sp==='proj'||sp==='reach'||sp==='quake';
     if(f.meter>=100&&d<170&&r<.6)f.aiPlan='S';
