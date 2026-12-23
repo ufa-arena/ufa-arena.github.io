@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>UFA</title>
+<link rel="preload" as="image" href="sprites/logo.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Inter:wght@400;600;800&display=swap">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -31,7 +32,16 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .adot{background:#e2701f;color:#1a0c05;border-color:#3a1a08}
 /* title */
 #title{align-items:center;justify-content:space-between;padding:40px 64px}
-#title h1{margin:0;font-family:Cinzel,serif;font-weight:900;font-size:96px;line-height:.9;letter-spacing:6px;color:#f6eee6;text-shadow:0 4px 0 #3a1a08,0 0 30px rgba(226,112,31,.45)}
+#title h1{margin:6px 0 12px;line-height:0}
+#title h1 img{width:min(400px,46vw);height:auto;opacity:0;filter:drop-shadow(0 5px 3px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(255,120,30,.45))}
+#title h1 img.in{opacity:1;animation:lgIn .5s cubic-bezier(.6,0,1,.6) both,lgGlow 3.2s .6s ease-in-out infinite}
+#title:not(.hidden){animation:lgShake .34s .42s linear}
+@keyframes lgIn{0%{opacity:0;transform:translateY(-60px) scale(2.3)}78%{opacity:1;transform:none}88%{transform:scale(1.05,.95)}100%{transform:none}}
+@keyframes lgGlow{0%,100%{filter:drop-shadow(0 5px 3px rgba(0,0,0,.75)) drop-shadow(0 0 16px rgba(255,120,30,.35))}50%{filter:drop-shadow(0 5px 3px rgba(0,0,0,.75)) drop-shadow(0 0 30px rgba(255,130,40,.75))}}
+@keyframes lgShake{0%,100%{transform:none}15%{transform:translate(-7px,5px)}35%{transform:translate(6px,-4px)}55%{transform:translate(-4px,3px)}75%{transform:translate(3px,-1px)}}
+.lgom{position:absolute;left:45%;top:18px;transform:translateX(-50%);width:184px;height:auto;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.8)) drop-shadow(0 0 12px rgba(255,120,30,.4))}
+#mStoryL{text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){#title h1 img.in,#title:not(.hidden){animation:none}}
 .kick{margin:0;font-size:12px;letter-spacing:4px;font-weight:600;color:#e9a46a}
 .sub{margin:8px 0 0;font-size:13px;color:#d9cbbd}
 #lang{position:absolute;top:18px;right:64px;display:flex;gap:4px;padding:3px;border-radius:18px;background:#1d1611;border:2px solid #3a1a08}
@@ -158,7 +168,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 <div id="title" class="screen">
   <div>
     <p class="kick" data-t="kicker"></p>
-    <h1>UFA</h1>
+    <h1 class="lgo"><img src="sprites/logo.webp" alt="UFA" width="894" height="396" onload="this.classList.add('in')"></h1>
     <p class="sub" data-t="tagline"></p>
   </div>
   <div style="display:flex;align-items:center;gap:14px">
@@ -201,7 +211,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 <div id="menu" class="screen hidden">
   <canvas id="menuArt" width="600" height="800" aria-hidden="true"></canvas>
   <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end">
-    <h1 style="margin:0;font-family:Cinzel,serif;font-weight:900;font-size:54px;letter-spacing:5px;color:#f6eee6;text-shadow:0 3px 0 #3a1a08">UFA</h1>
+    <img class="lgom" src="sprites/logo.webp" alt="UFA" width="894" height="396">
     <div class="mlist">
       <button class="mi main" id="mFight"><span data-t="mFight"></span><small data-t="mFightS"></small></button>
       <button class="mi" id="mOnline"><span data-t="mOnline"></span><span class="lock" data-t="beta"></span></button>
