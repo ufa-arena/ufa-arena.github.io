@@ -147,8 +147,11 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .mi:focus-visible,.mi:hover{outline:none;border-color:#f29a52}
 .lock{font-size:9px;padding:3px 8px;border-radius:10px;background:#3a2e26;color:#d9cbbd;letter-spacing:1px}
 #gallery{padding:16px 56px;gap:22px;align-items:stretch;background:rgba(6,5,6,.86)}
-#galArt{width:300px;height:408px;flex:none}
-.gtxt{flex:1;display:flex;flex-direction:column;gap:6px;overflow:auto;padding-right:6px}
+#galArt{display:none}
+#story.sc{justify-content:flex-start!important;padding-left:60px}#story.sc #stArt{display:none}#story.sc #stTxt{text-shadow:0 1px 4px #000}#stArt{border-radius:14px}#stGo,#stQuit{text-transform:uppercase}
+#stTxt h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:38px;line-height:1.15;letter-spacing:1px;margin:0 0 6px}
+#resultOv.sc{padding-right:36%}#resultOv.sc #resStats{text-align:center;max-width:470px;text-shadow:0 1px 4px #000}
+.gtxt{flex:0 0 545px;text-shadow:0 1px 3px #000;display:flex;flex-direction:column;gap:6px;overflow:auto;padding-right:6px}
 .gtxt h2{margin:0;font-family:Anton,Impact,sans-serif;font-weight:900;font-size:32px;line-height:1}
 .gtxt p{margin:0;font-size:12.5px;line-height:1.45;color:#d9cbbd}
 .gcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;font-size:12px;color:#d9cbbd}
@@ -239,8 +242,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 <div id="gallery" class="screen hidden">
   <canvas id="galArt" width="600" height="816" aria-hidden="true"></canvas>
   <div class="gtxt" id="galTxt"></div>
-  <div style="position:absolute;left:24px;top:14px;display:flex;gap:16px;align-items:center"><button class="bbtn" id="galBack"><span class="bdot">B</span><span data-t="back"></span></button></div>
-  <button class="pill" id="galSheet" style="position:absolute;left:380px;bottom:14px" data-t="sheet"></button>
+  <div style="position:absolute;left:56px;bottom:14px;display:flex;gap:16px;align-items:center;text-shadow:0 1px 4px #000"><button class="bbtn" id="galBack"><span class="bdot">B</span><span data-t="back"></span></button></div>
+  <button class="pill" id="galSheet" style="position:absolute;right:228px;bottom:15px" data-t="sheet"></button>
   <div class="gnav" style="position:absolute;right:56px;bottom:14px"><button class="sq" id="galPrev" aria-label="Précédent">◀</button><span id="galN" style="font-size:12px;font-weight:700;width:44px;text-align:center"></span><button class="sq" id="galNext" aria-label="Suivant">▶</button></div>
 </div>
 <div id="options" class="screen hidden">
@@ -345,6 +348,10 @@ function resize(){const dpr=devicePixelRatio||1;DPR=Math.min(dpr,QUAL>=2?2:QUAL=
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,200));if(window.visualViewport)visualViewport.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(document.getElementById('wrap'));resize();
 // sprites
 const IMG={};let loaded=0,toLoad=0;
+// scenes peintes de l'Histoire (ajouter ici le nom du combattant quand son image existe)
+const SCN={};setTimeout(()=>{for(const k of ['ren', 'dario', 'selene']){const im=new Image();im.src='sprites/sc_'+k+'.webp';SCN[k]=im}},1500);
+// fond peint : le combattant a droite, la gauche sombre pour le texte ; sans scene, on prend son portrait
+function sceneBg(id,a,b){const S=SCN[id],ok=S&&S.complete&&S.naturalWidth;return ok?`linear-gradient(90deg,rgba(8,5,5,.92) 0,rgba(8,5,5,.8) ${a}%,rgba(8,5,5,0) ${b}%),url(sprites/sc_${id}.webp) right 22%/cover no-repeat,#0a0606`:`linear-gradient(90deg,#0b0707 0,#0b0707 52%,rgba(11,7,7,0) 78%),url(sprites/pt_${id}.webp) right 14%/auto 134% no-repeat,#0b0707`}
 // portraits peints ; PF = centre du visage et demi-largeur, en part de l'image (largeur, hauteur, largeur)
 const PT={};for(const c of CH){const im=new Image();im.onload=()=>{if(G.mode==='select')drawPortraits()};im.src='sprites/pt_'+c.id+'.webp';PT[c.id]=im}
 const PF={kair:[.53,.2,.185],selene:[.485,.205,.18],dario:[.505,.215,.18],ren:[.5,.195,.18],greta:[.545,.2,.19],ashar:[.505,.2,.185],nyx:[.52,.215,.18],ogun:[.515,.195,.19]};
@@ -1075,9 +1082,10 @@ function storyBegin(){const c=G.p1,ops=CH.map((_,i)=>i).filter(i=>i!==c);for(let
 function storyPages(){const S=G.S,c=CH[S.c];return null}
 function storyShow(){const S=G.S,c=CH[S.c],sid=c.id;G.mode='story';show('story');const art=$('stArt'),x=art.getContext('2d');x.clearRect(0,0,art.width,art.height);let txt='',kick='';
   const drawPose=(cc,pose,xx,flip,sk)=>{const mt=META[cc.id][pose];let im=sk?skinImg(cc.id,pose,sk):IMG[cc.id+'_'+pose];if(!im||!im.complete)return;const sc=Math.min(380/mt.h,300/mt.w);x.save();x.translate(xx,400);if(flip)x.scale(-1,1);x.drawImage(im,-mt.ax*sc,-mt.h*sc,mt.w*sc,mt.h*sc);x.restore()};
+  {const st=$('story'),sc=S.pg!==2;st.classList.toggle('sc',sc);st.style.background=sc?sceneBg(sid,38,64):'rgba(5,4,5,.6)'}
   if(S.pg===0){kick=c.title[LANG].toUpperCase();txt=`<h2>${c.name}</h2><p>${c.bio[LANG]}</p>`;drawPose(c,'guard',300,false,G.skin1);G.arena=HOME[sid]}
   else if(S.pg===1){kick=s2('st').toUpperCase();txt=`<p>${s2('bell')}</p><p>${STORY[sid].i[LANG]}</p>`;drawPose(c,'win',300,false,G.skin1)}
-  else if(S.pg===2){const o=CH[S.ops[S.i]],boss=S.i===7;kick=s2('fight').toUpperCase()+' '+(S.i+1)+' / 8';txt=`<h2>${c.name.split(' ')[0]} <span style="color:#e2701f">VS</span> ${boss?s2('bossN'):o.name}</h2><p>${boss?s2('boss'):'« '+WINQ[o.id][LANG]+' »'}</p><p style="color:#c9b8a6;font-size:12px">${PERSN[storyPers(S.i)][LANG]} · ${ARENAS[boss?4:HOME[o.id]][LANG]}</p>`;drawPose(c,'guard',170,false,G.skin1);drawPose(o,'guard',440,true,boss?3:0);G.arena=boss?4:HOME[o.id]}
+  else if(S.pg===2){const o=CH[S.ops[S.i]],boss=S.i===7;kick=s2('fight').toUpperCase()+' '+(S.i+1)+' / 8';txt=`<h2>${c.name.split(' ')[0]} <span style="color:#e2701f">VS</span> ${boss?s2('bossN'):o.name}</h2><p>${boss?s2('boss'):'« '+WINQ[o.id][LANG]+' »'}</p><p style="color:#c9b8a6;font-size:12px">${PERSN[storyPers(S.i)][LANG]} · ${ARENAS[boss?4:HOME[o.id]][LANG]}</p>`;if(ptOk(c.id)&&ptOk(o.id)){const half=(id,L,dk)=>{x.save();x.beginPath();if(L){x.moveTo(0,0);x.lineTo(345,0);x.lineTo(243,400);x.lineTo(0,400)}else{x.moveTo(357,0);x.lineTo(600,0);x.lineTo(600,400);x.lineTo(255,400)}x.clip();if(dk)x.filter='grayscale(1) brightness(.5) contrast(1.3)';ptDraw(x,id,L?0:255,0,345,400,.86,.36,L?.56:.44);x.filter='none';x.restore()};half(c.id,1,0);half(o.id,0,boss);x.strokeStyle='#f07a22';x.lineWidth=7;x.beginPath();x.moveTo(351,-4);x.lineTo(249,404);x.stroke();x.font='400 78px Anton, Impact, sans-serif';x.textAlign='center';x.lineJoin='round';x.lineWidth=14;x.strokeStyle='#0b0605';x.strokeText('VS',300,232);x.fillStyle='#ffd86a';x.fillText('VS',300,232)}else{drawPose(c,'guard',170,false,G.skin1);drawPose(o,'guard',440,true,boss?3:0)}G.arena=boss?4:HOME[o.id]}
   else if(S.pg===3){kick=s2('end').toUpperCase();txt=`<p>${STORY[sid].e1[LANG]}</p>`;drawPose(c,'win',300,false,G.skin1)}
   else if(S.pg===4){kick=s2('end').toUpperCase();txt=`<p>${STORY[sid].e2[LANG]}</p>`;drawPose(c,'guard',300,false,G.skin1)}
   $('stKick').textContent=kick;$('stKick').style.color=c.acc;$('stTxt').innerHTML=txt;$('stGo').textContent=S.pg===2?s2('fight'):s2('next')}
@@ -1161,7 +1169,7 @@ document.querySelectorAll('[data-oa]').forEach(b=>b.onclick=()=>{WARP=b.dataset.
 function artTo(cvs,c,pose,flip){const x=cvs.getContext('2d'),im=IMG[c.id+'_'+pose],mt=META[c.id][pose];x.clearRect(0,0,cvs.width,cvs.height);if(!im.complete||!im.naturalWidth)return;const s=Math.min(cvs.height*.96/mt.h,cvs.width*.98/mt.w);x.save();if(flip){x.translate(cvs.width,0);x.scale(-1,1)}x.drawImage(im,(cvs.width-mt.w*s)/2,cvs.height-mt.h*s,mt.w*s,mt.h*s);x.restore()}
 function drawMenuArt(){const c=CH[(G.clock/240|0)%CH.length];{const v=$('menuArt'),x=v.getContext('2d');v.classList.remove('go');void v.offsetWidth;v.classList.add('go');if(ptOk(c.id)){x.clearRect(0,0,600,800);ptDraw(x,c.id,0,0,600,800,1,.2);x.font='400 74px Anton, Impact, sans-serif';x.textAlign='center';x.lineWidth=12;x.lineJoin='round';x.strokeStyle='#0b0605';x.fillStyle='#f6eee6';const nm=(c.id==='ashar'?'Ashar':c.name.split(' ')[0]).toUpperCase();x.strokeText(nm,300,668);x.fillText(nm,300,668);x.fillStyle=c.acc;x.fillRect(210,686,180,8);return}}artTo($('menuArt'),c,META2[c.id]?'guard':'stance',META2[c.id]?false:c.nat<0)}
 G.gal=0;
-function buildGallery(){const c=CH[G.gal],sw=SW[c.id],sb=(l,v)=>statBar(l,v,c.acc);artTo($('galArt'),c,META2[c.id]?'guard':'stance',META2[c.id]?false:c.nat<0);$('galN').textContent=(G.gal+1)+' / '+CH.length;
+function buildGallery(){const c=CH[G.gal],sw=SW[c.id],sb=(l,v)=>statBar(l,v,c.acc);$('gallery').style.background=sceneBg(c.id,46,74);$('galN').textContent=(G.gal+1)+' / '+CH.length;
   $('galTxt').innerHTML=`<p class="kick" style="color:${c.acc}">${c.title[LANG].toUpperCase()}</p><h2>${c.name}</h2><p><b>${t('person')} :</b> ${PERSO[c.id][LANG]}</p><p><b>${t('story')} :</b> ${c.bio[LANG]}</p>
   <div class="gcols"><div><b>${t('strong')}</b><br>${sw.s[LANG]}</div><div><b>${t('weak')}</b><br>${sw.w[LANG]}</div></div>
   <div class="stats" style="max-width:260px">${sb(t('spd'),Math.min(1,(c.spd-.6)/.8))}${sb(t('pow'),Math.min(1,(c.pow-.6)/.9))}${sb(t('hp'),Math.min(1,(c.hp-70)/60))}</div>
@@ -1194,7 +1202,7 @@ $('again').onclick=()=>{if(G.net==='guest')return;if(G.S){$('resultOv').classLis
 function showResult(){if(!G.M||!G.M.winner)return;const M=G.M,me=G.net==='guest'?1:0,won=M.winner===M.p[me];$('resKick').textContent=M.winner.c.name.toUpperCase()+' '+t('wins').toUpperCase();$('resTitle').textContent=won?t('win'):t('lose');$('resTitle').style.color=won?'#ffd86a':'#e25a4a';
   G.resWon=won;let extra='';if(G.net&&G.ranked){const me2=PROG.elo||1000,op=NET.oppElo||1000,ex=1/(1+Math.pow(10,(op-me2)/400)),dl=Math.round(32*((won?1:0)-ex));PROG.elo=Math.max(0,me2+dl);saveProg();const tt=tier(PROG.elo);extra=` · ${dl>=0?'+':''}${dl} pts → ${PROG.elo} (${tt[1]})`}if(!G.net&&!G.training){const un=recordResult(won);extra=` · ${s2('streak')} ${PROG.streak} · ${s2('best')} ${PROG.best}`+(un.length?' · '+s2('unl')+' : '+un.map(k=>k[LANG]).join(', '):'')}
   $('resStats').innerHTML=`<i>« ${WINQ[M.winner.c.id][LANG]} »</i><br>${t('maxc')} : ${M.st.maxCombo[0]} · ${t('dealt')} : ${Math.round(M.st.dmg[0])} · ${t('combo')} : ${M.st.combos[0]}${extra}`;
-  $('again').textContent=G.S?(won?s2('next'):s2('retry')):t('rematch');voice(M.winner.c,'win');{const o=$('resultOv'),id=M.winner.c.id;o.style.background=ptOk(id)?`linear-gradient(90deg,rgba(5,4,5,.1) 0,rgba(5,4,5,.8) 50%,rgba(5,4,5,.88)),url(sprites/pt_${id}.webp) left 18%/auto 190% no-repeat,rgba(5,4,5,.88)`:''}$('resultOv').classList.remove('hidden')}
+  $('again').textContent=G.S?(won?s2('next'):s2('retry')):t('rematch');voice(M.winner.c,'win');{const o=$('resultOv'),id=M.winner.c.id;o.classList.toggle('sc',!!ptOk(id));o.style.background=ptOk(id)?sceneBg(id,48,76):''}$('resultOv').classList.remove('hidden')}
 // buttons
 document.querySelectorAll('.gb').forEach(b=>{const k=b.dataset.k;
   const dn=e=>{e.preventDefault();b.classList.add('on');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');press(k,1);snd('x');if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}try{b.setPointerCapture(e.pointerId)}catch(_){}},up=()=>{b.classList.remove('on');if(k==='b')press('b',0)};
