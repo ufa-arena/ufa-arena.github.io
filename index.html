@@ -151,7 +151,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #story.sc{justify-content:flex-start!important;padding-left:60px}#story.sc #stArt{display:none}#story.sc #stTxt{text-shadow:0 1px 4px #000}#stArt{border-radius:14px}#stGo,#stQuit{text-transform:uppercase}
 #stTxt h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:38px;line-height:1.15;letter-spacing:1px;margin:0 0 6px}
 #resultOv.sc{padding-right:36%}#resultOv.sc #resStats{text-align:center;max-width:470px;text-shadow:0 1px 4px #000}
-.gtxt{flex:0 0 545px;text-shadow:0 1px 3px #000;display:flex;flex-direction:column;gap:6px;overflow:auto;padding-right:6px}
+.gtxt{flex:0 0 470px;text-shadow:0 1px 3px #000;display:flex;flex-direction:column;gap:6px;overflow:auto;padding-right:6px}
 .gtxt h2{margin:0;font-family:Anton,Impact,sans-serif;font-weight:900;font-size:32px;line-height:1}
 .gtxt p{margin:0;font-size:12.5px;line-height:1.45;color:#d9cbbd}
 .gcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;font-size:12px;color:#d9cbbd}
@@ -352,7 +352,7 @@ function keepImg(im){if(!im||im._k)return;im._k=1;let n=0;const src=im.src,again
 // sprites
 const IMG={};let loaded=0,toLoad=0;
 // scenes peintes de l'Histoire (ajouter ici le nom du combattant quand son image existe)
-const SCN={};setTimeout(()=>{for(const k of ['ren', 'dario', 'selene']){const im=new Image();im.src='sprites/sc_'+k+'.webp';SCN[k]=im}},1500);
+const SCN={};setTimeout(()=>{for(const k of CH.map(c=>c.id)){const im=new Image();im.src='sprites/sc_'+k+'.webp';SCN[k]=im}},1500);
 // fond peint : le combattant a droite, la gauche sombre pour le texte ; sans scene, on prend son portrait
 function sceneBg(id,a,b){const S=SCN[id],ok=S&&S.complete&&S.naturalWidth;return ok?`linear-gradient(90deg,rgba(8,5,5,.92) 0,rgba(8,5,5,.8) ${a}%,rgba(8,5,5,0) ${b}%),url(sprites/sc_${id}.webp) right 22%/cover no-repeat,#0a0606`:`linear-gradient(90deg,#0b0707 0,#0b0707 52%,rgba(11,7,7,0) 78%),url(sprites/pt_${id}.webp) right 14%/auto 134% no-repeat,#0b0707`}
 // portraits peints ; PF = centre du visage et demi-largeur, en part de l'image (largeur, hauteur, largeur)
