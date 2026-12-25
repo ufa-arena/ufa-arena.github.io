@@ -1,38 +1,38 @@
 //CORE-START
 let W=960;const GW=960,H=440,FLOOR=378,STAGE=1600;
 const CH=[
-{id:'kair',fin:{seq:'262',btn:'H',dist:'close',n:{fr:'Ensevelissement',en:'Buried in Sand'}},combo:'LLH',name:'Kaïr Sablenoir',nat:-1,bh:1.0,bw:1.0,acc:'#ffb347',fx:'#f3c98a',wpn:'blades',sp:'dash',spd:1.25,pow:0.874,hp:108,
+{id:'kair',fin:{seq:'262',btn:'H',dist:'close',n:{fr:'Ensevelissement',en:'Buried in Sand'}},combo:'LLH',name:'Kaïr Sablenoir',nat:-1,bh:1.0,bw:1.0,acc:'#ffb347',fx:'#f3c98a',wpn:'blades',sp:'dash',spd:1.25,pow:0.871,hp:108,
  title:{fr:'Le Fantôme des Dunes',en:'The Dune Ghost'},
  bio:{fr:'Dernier gardien d’une tribu engloutie par les sables. On lui a promis qu’en gagnant, son peuple reverrait l’eau.',en:'Last guardian of a tribe swallowed by the sands. He was promised that if he wins, his people will see water again.'},
  spN:{fr:'Lame des Sables',en:'Sand Blade'},ulN:{fr:'Tempête Écarlate',en:'Scarlet Storm'}},
-{id:'selene',fin:{seq:'646',btn:'H',dist:'far',n:{fr:'Jugement Stellaire',en:'Stellar Judgement'}},combo:'LHH',name:'Séléné Astrée',nat:1,bh:0.99,bw:1.0,acc:'#ffd86a',fx:'#fff3c0',wpn:'spear',sp:'reach',spd:1.0,pow:0.984,hp:90,
+{id:'selene',fin:{seq:'646',btn:'H',dist:'far',n:{fr:'Jugement Stellaire',en:'Stellar Judgement'}},combo:'LHH',name:'Séléné Astrée',nat:1,bh:0.99,bw:1.0,acc:'#ffd86a',fx:'#fff3c0',wpn:'spear',sp:'etoile',spd:1.0,pow:1.022,hp:90,
  title:{fr:'La Lance des Étoiles',en:'The Star Lance'},
  bio:{fr:'Chevalière chassée de son ordre céleste pour une faute qu’elle n’a pas commise. Elle se bat pour retrouver son nom.',en:'A knight cast out of her celestial order for a crime she did not commit. She fights to win back her name.'},
  spN:{fr:'Lance Polaire',en:'Polar Lance'},ulN:{fr:'Chute des Constellations',en:'Falling Constellations'}},
-{id:'dario',fin:{seq:'228',btn:'H',dist:'close',n:{fr:'Dernier K.O.',en:'Last K.O.'}},combo:'LLL',name:'Dario Vance',nat:-1,bh:1.04,bw:1.08,acc:'#ff3a4a',fx:'#ff8a8a',wpn:'fists',sp:'rising',spd:1.05,pow:1.044,hp:106,
+{id:'dario',fin:{seq:'228',btn:'H',dist:'close',n:{fr:'Dernier K.O.',en:'Last K.O.'}},combo:'LLL',name:'Dario Vance',nat:-1,bh:1.04,bw:1.08,acc:'#ff3a4a',fx:'#ff8a8a',wpn:'fists',sp:'rising',spd:1.05,pow:1.041,hp:106,
  title:{fr:'Le Poing de la Rue',en:'The Street Fist'},
  bio:{fr:'Roi des combats clandestins, criblé de dettes. Une seule victoire ici effacerait tout.',en:'King of underground fights, buried in debt. One win here would wipe it all away.'},
  spN:{fr:'Uppercut Rage',en:'Rage Uppercut'},ulN:{fr:'Dernier Round',en:'Final Round'}},
-{id:'ren',fin:{seq:'442',btn:'L',dist:'mid',n:{fr:'Mille Coupures',en:'Thousand Cuts'}},combo:'LHL',name:'Ren Kageyuki',nat:-1,bh:0.96,bw:.95,acc:'#a080ff',fx:'#c8b0ff',wpn:'katana',sp:'proj',proj:'shuriken',spd:1.28,pow:1.025,hp:93,
+{id:'ren',fin:{seq:'442',btn:'L',dist:'mid',n:{fr:'Mille Coupures',en:'Thousand Cuts'}},combo:'LHL',name:'Ren Kageyuki',nat:-1,bh:0.96,bw:.95,acc:'#a080ff',fx:'#c8b0ff',wpn:'katana',sp:'proj',proj:'shuriken',spd:1.28,pow:0.934,hp:93,
  title:{fr:'L’Ombre Sans Clan',en:'The Clanless Shadow'},
  bio:{fr:'Ninja banni de son clan pour avoir refusé une mission. Il veut savoir qui a sonné la Grande Cloche.',en:'A ninja banished for refusing a mission. He wants to know who rang the Great Bell.'},
  spN:{fr:'Shuriken d’Ombre',en:'Shadow Shuriken'},ulN:{fr:'Mille Ombres',en:'Thousand Shadows'}},
-{id:'greta',fin:{seq:'662',btn:'H',dist:'close',n:{fr:'Presse Hydraulique',en:'Hydraulic Press'}},combo:'HHH',name:'Greta Rivet',nat:-1,bh:1.05,bw:1.25,acc:'#ff8a2a',fx:'#ffc27a',wpn:'gauntlet',sp:'grab',spd:.82,pow:0.816,hp:119,
+{id:'greta',fin:{seq:'662',btn:'H',dist:'close',n:{fr:'Presse Hydraulique',en:'Hydraulic Press'}},combo:'HHH',name:'Greta Rivet',nat:-1,bh:1.05,bw:1.25,acc:'#ff8a2a',fx:'#ffc27a',wpn:'gauntlet',sp:'grab',spd:.82,pow:0.809,hp:119,
  title:{fr:'La Forge Vivante',en:'The Living Forge'},
  bio:{fr:'Forgeronne du Nord qui a fabriqué son propre bras d’acier. Elle veut prouver que sa machine vaut tous les dons.',en:'A northern smith who built her own steel arm. She wants to prove her machine beats any gift.'},
  spN:{fr:'Étau de Vapeur',en:'Steam Vice'},ulN:{fr:'Surchauffe',en:'Overheat'}},
-{id:'ashar',fin:{seq:'246',btn:'S',dist:'far',n:{fr:'Bûcher Sacré',en:'Sacred Pyre'}},combo:'HLL',name:'Frère Ashar',nat:-1,bh:1.0,bw:1.0,acc:'#ffb347',fx:'#ff7a2a',wpn:'flame',sp:'proj',proj:'fire',spd:1.0,pow:1.106,hp:104,
+{id:'ashar',fin:{seq:'246',btn:'S',dist:'far',n:{fr:'Bûcher Sacré',en:'Sacred Pyre'}},combo:'HLL',name:'Frère Ashar',nat:-1,bh:1.0,bw:1.0,acc:'#ffb347',fx:'#ff7a2a',wpn:'flame',sp:'proj',proj:'fire',spd:1.0,pow:1.099,hp:104,
  title:{fr:'Le Moine Braise',en:'The Ember Monk'},
  bio:{fr:'Moine qui a fait vœu de ne jamais frapper. La Cloche l’a appelé quand même. Il se bat pour comprendre pourquoi.',en:'A monk who swore never to strike. The Bell called him anyway. He fights to understand why.'},
  spN:{fr:'Paume de Braise',en:'Ember Palm'},ulN:{fr:'Cent Flammes',en:'Hundred Flames'}},
-{id:'nyx',fin:{seq:'462',btn:'L',dist:'mid',n:{fr:'Baiser de Venin',en:'Venom Kiss'}},combo:'HLH',name:'Nyx Velours',nat:-1,bh:0.95,bw:.92,acc:'#4af08a',fx:'#9affc0',wpn:'whip',sp:'reach',spd:1.18,pow:1.266,hp:101,
+{id:'nyx',fin:{seq:'462',btn:'L',dist:'mid',n:{fr:'Baiser de Venin',en:'Venom Kiss'}},combo:'HLH',name:'Nyx Velours',nat:-1,bh:0.95,bw:.92,acc:'#4af08a',fx:'#9affc0',wpn:'whip',sp:'reach',spd:1.18,pow:1.28,hp:101,
  title:{fr:'La Chaîne Venimeuse',en:'The Venom Chain'},
  bio:{fr:'Assassin d’une cour masquée. Sa dernière cible était déjà dans l’arène. Son contrat n’est pas fini.',en:'Assassin of a masked court. Her last target was already in the arena. Her contract is not done.'},
  spN:{fr:'Morsure de Chaîne',en:'Chain Bite'},ulN:{fr:'Venin Noir',en:'Black Venom'}},
-{id:'ogun',fin:{seq:'222',btn:'H',dist:'mid',n:{fr:'Foudre Ancestrale',en:'Ancestral Lightning'}},combo:'HHL',name:'Ogun',nat:-1,bh:1.2,bw:1.3,acc:'#6ab0ff',fx:'#bfe0ff',wpn:'staff',sp:'quake',spd:.76,pow:0.981,hp:112,
+{id:'ogun',fin:{seq:'222',btn:'H',dist:'mid',n:{fr:'Foudre Ancestrale',en:'Ancestral Lightning'}},combo:'HHL',name:'Ogun',nat:-1,bh:1.2,bw:1.3,acc:'#6ab0ff',fx:'#bfe0ff',wpn:'staff',sp:'ciel',spd:.76,pow:1.04,hp:112,
  title:{fr:'Le Tonnerre Ancien',en:'The Ancient Thunder'},
  bio:{fr:'Chaman géant qui parle aux orages. Les esprits lui ont dit qu’un monde mourra si le mauvais champion gagne.',en:'A giant shaman who speaks with storms. The spirits warned him a world will die if the wrong champion wins.'},
- spN:{fr:'Onde Tonnerre',en:'Thunder Wave'},ulN:{fr:'Colère des Cieux',en:'Wrath of the Skies'}}
+ spN:{fr:'Foudre du Ciel',en:'Sky Thunder'},ulN:{fr:'Colère des Cieux',en:'Wrath of the Skies'}}
 ];
 const SPC=34;
 // regles : coup lourd = coup normal x 1,25 (mais plus lent) ; attaque speciale = 3 s de recharge
@@ -59,6 +59,7 @@ function spriteFor0(f,M){
   if(st==='atk'&&f.move){const m=f.move,t=f.t,a0=m.st,a1=m.st+m.ac;
     if(m.lvl==='K')return 'block';
     // l'image du coup tendu est affichee EXACTEMENT pendant les images qui touchent
+    if(m.po)return t<a0?m.po[0]:t<a1?m.po[1]:t<a1+m.rc*.6?m.po[2]:'guard';
     if(t>=a0&&t<a1)return strikePose(f,m);
     if(m.anim==='CL'||m.anim==='CH')return 'crouch';
     if(m.anim==='JL'||m.anim==='JH')return 'jump';
@@ -89,7 +90,7 @@ function bodyAt(o,M,lo,hi,x0,x1){const h=HB[o.c.id][spriteFor(o,M)]||HB[o.c.id].
     if(z<x0||a>x1)continue;if(!best||Math.abs(y+6-(lo+hi)/2)<Math.abs(best[2]-(lo+hi)/2))best=[a,z,y+6]}
   return best}
 // distance entre les deux combattants a partir de laquelle un coup touche (adversaire en garde)
-function hitDist(f,o,k){const m=f.M[k];if(!m||m.proj||m.quake)return 0;const tp=tipOf(f,m),b=HB[o.c.id][o.state==='crouch'?'crouch':'guard'].b;let fr=-99;for(let i=0;i<b.length;i++)if(b[i]&&i*HBH<=tp.hi&&(i+1)*HBH>=tp.lo)fr=Math.max(fr,b[i][1]);return fr<-90?60:tp.x+fr}
+function hitDist(f,o,k){const m=f.M[k];if(!m||!m.rng)return 0;const tp=tipOf(f,m),b=HB[o.c.id][o.state==='crouch'?'crouch':'guard'].b;let fr=-99;for(let i=0;i<b.length;i++)if(b[i]&&i*HBH<=tp.hi&&(i+1)*HBH>=tp.lo)fr=Math.max(fr,b[i][1]);return fr<-90?60:tp.x+fr}
 function mkMoves(c){
   const p=c.pow,wr={spear:26,staff:18,whip:24,blades:4,katana:10,flame:8}[c.wpn]||0;
   const M={
@@ -98,23 +99,26 @@ function mkMoves(c){
   };
   const sp=c.sp;
   if(sp==='dash')M.S={lvl:'S',st:7,ac:16,rc:14,dmg:12*p,rng:60,kb:7,hs:22,bs:14,anim:'dash',dash:11*c.spd};
-  if(sp==='reach')M.S={lvl:'S',st:11,ac:5,rc:18,dmg:13*p,rng:c.wpn==='whip'?200:180,kb:6,hs:22,bs:14,anim:'S',reach:1};
+  if(sp==='reach')M.S={lvl:'S',st:11,ac:5,rc:18,dmg:13*p,rng:200,kb:6,hs:22,bs:14,anim:'S',reach:1};
   if(c.id==='nyx')Object.assign(M.S,{pull:1,dmg:11*p,hs:28});
   if(sp==='proj')M.S={lvl:'S',st:10,ac:2,rc:16,anim:'S',proj:c.proj,dmg:(c.proj==='fire'?11:9)*p};
   if(sp==='rising')M.S={lvl:'S',st:3,ac:14,rc:20,dmg:13*p,rng:58,kb:2,hs:30,bs:14,anim:'rise',rise:13,launch:1,inv0:6};
   if(sp==='grab')M.S={lvl:'S',st:6,ac:4,rc:22,dmg:14.5*p,rng:64,kb:9,hs:40,anim:'S',grab:1,launch:1};
-  if(sp==='quake')M.S={lvl:'S',st:14,ac:2,rc:16,anim:'S',quake:1,dmg:12*p};
+  // Ogun : la foudre tombe du ciel la ou etait l'adversaire. Selene : lance plantee, une etoile y tombe une seconde apres
+  if(sp==='ciel')M.S={lvl:'S',st:14,ac:3,rc:16,anim:'S',sky:'ciel',dl:16,lock:6,dmg:12*p,po:['heavy','special','hw3']};
+  if(sp==='etoile')M.S={lvl:'S',st:9,ac:5,rc:14,anim:'S',sky:'etoile',dl:60,dmg:13*p,po:['special','hw1','hw3']};
   M.CL={lvl:'L',wh:0,st:4,ac:5,rc:7,dmg:6.3*p,rng:58+wr,kb:2,hs:12,bs:6,anim:'CL',low:1};
   M.CH={lvl:'H',wh:0,st:14,ac:6,rc:16,dmg:6.3*LOURD*p,rng:84+wr,kb:3,hs:20,bs:9,anim:'CH',low:1,sweep:1,launch:1};
   M.JL={lvl:'L',wh:0,st:3,ac:10,rc:4,dmg:7*p,rng:62+wr,kb:2.5,hs:15,bs:10,anim:'JL',high:1};
   M.JH={lvl:'H',wh:0,st:5,ac:10,rc:8,dmg:7*LOURD*p,rng:78+wr,kb:5,hs:20,bs:13,anim:'JH',high:1};
-  M.C=Object.assign({},M.S,{lvl:'C',combo:1});
+  M.C=Object.assign({},M.S,{lvl:'C',combo:1});if(sp==='ciel'){M.C.dl=9;M.C.lock=2}
   M.SC=Object.assign({},M.S,{lvl:'S',cmd:1,dmg:(M.S.dmg||10)*.8});
   M.K={lvl:'K',st:2,ac:18,rc:8,anim:'K',wh:0};
   M.KC={lvl:'H',st:1,ac:3,rc:14,dmg:11*p,rng:95,kb:8,hs:26,bs:12,launch:1};
   for(const k of ['S','C','SC'])if(M[k].rng&&!M[k].proj)M[k].wh=4;
   M.tip=!!{spear:1,staff:1,whip:1}[c.wpn];
   M.U={lvl:'U',st:8,ac:36,rc:20,dmg:4.5*p,rng:68,kb:1.5,hs:16,bs:8,anim:'dash',dash:9,multi:1,ult:1,fin:11*p};
+  if(sp==='ciel'||sp==='etoile')M.U={lvl:'U',st:8,ac:54,rc:16,dmg:4.5*p,anim:'S',ult:1,pluie:sp,fin:11*p,po:sp==='ciel'?['heavy','win','hw3']:['special','win','hw3']};
   return M;
 }
 function mkF(c,x,face,cpu,idx){return{c,M:mkMoves(c),idx,x,y:0,vx:0,vy:0,face,hp:c.hp,hpShow:c.hp,meter:0,state:'idle',t:0,clock:0,move:null,mkey:'',hitThis:0,hits:0,chain:0,combo:0,stun:0,inv:0,cpu,alpha:1,scd:0,wins:0,aiT:0,aiPlan:'wait',aiHold:0,airAtk:0,seq:'',ldir:0,lastTap:0,tapT:-99,dd:0,taps:[],pdir:5,blockStart:-99,ko:0,trail:[],pers:'bal',hab:{jump:0,low:0,hiB:0,loB:0,heavy:0,proj:0,lows:0,ls:'',n:0}}}
@@ -141,7 +145,7 @@ function startMove(M,f,key){const m=f.M[key];f.move=m;f.mkey=key;setS(f,'atk');f
 const NEUTRAL={idle:1,walk:1,crouch:1,block:1};
 function numpad(f,inp){const fw=f.face>0?inp.r:inp.l,bk=f.face>0?inp.l:inp.r;const h=fw?6:bk?4:5;if(inp.d)return h===6?3:h===4?1:2;if(inp.u)return h===6?9:h===4?7:8;return h}
 function motion(f,re,win){const tp=f.taps.filter(x=>f.clock-x.t<=(win||16)).map(x=>x.d).join('');return re.test(tp)}
-function threatOf(M,o,f){const d=Math.abs(o.x-f.x);if(M.projs.some(p=>p.o===o&&Math.abs(p.x-f.x)<150))return true;const m=o.move;return o.state==='atk'&&m&&!o.hitThis&&o.t<m.st+m.ac&&d<(m.dash?300:m.rng?tipOf(o,m).x+110:0)}
+function threatOf(M,o,f){const d=Math.abs(o.x-f.x);if(M.projs.some(p=>p.o===o&&(p.sky?p.life<14&&Math.abs(p.x-f.x)<p.r+34:Math.abs(p.x-f.x)<150)))return true;const m=o.move;return o.state==='atk'&&m&&!o.hitThis&&o.t<m.st+m.ac&&d<(m.dash?300:m.rng?tipOf(o,m).x+110:0)}
 const anyBtn=i=>peek(i,'L')||peek(i,'H')||peek(i,'S');
 function doDash(M,f,tw){setS(f,'dash');f.dd=tw;f.vx=f.face*tw*(tw>0?10.5:9)*f.c.spd;if(tw<0)f.inv=8;f.lastTap=0;f.ldir=tw;M.fx('dash',{f})}
 function stepF(M,f,o,inp){if(f.seqT>0&&--f.seqT===0&&f.state!=='atk')f.seq='';
@@ -151,7 +155,7 @@ function stepF(M,f,o,inp){if(f.seqT>0&&--f.seqT===0&&f.state!=='atk')f.seq='';
   const ground=f.y>=0,c=f.c;
   if(ground&&NEUTRAL[f.state])f.face=o.x>f.x?1:-1;
   const fwd=f.face,away=fwd===1?inp.l:inp.r,tow=fwd===1?inp.r:inp.l;
-  const oAtk=o.state==='atk'||M.projs.some(p=>p.o===o);
+  const oAtk=o.state==='atk'||M.projs.some(p=>p.o===o&&(!p.sky||p.life<14));
   switch(f.state){
     case 'idle':case 'walk':case 'crouch':case 'block':{
       if(ground&&take(inp,'D')){doDash(M,f,away?-1:1);break}
@@ -189,7 +193,7 @@ function stepF(M,f,o,inp){if(f.seqT>0&&--f.seqT===0&&f.state!=='atk')f.seq='';
   if(f.y>=0){if(f.state==='dash'){if(f.t>8)f.vx*=.8}else if(f.state==='atk'){if(!(f.move.dash&&f.t>=f.move.st&&f.t<f.move.st+f.move.ac))f.vx*=.78}else if(f.state!=='walk')f.vx*=.82}
   const lo=Math.max(40,M.cam-GW/2+40),hi=Math.min(STAGE-40,M.cam+GW/2-40);
   if(f.x<lo)f.x=lo;if(f.x>hi)f.x=hi;
-  if(f.state==='atk'&&(f.move.dash||f.move.ult)){f.trail.push({x:f.x,y:f.y});if(f.trail.length>6)f.trail.shift()}else if(f.trail.length)f.trail.shift();
+  if(f.state==='atk'&&(f.move.dash||f.move.ult&&!f.move.pluie)){f.trail.push({x:f.x,y:f.y});if(f.trail.length>6)f.trail.shift()}else if(f.trail.length)f.trail.shift();
 }
 function land(M,f){
   if(f.state==='jump')setS(f,'idle');
@@ -204,12 +208,15 @@ function runMove(M,f,o,inp){
   if(m.dash&&t>=a0&&t<a1)f.vx=f.face*m.dash;
   if(m.rise&&t===a0){f.vy=-m.rise;f.y-=1;f.vx=f.face*2.2}
   if(m.proj&&t===a0)spawnProj(M,f,m.proj,m.dmg);
-  if(m.quake&&t===a0){spawnProj(M,f,'wave',m.dmg);M.shake=Math.max(M.shake,8)}
+  if(m.sky==='ciel'&&t===m.lock)ciel(M,f,'ciel',visee(M,f,o,40,460),a0-m.lock+m.dl-8,m.dmg);
+  if(m.sky==='etoile'&&t===a0){const x=visee(M,f,o,70,230);ciel(M,f,'etoile',x,m.dl,m.dmg);M.shake=Math.max(M.shake,4);M.fx('plante',{f,o,x});
+    if(!(o.inv>0||o.state==='down'||o.state==='ko'||o.state==='getup')&&bodyAt(o,M,0,150,x-26,x+26)){applyHit(M,f,o,{lvl:'S',isProj:1,dmg:m.dmg*PLANT,kb:1,hs:22,bs:10},f.face);f.hitThis=1}}
+  if(m.pluie&&t>=a0&&t<a1){const n=(t-a0)/8;if(n<5&&n===(n|0))ciel(M,f,m.pluie,visee(M,f,o,0,620,(n%2)*13),14,m.dmg,1);if(t===a0+42)ciel(M,f,m.pluie,visee(M,f,o,0,620,5),15,m.fin,2)}
   if(t>=a0&&t<a1&&m.rng){
     if(m.multi&&(t-a0)%7===0)f.hitThis=0;
     if(!f.hitThis&&inRange(f,o,m,M)){applyHit(M,f,o,m,f.face);f.hitThis=1}
   }
-  if(m.ult&&t===a1&&f.hits>0&&Math.abs(o.x-f.x)<170&&o.state!=='ko')applyHit(M,f,o,{lvl:'U',dmg:m.fin,kb:9,hs:30,bs:14,launch:1},f.face);
+  if(m.ult&&!m.pluie&&t===a1&&f.hits>0&&Math.abs(o.x-f.x)<170&&o.state!=='ko')applyHit(M,f,o,{lvl:'U',dmg:m.fin,kb:9,hs:30,bs:14,launch:1},f.face);
   if((f.hitThis?t>=a0:!f.cpu&&t>=a1&&(f.mkey==='L'||f.mkey==='H'))&&!m.ult){
     if(!f.scd&&(f.mkey==='L'||f.mkey==='H'||f.mkey==='C')&&(peek(inp,'L')||peek(inp,'S'))&&motion(f,/236$/)){take(inp,'L');take(inp,'S');f.taps=[];startMove(M,f,'SC');return}
     if((f.mkey==='L'||f.mkey==='H')&&f.seq.length<3){for(const k of ['L','H'])if(take(inp,k)){const sq=f.seq+k;f.seq=sq;if(sq===f.c.combo){M.st.combos[f.idx]++;startMove(M,f,'C')}else startMove(M,f,k);return}}
@@ -259,18 +266,31 @@ function applyHit(M,f,o,m,dir){
   if(M.training&&o.hp<=0)o.hp=1;
   if(o.hp<=0){o.hp=0;KO(M,f,o)}
 }
+const PLANT=.3;
+// point du sol vise : la position de l'adversaire, entre deux distances
+function visee(M,f,o,a,b,av){const d=Math.max(a,Math.min(b,(o.x+(av||0)*o.vx-f.x)*f.face));return Math.max(30,Math.min(STAGE-30,f.x+f.face*d))}
+// attaque venue du ciel : elle frappe au sol a la fin de son delai. u : 1 pluie de l'ultime, 2 coup final
+function ciel(M,f,k,x,dl,dmg,u){M.projs.push({o:f,id:M.pid=(M.pid||0)+1,x,y:0,vx:0,dmg,k,col:f.c.acc,life:dl,T:dl,u:u||0,sky:1,r:k==='ciel'?(u?46:42):(u===1?50:u?80:72),low:false,spin:0})}
+function frappe(M,p,t){M.shake=Math.max(M.shake,p.u===1?5:9);M.fx('tombe',{f:p.o,o:t,x:p.x,y:p.r,lvl:p.k==='ciel'?(p.u===1?'c1':'c2'):(p.u===1?'e1':'e2')});
+  if(t.state==='ko'||t.state==='down'||t.state==='getup'||t.inv>0||!bodyAt(t,M,0,p.k==='ciel'?600:150,p.x-p.r,p.x+p.r))return;
+  applyHit(M,p.o,t,{lvl:p.u?'U':'S',isProj:1,multi:p.u===1,dmg:p.dmg,kb:p.u===1?1:p.u?8:4,hs:p.u===1?17:24,bs:p.u===1?9:12,launch:p.u!==1},t.x>=p.o.x?1:-1)}
+// Ren : son shuriken a touche, il reapparait dans le dos de l'adversaire
+function dansLeDos(M,f,t,dir){if(f.state==='hit'||f.state==='launch'||f.state==='down'||f.state==='ko'||f.state==='getup'||f.y<0||M.phase!=='fight')return;const x0=f.x,lo=Math.max(40,M.cam-GW/2+40),hi=Math.min(STAGE-40,M.cam+GW/2-40),D=70;
+  let x=t.x+dir*D;if(x>hi||x<lo){x=Math.max(lo,Math.min(hi,x));t.x=x-dir*D}
+  f.x=x;f.y=0;f.vx=0;f.vy=0;f.face=-dir;f.trail=[];f.seq='';f.airAtk=0;setS(f,'idle');f.hitThis=0;t.vx=dir*.5;M.fx('tele',{f,o:t,x:x0,y:0})}
 function spawnProj(M,f,k,dmg){
-  M.projs.push({o:f,x:f.x+f.face*44,y:k==='wave'?0:-96*f.c.bh,vx:f.face*(k==='fire'?6.8:k==='wave'?7.6:9.5),dmg,k,col:f.c.acc,life:150,r:k==='fire'?17:k==='wave'?22:10,low:k==='wave',spin:0});
+  M.projs.push({o:f,id:M.pid=(M.pid||0)+1,x:f.x+f.face*44,y:-96*f.c.bh,vx:f.face*(k==='fire'?6.8:9.5),dmg,k,col:f.c.acc,life:150,r:k==='fire'?17:10,low:false,spin:0});
 }
 function updProjs(M){
   for(const p of M.projs){
     p.x+=p.vx;p.life--;p.spin+=.4;
     const t=M.p[p.o.idx^1];
+    if(p.sky){if(p.life<=0&&!p.fait){p.fait=1;frappe(M,p,t)}continue}
     if(t.state==='ko'||t.state==='down'||t.inv>0)continue;
     const ph=p.low?10:-p.y,pr=p.low?10:p.r;
-    if(bodyAt(t,M,ph-pr,ph+pr,p.x-p.r,p.x+p.r)){applyHit(M,p.o,t,{lvl:'S',isProj:1,dmg:p.dmg,kb:5,hs:20,bs:12,launch:p.k==='wave'},Math.sign(p.vx));p.life=0}
+    if(bodyAt(t,M,ph-pr,ph+pr,p.x-p.r,p.x+p.r)){const n=p.o.hits,dir=Math.sign(p.vx);applyHit(M,p.o,t,{lvl:'S',isProj:1,dmg:p.dmg,kb:5,hs:20,bs:12},dir);p.life=0;if(p.k==='shuriken'&&p.o.hits>n)dansLeDos(M,p.o,t,dir)}
   }
-  for(let i=0;i<M.projs.length;i++)for(let j=i+1;j<M.projs.length;j++){const a=M.projs[i],b=M.projs[j];if(a.o!==b.o&&a.life>0&&b.life>0&&Math.abs(a.x-b.x)<a.r+b.r&&a.low===b.low){a.life=0;b.life=0;M.fx('clash',{x:(a.x+b.x)/2,y:a.y})}}
+  for(let i=0;i<M.projs.length;i++)for(let j=i+1;j<M.projs.length;j++){const a=M.projs[i],b=M.projs[j];if(a.o!==b.o&&!a.sky&&!b.sky&&a.life>0&&b.life>0&&Math.abs(a.x-b.x)<a.r+b.r&&a.low===b.low){a.life=0;b.life=0;M.fx('clash',{x:(a.x+b.x)/2,y:a.y})}}
   M.projs=M.projs.filter(p=>p.life>0&&p.x>-50&&p.x<STAGE+50);
 }
 function KO(M,w,l){if(M.phase!=='fight')return;w.wins++;M.lastRoundWinner=w;
@@ -293,9 +313,11 @@ function ai(M,f,o){
     if(o.state==='atk'&&o.move&&!o.hitThis&&o.t>o.move.st+o.move.ac&&d<reach(f,o,'H')&&Math.random()<(P==='pat'?.07:P==='ctr'?.05:.03)*D){I.buf[d<reach(f,o,'L')?'L':'H']=1;return I}
     if(P==='ctr'&&o.state==='atk'&&o.move&&o.move.lvl==='H'&&d<165&&o.t<o.move.st-2&&Math.random()<(.05+Math.min(.12,h.heavy*.02))*D){f.aiS=scriptFor('214','H');aiScript(f,o,I);return I}}
   if(NEUTRAL[f.state]&&f.y===0&&o.state==='atk'&&o.blkd&&d<reach(f,o,'L')&&Math.random()<.3*D){I.buf.L=1;return I}
-  const threat=(o.state==='atk'&&d<240&&o.t<o.move.st+o.move.ac)||M.projs.some(p=>p.o===o&&Math.abs(p.x-f.x)<200&&!p.low);
-  const lowThreat=M.projs.some(p=>p.o===o&&p.low&&Math.abs(p.x-f.x)<150);
-  if(lowThreat&&Math.random()<.5*D){I.u=1;I[tow]=1;return I}
+  const threat=(o.state==='atk'&&d<240&&o.t<o.move.st+o.move.ac)||M.projs.some(p=>p.o===o&&Math.abs(p.x-f.x)<200&&!p.low&&!p.sky);
+  const sky=M.projs.find(p=>p.o===o&&p.sky&&p.life<34&&Math.abs(p.x-f.x)<p.r+30);
+  if(sky&&(NEUTRAL[f.state]||f.state==='bstun')){if(f.aiSky!==sky.id){f.aiSky=sky.id;f.aiSkR=Math.random()}
+    if(f.aiSkR<.42*D){I[f.x>=sky.x?'r':'l']=1;return I}
+    if(f.aiSkR<.78*D&&sky.life<10){I.b=1;f.cpuParryBlock=1;f.aiHold=3;f.aiLow=0;return I}}
   if(f.aiHold>0){f.aiHold--;I.b=1;if(f.aiLow)I.d=1;if(!f.aiHold)f.cpuParryBlock=0;return I}
   if(f.aiQ&&f.aiQ.length){if(f.state==='atk'&&f.hitThis&&f.t>=f.move.st){I.buf[f.aiQ.shift()]=1;return I}if(NEUTRAL[f.state]&&f.aiQ.length===3){if(d<reach(f,o,f.aiQ[0])-4){I.buf[f.aiQ.shift()]=1}else I[tow]=1;return I}if(f.state!=='atk')f.aiQ=null;else return I}
   if(threat&&NEUTRAL[f.state]&&o.state==='atk'&&Math.abs(o.x-f.x)<165&&o.t<o.move.st-2&&Math.random()<.015*D){f.aiS=scriptFor('214','H');aiScript(f,o,I);return I}
@@ -303,7 +325,7 @@ function ai(M,f,o){
   const slow=o.state==='atk'&&o.move&&o.move.st>=7,react=o.state!=='atk'||(slow?o.t>=6:true);
   if(threat&&react&&NEUTRAL[f.state]&&f.aiRoll<(slow?.86:.66)*D*(P==='agg'?.8:P==='pat'?1.2:1)){I.b=1;f.aiLow=o.state==='atk'&&o.move&&o.move.low?Math.random()<.7*D:Math.random()<.15+Math.min(.4,h.lows*.06);f.aiHold=8;f.cpuParryBlock=Math.random()>(P==='ctr'?.35:.15)*D;return I}
   f.aiT--;
-  if(f.aiT<=0){f.aiT=(8+Math.random()*18)/D*(P==='agg'?.75:P==='pat'?1.25:1);const r=Math.random(),sp=f.c.sp,ranged=sp==='proj'||sp==='reach'||sp==='quake';
+  if(f.aiT<=0){f.aiT=(8+Math.random()*18)/D*(P==='agg'?.75:P==='pat'?1.25:1);const r=Math.random(),sp=f.c.sp,ranged=sp==='proj'||sp==='reach'||sp==='ciel'||(sp==='etoile'&&d<300);
     if(f.meter>=100&&d<170&&r<.6)f.aiPlan='S';
     else if(d>230)f.aiPlan=(ranged&&!f.scd&&r<.4)?'S':(r<.82?'in':'jump');
     else if(d>140)f.aiPlan=r<.42?'in':r<.55?'jump':(r<.72&&f.meter>=SPC&&!f.scd&&sp!=='grab')?'S':r<.9?'H':'out';
@@ -325,7 +347,7 @@ function ai(M,f,o){
   if(p==='SCq'){if(d<reach(f,o,'S')&&NEUTRAL[f.state]){f.aiS=scriptFor('236','L');f.aiPlan='wait';aiScript(f,o,I);return I}I[tow]=1;return I}
   if(p==='CL'||p==='CH'){if(d<reach(f,o,p)){I.d=1;I.buf[p==='CL'?'L':'H']=1;f.aiPlan='wait'}else I[tow]=1;return I}
   if(p==='L'||p==='H'||p==='S'){
-    const need=p==='S'?(f.c.sp==='dash'?200:f.c.sp==='grab'||f.c.sp==='rising'?reach(f,o,'S'):f.c.sp==='reach'?reach(f,o,'S'):330):reach(f,o,p);
+    const need=p==='S'?(f.c.sp==='dash'?200:f.c.sp==='grab'||f.c.sp==='rising'?reach(f,o,'S'):f.c.sp==='reach'?reach(f,o,'S'):f.c.sp==='etoile'?235:330):reach(f,o,p);
     if(d<need){I.buf[p]=1;f.aiPlan=p==='L'&&Math.random()<.65*D?'L2':'wait'}else I[tow]=1;
   }
   else if(p==='L2'){if(f.state==='atk'&&f.t<f.move.st+f.move.ac){return I}if(!(f.hitThis||o.state==='bstun'||o.state==='hit')){f.aiPlan='wait';return I}I.buf.L=1;f.aiPlan=!f.scd&&Math.random()<.25*D?'QC':Math.random()<.5?'H2':'wait'}
