@@ -435,9 +435,9 @@ const IMG={};let loaded=0,toLoad=0;
 // scenes peintes de l'Histoire (ajouter ici le nom du combattant quand son image existe)
 const SCN={};setTimeout(()=>{for(const k of CH.map(c=>c.id)){const im=new Image();im.src='sprites/sc_'+k+'.webp';SCN[k]=im}},1500);
 // fond peint : le combattant a droite, la gauche sombre pour le texte ; sans scene, on prend son portrait
-function sceneBg(id,a,b){const S=SCN[id],ok=S&&S.complete&&S.naturalWidth;return ok?`linear-gradient(90deg,rgba(8,5,5,.92) 0,rgba(8,5,5,.8) ${a}%,rgba(8,5,5,0) ${b}%),url(sprites/sc_${id}.webp) right 22%/cover no-repeat,#0a0606`:`linear-gradient(90deg,#0b0707 0,#0b0707 52%,rgba(11,7,7,0) 78%),url(sprites/pt_${id}.webp) right 14%/auto 134% no-repeat,#0b0707`}
+function sceneBg(id,a,b){const S=SCN[id],ok=S&&S.complete&&S.naturalWidth;return ok?`linear-gradient(90deg,rgba(8,5,5,.92) 0,rgba(8,5,5,.8) ${a}%,rgba(8,5,5,0) ${b}%),url(sprites/sc_${id}.webp) right 22%/cover no-repeat,#0a0606`:`linear-gradient(90deg,#0b0707 0,#0b0707 52%,rgba(11,7,7,0) 78%),url(sprites/pt_${id}.webp?r=2) right 14%/auto 134% no-repeat,#0b0707`}
 // portraits peints ; PF = centre du visage et demi-largeur, en part de l'image (largeur, hauteur, largeur)
-const PT={};for(const c of CH){const im=new Image();im.onload=()=>{if(G.mode==='select')drawPortraits()};im.src='sprites/pt_'+c.id+'.webp';PT[c.id]=im}
+const PT={};for(const c of CH){const im=new Image();im.onload=()=>{if(G.mode==='select')drawPortraits()};im.src='sprites/pt_'+c.id+'.webp?r=2';PT[c.id]=im}
 const PF={kair:[.53,.2,.185],selene:[.485,.205,.18],dario:[.505,.215,.18],ren:[.5,.195,.18],greta:[.545,.2,.19],ashar:[.505,.2,.185],nyx:[.52,.215,.18],ogun:[.515,.195,.19],aldric:[.5,.225,.185]};
 const ptOk=id=>PT[id]&&PT[id].complete&&PT[id].naturalWidth;
 // recadre le portrait dans une boite x,y,w,h ; z = largeur visible en part de l'image, fy = place du visage dans la boite
