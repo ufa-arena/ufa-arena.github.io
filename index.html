@@ -105,7 +105,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
  box-shadow:0 0 0 2px #1c1008,0 4px 0 1px #2a180a,0 8px 14px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(20,10,4,.85),inset 0 -7px 12px rgba(0,0,0,.45)}
 .gb svg{width:66%;height:66%;overflow:visible;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
 .gb small{position:absolute;bottom:-17px;font-size:9px;font-weight:800;letter-spacing:.9px;color:#ffe9c4;text-shadow:0 1px 0 #1c1008,0 0 4px #000,0 0 4px #000;white-space:nowrap}
-.gb.on{transform:translateY(3px) scale(.94);filter:brightness(1.3);box-shadow:0 0 0 2px #1c1008,0 1px 0 1px #2a180a,0 0 20px var(--gl),inset 0 0 0 1.5px rgba(20,10,4,.85),inset 0 4px 12px rgba(0,0,0,.55)}
+.gb.on{transform:translateY(3px) scale(.94);box-shadow:0 0 0 2px #1c1008,0 1px 0 1px #2a180a,0 0 20px var(--gl),inset 0 0 0 1.5px rgba(20,10,4,.85),inset 0 4px 12px rgba(0,0,0,.55)}
 .gb.pulse::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--gl);animation:gbp .35s ease-out forwards;pointer-events:none}
 @keyframes gbp{from{transform:scale(.9);opacity:1}to{transform:scale(1.45);opacity:0}}
 .gb.done{box-shadow:0 0 0 2px #1c1008,0 4px 0 1px #2a180a,0 0 22px #ffd86a,inset 0 0 0 1.5px rgba(20,10,4,.85)!important}
@@ -123,8 +123,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #bX svg,#bX b{position:relative;z-index:1}
 #bX.rec b{color:#ffd86a}
 #bX.can svg{filter:drop-shadow(0 0 5px #ffd86a)}
-#bX.ready{--c1:#ffd34d;--c2:#c87a10;--c3:#5a2c02;--gl:#fff0a0;box-shadow:0 0 0 2px #1c1008,0 4px 0 1px #2a180a,0 0 18px #ffd86a,inset 0 0 0 1.5px rgba(20,10,4,.85);animation:ultp .9s infinite alternate}
-@keyframes ultp{to{box-shadow:0 0 0 2px #1c1008,0 4px 0 1px #2a180a,0 0 34px 5px #ffb347,inset 0 0 0 1.5px rgba(20,10,4,.85)}}
+#bX.ready{--c1:#ffd34d;--c2:#c87a10;--c3:#5a2c02;--gl:#fff0a0;box-shadow:0 0 0 2px #1c1008,0 4px 0 1px #2a180a,0 0 18px #ffd86a,inset 0 0 0 1.5px rgba(20,10,4,.85);}#bX.ready::before{content:'';position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,70,0) 62%,rgba(255,190,70,.85) 74%,rgba(255,160,50,0));animation:ultp .9s infinite alternate;pointer-events:none;will-change:opacity}
+@keyframes ultp{from{opacity:.15}to{opacity:1}}
 #bY{width:54px;height:54px;right:30px;bottom:126px;--c1:#4b9be0;--c2:#174a86;--c3:#061a35;--gl:#8fd0ff}
 #bD{width:44px;height:44px;right:184px;bottom:84px;border-width:3.5px;--c1:#3fc09a;--c2:#12665a;--c3:#042520;--gl:#8affd8}
 #bD svg,#bY svg{width:68%;height:68%}
@@ -289,7 +289,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
       <button class="mi" id="mOnline"><span data-t="mOnline"></span><span class="lock" data-t="beta"></span></button>
       <button class="mi" id="mStory"><span id="mStoryL"></span><small id="mStoryS"></small></button>
       <button class="mi" id="mTrain"><span data-t="mTrain"></span><small data-t="mTrainS"></small></button>
-      <button class="mi" id="mChars"><span data-t="mChars"></span><small>8</small></button>
+      <button class="mi" id="mChars"><span data-t="mChars"></span><small>9</small></button>
       <button class="mi" id="mHelp"><span data-t="mHelp"></span></button>
       <button class="mi" id="mOpt"><span data-t="mOpt"></span></button>
     </div>
@@ -364,7 +364,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 </div></div>
 <div id="rotate"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#e2701f" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M2 12a10 10 0 0 0 4 8"/></svg><span data-t="rotate"></span></div>
 
-<script src="core.js?r=6"></script>
+<script src="core.js?r=7"></script>
 <script>
 'use strict';
 const META={"kair":{"front":{"w":140,"h":360,"ax":69.3},"side":{"w":96,"h":361,"ax":54.7},"up":{"w":140,"h":424,"ax":69.8},"stance":{"w":176,"h":330,"ax":91.9}},"selene":{"front":{"w":153,"h":360,"ax":63.9},"side":{"w":89,"h":307,"ax":44.6},"up":{"w":117,"h":346,"ax":58.0},"stance":{"w":157,"h":288,"ax":78.0}},"dario":{"front":{"w":138,"h":360,"ax":68.9},"side":{"w":73,"h":360,"ax":32.1},"up":{"w":140,"h":429,"ax":69.7},"stance":{"w":136,"h":338,"ax":74.7}},"ren":{"front":{"w":150,"h":360,"ax":77.1},"side":{"w":91,"h":360,"ax":55.0},"up":{"w":130,"h":422,"ax":65.2},"stance":{"w":186,"h":322,"ax":103.1}},"greta":{"front":{"w":181,"h":360,"ax":99.9},"side":{"w":93,"h":356,"ax":45.9},"up":{"w":157,"h":417,"ax":80.3},"stance":{"w":186,"h":342,"ax":87.6}},"ashar":{"front":{"w":133,"h":360,"ax":66.8},"side":{"w":80,"h":361,"ax":37.1},"up":{"w":131,"h":428,"ax":64.6},"stance":{"w":149,"h":346,"ax":88.8}},"nyx":{"front":{"w":130,"h":360,"ax":64.3},"side":{"w":74,"h":359,"ax":39.9},"up":{"w":113,"h":420,"ax":56.5},"stance":{"w":166,"h":325,"ax":101.4}},"ogun":{"front":{"w":201,"h":360,"ax":95.2},"side":{"w":83,"h":344,"ax":38.0},"up":{"w":188,"h":410,"ax":94.3},"stance":{"w":180,"h":290,"ax":94.0}},"aldric":{"front":{"w":187,"h":360,"ax":93.5},"side":{"w":128,"h":360,"ax":76.8},"up":{"w":187,"h":360,"ax":93.5},"stance":{"w":345,"h":331,"ax":158.0}}};
@@ -398,7 +398,7 @@ en:{kbhint:'Arrows: move · J hit · K heavy · L special · I or Space guard',o
 let LANG='fr';try{LANG=localStorage.getItem('ufa_lang')||'fr'}catch(e){}
 const t=k=>TX[LANG][k]||k;
 const $=id=>document.getElementById(id);
-const stageEl=$('stage'),cv=$('cv'),g=cv.getContext('2d');
+const stageEl=$('stage'),cv=$('cv');let g=cv.getContext('2d',{alpha:false});
 let SC=1,DPR=1;
 let HV=440,QUAL=2,QMODE='auto',BSIZE=1,ROT=false,WARP=true,SOUND=true,DIFF=1;try{QMODE=localStorage.getItem('ufa_q')||'auto';BSIZE=+(localStorage.getItem('ufa_bs')||1);QUAL=QMODE==='low'?0:2;SOUND=localStorage.getItem('ufa_snd')!=='0';DIFF=+(localStorage.getItem('ufa_diff3')||.95)}catch(e){}if(![.7,.95,1.15].includes(DIFF))DIFF=.95;
 function fitHome(){const v=document.getElementById('homeArt'),w=Math.max(W,Math.min(W*1.24,HV*1344/756)),h=w*756/1344;v.style.width=w+'px';v.style.height=h+'px';v.style.marginLeft=-w/2+'px';v.style.bottom=-Math.max(0,(h-HV)*.76)+'px';v.style.webkitMaskImage=v.style.maskImage=h<HV-2?'linear-gradient(180deg,transparent,#000 24%)':''}
@@ -504,7 +504,8 @@ function fx(type,d){
   if(type==='tip'){G.parts.push({x:d.o.x,y:FLOOR+d.o.y-110,l:12,r:34,c:'#fff3c0',k:'ring'})}
   if(type==='finishCall'){snd('ko');G.flash=8}
   if(type==='fatal'){snd('ult',{w:d.f.c.wpn,d:.3});voice(d.f.c,'hyah');G.fatalFx={f:d.f,o:d.o,t:0}}
-  if(type==='dash'){snd('dash',at(d.f));for(let i=0;i<8;i++)G.parts.push({x:d.f.x-d.f.face*d.f.dd*20,y:FLOOR-4,vx:-d.f.face*d.f.dd*(1+Math.random()*3),vy:-Math.random()*2,l:16,c:'rgba(220,200,170,.8)',k:'spark'})}
+  if(type==='run'){for(let i=0;i<NP(2);i++)fum(d.f.x-d.f.face*hz(10,26),FLOOR-3,-d.f.face*hz(.4,1.6),-hz(.2,.9),hz(14,24)|0,5,hz(14,22),'#c8b89a',.4);return}
+  if(type==='dash'){if(d.f.y<0)for(let i=0;i<NP(5);i++)fum(d.f.x-d.f.face*d.f.dd*hz(0,30),FLOOR+d.f.y-hz(30,130),-d.f.face*d.f.dd*hz(1,4),hz(-.5,.5),hz(12,20)|0,8,hz(24,38),'#dfe6ea',.4);snd('dash',at(d.f));for(let i=0;i<8;i++)G.parts.push({x:d.f.x-d.f.face*d.f.dd*20,y:FLOOR-4,vx:-d.f.face*d.f.dd*(1+Math.random()*3),vy:-Math.random()*2,l:16,c:'rgba(220,200,170,.8)',k:'spark'})}
   if(type==='clash'){for(let i=0;i<12;i++){const a=Math.random()*Math.PI*2;G.parts.push({x:d.x,y:FLOOR+d.y,vx:Math.cos(a)*6,vy:Math.sin(a)*6,l:16,c:'#fff',k:'spark'})}snd('clash',{x:d.x})}
 }
 
@@ -699,7 +700,7 @@ function scene(id){const im=SC_[id];if(!im||!im.complete||!im.naturalWidth)retur
   vivant(id,im,x0,top,w,h,sides,SCH[id]);
   const xs=u=>[x0+u*w,...sides.map(sd=>x0+(sd<0?-u:2-u)*w)];
   if(top>-(HV-H)){g.fillStyle=SKYTOP[id];g.fillRect(0,-(HV-H),W,top+HV-H);const gr=g.createLinearGradient(0,top,0,top+90);gr.addColorStop(0,SKYTOP[id]);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,top-.5,W,90)}
-  if(QUAL>0){g.save();g.globalCompositeOperation='lighter';const zr=w/w0;for(const[u,v,R0,col,sp]of SCL[id])for(const x of xs(u)){const R=R0*zr,y=top+v*h;if(x<-R||x>W+R)continue;const a=.2+.09*Math.sin(T*sp+u*40)+.05*Math.sin(T*sp*2.7+u*90);const rg=g.createRadialGradient(x,y,0,x,y,R);rg.addColorStop(0,`rgba(${col},${a})`);rg.addColorStop(1,`rgba(${col},0)`);g.fillStyle=rg;g.fillRect(x-R,y-R,R*2,R*2)}
+  if(QUAL>0){g.save();g.globalCompositeOperation='lighter';const zr=w/w0;for(const[u,v,R0,col,sp]of SCL[id])for(const x of xs(u)){const R=R0*zr,y=top+v*h;if(x<-R||x>W+R)continue;const a=.2+.09*Math.sin(T*sp+u*40)+.05*Math.sin(T*sp*2.7+u*90);glw(g,x,y,R,col,a)}
    if(id==='verre')for(const[u,per,dl]of[[.36,430,0],[.755,610,240],[.412,770,500]]){const t=(T+dl)%per,a=t<4?.55:t<8?.12:t<13?.42:t<34?.42*(1-(t-13)/21):0;if(!a)continue;for(const x of xs(u)){const y=top+.43*h,R=170*zr;const rg=g.createRadialGradient(x,y,0,x,y,R);rg.addColorStop(0,`rgba(190,140,255,${a})`);rg.addColorStop(1,'rgba(120,70,220,0)');g.fillStyle=rg;g.fillRect(x-R,y-R,R*2,R*2)}}
    g.restore()}
   // sol : cisaillement = perspective exacte d'une camera qui se deplace
@@ -1015,7 +1016,7 @@ function fightAmb(){if(QUAL<1)return;const id=ARENAS[G.arena].id,T=G.clock;g.sav
   else if(id==='fort'){for(let i=0;i<9;i++){const q=T*(.9+i%3*.35)+i*211,x=W+30-(q%(W+60)),y=40+(i*67+q*.42+Math.sin(q*.02+i)*26)%(FLOOR-50),z=4+i%3*1.4;g.save();g.translate(x,y);g.rotate(q*.03+i);g.scale(1,.3+.7*Math.abs(Math.sin(q*.045+i)));g.globalAlpha=.85;g.fillStyle=['#7a8f3c','#9a7434','#5f7a33'][i%3];g.beginPath();g.moveTo(-z,0);g.quadraticCurveTo(0,-z*.75,z,0);g.quadraticCurveTo(0,z*.75,-z,0);g.fill();g.restore()}
    g.globalAlpha=1;g.globalCompositeOperation='lighter';for(let i=0;i<10;i++)glw(g,(i*157+Math.sin(T*.011+i*2)*60+W)%W,FLOOR-24-(i*37)%150+Math.sin(T*.02+i)*14,5,'120,230,230',.28+.28*Math.sin(T*.06+i*1.9))}
   else if(id==='city'){g.strokeStyle='rgba(170,220,230,.16)';g.lineWidth=1.2;g.beginPath();for(let i=0;i<70;i++){const x=(i*97+T*2.2)%(W+80)-40,y=(i*53+T*16)%(FLOOR+40)-40;g.moveTo(x,y);g.lineTo(x-4,y+18)}g.stroke();g.strokeStyle='rgba(170,220,230,.22)';for(let i=0;i<6;i++){const ph=(T*.04+i*1.7)%1,x=(i*173+Math.floor((T*.04+i*1.7))*97)%W;g.beginPath();g.ellipse(x,FLOOR+10+(i%3)*12,6+ph*26,(6+ph*26)*.25,0,0,Math.PI*2);g.globalAlpha=1-ph;g.stroke()}g.globalAlpha=1}
-  else if(id==='pit'){g.globalCompositeOperation='lighter';const gl=.10+.05*Math.sin(T*.06);const gr=g.createLinearGradient(0,FLOOR-160,0,H);gr.addColorStop(0,'rgba(255,90,30,0)');gr.addColorStop(1,`rgba(255,110,40,${gl})`);g.fillStyle=gr;g.fillRect(0,FLOOR-160,W,H-FLOOR+160);for(let i=0;i<10;i++){const x=(i*151+Math.sin(T*.02+i)*30)%W,y=FLOOR-((T*(.5+i%4*.2)+i*97)%(FLOOR-40));const r=g.createRadialGradient(x,y,0,x,y,6);r.addColorStop(0,'rgba(255,200,120,.8)');r.addColorStop(1,'rgba(255,90,30,0)');g.fillStyle=r;g.fillRect(x-6,y-6,12,12)}}
+  else if(id==='pit'){g.globalCompositeOperation='lighter';const gl=.10+.05*Math.sin(T*.06);const gr=g.createLinearGradient(0,FLOOR-160,0,H);gr.addColorStop(0,'rgba(255,90,30,0)');gr.addColorStop(1,`rgba(255,110,40,${gl})`);g.fillStyle=gr;g.fillRect(0,FLOOR-160,W,H-FLOOR+160);for(let i=0;i<10;i++){const x=(i*151+Math.sin(T*.02+i)*30)%W,y=FLOOR-((T*(.5+i%4*.2)+i*97)%(FLOOR-40));glw(g,x,y,7,'255,170,90',.85)}}
   else if(id==='verre'){g.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const y=FLOOR-8-i*22,o=((T*(.5+i*.25)+i*340)%(W+600))-300;const gr=g.createLinearGradient(o-300,0,o+300,0);gr.addColorStop(0,'rgba(70,200,200,0)');gr.addColorStop(.5,'rgba(70,200,200,.07)');gr.addColorStop(1,'rgba(70,200,200,0)');g.fillStyle=gr;g.fillRect(o-300,y-12,600,24)}for(let i=0;i<22;i++){const x=(i*131+W*4-T*(.4+i%4*.2))%W,y=FLOOR-((i*47+Math.sin(T*.015+i)*14+20)%170)+14,a=.25+.35*Math.abs(Math.sin(T*.05+i*2));g.fillStyle=`rgba(${i%5?'140,245,230':'255,200,120'},${a})`;g.fillRect(x,y,1.4+i%3*.5,1.4+i%3*.5)}}
   else if(id==='col'){g.globalCompositeOperation='lighter';shaft(W*.12,80,.08,'255,225,170');shaft(W*.48,100,.10,'255,225,170');shaft(W*.8,80,.08,'255,225,170');for(let i=0;i<12;i++){const x=(i*113+Math.sin(T*.01+i)*40+W*.5)%W,y=(i*89+T*.2)%(FLOOR-40);g.fillStyle=`rgba(255,235,200,${.18+.12*Math.sin(T*.04+i)})`;g.beginPath();g.arc(x,y,1.5,0,Math.PI*2);g.fill()}}
   g.restore()}
@@ -1027,27 +1028,31 @@ function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x
 AR.fort=()=>AR.sanct();
 const PTOP={selene:.14,ogun:.035};
 function portrait(c,x,y,r,flip){const im=IMG[c.id+'_front'],mt=META[c.id].front;g.save();g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle='#1a120d';g.fill();g.clip();if(ptOk(c.id)){const q=r*2+2;g.translate(x,y);g.scale(flip?-1:1,1);ptDraw(g,c.id,-q/2,-q/2,q,q,PF[c.id][2]*2.05,.5)}else if(im.complete&&im.naturalWidth){const s=r*2.6/ (mt.h*.3);g.translate(x,y);g.scale(flip?-1:1,1);g.drawImage(im,-mt.ax*s,-r*1.0-(PTOP[c.id]||0)*mt.h*s,mt.w*s,mt.h*s)}g.restore();g.strokeStyle=c.acc;g.lineWidth=3;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.stroke()}
-function hud(M){
+const HUDC={k:'',c:document.createElement('canvas')};
+function hudFixe(M){const bw=330,by=18,k=[M.p[0].c.id,M.p[1].c.id,M.p[0].wins,M.p[1].wins,W,SC,DPR,ptOk(M.p[0].c.id)?1:0,ptOk(M.p[1].c.id)?1:0,document.fonts&&document.fonts.status].join('|');
+  if(HUDC.k!==k){HUDC.k=k;const G0=g,c0=HUDC.c;c0.width=Math.ceil(W*SC*DPR);c0.height=Math.ceil(84*SC*DPR);g=c0.getContext('2d');g.setTransform(SC*DPR,0,0,SC*DPR,0,0);
+   try{M.p.forEach((f,i)=>{const L=i===0,x0=L?78:W-78-bw,c=f.c;portrait(c,L?40:W-40,34,26,!L);g.fillStyle='rgba(0,0,0,.65)';rr(x0-3,by-3,bw+6,22,6);g.fill();
+    g.font='400 15px Anton, Impact, sans-serif';g.fillStyle='#f6eee6';g.textAlign=L?'left':'right';g.fillText(c.name.toUpperCase(),L?x0:x0+bw,by+34);
+    for(let k=0;k<2;k++)circ(L?x0+bw-8-k*18:x0+8+k*18,by+30,6,k<f.wins?'#ffd86a':'rgba(255,255,255,.18)');
+    const mw=180,mx=L?x0:x0+bw-mw,my=by+42;g.fillStyle='rgba(0,0,0,.6)';rr(mx-1.5,my-1.5,mw+3,7,3.5);g.fill()});
+    circ(W/2,30,26,'rgba(0,0,0,.7)');g.strokeStyle='#c9a04a';g.lineWidth=2;g.beginPath();g.arc(W/2,30,26,0,Math.PI*2);g.stroke()}finally{g=G0}}
+  g.drawImage(HUDC.c,0,0,HUDC.c.width/(SC*DPR),HUDC.c.height/(SC*DPR))}
+function hud(M){hudFixe(M);
   const bw=330,by=18;
   M.p.forEach((f,i)=>{const L=i===0,x0=L?78:W-78-bw,c=f.c;
-    portrait(c,L?40:W-40,34,26,!L);
-    g.fillStyle='rgba(0,0,0,.65)';rr(x0-3,by-3,bw+6,22,6);g.fill();
     const r=Math.max(0,f.hp/c.hp),rs=Math.max(0,f.hpShow/c.hp);
     g.fillStyle='#f3e3c0';const ws=bw*rs;g.fillRect(L?x0+bw-ws:x0,by,ws,16);
     const gr=g.createLinearGradient(x0,0,x0+bw,0);if(r>.3){gr.addColorStop(0,'#f2c14e');gr.addColorStop(1,'#e2701f')}else{gr.addColorStop(0,'#ff5a5a');gr.addColorStop(1,'#a8182a')}
     g.fillStyle=gr;const w=bw*r;g.fillRect(L?x0+bw-w:x0,by,w,16);
     g.fillStyle='rgba(255,255,255,.25)';g.fillRect(L?x0+bw-w:x0,by,w,4);
-    g.font='400 15px Anton, Impact, sans-serif';g.fillStyle='#f6eee6';g.textAlign=L?'left':'right';g.fillText(c.name.toUpperCase(),L?x0:x0+bw,by+34);
-    for(let k=0;k<2;k++){circ(L?x0+bw-8-k*18:x0+8+k*18,by+30,6,k<f.wins?'#ffd86a':'rgba(255,255,255,.18)')}
     // meter
-    const mw=180,mx=L?x0:x0+bw-mw,my=by+42;g.fillStyle='rgba(0,0,0,.6)';rr(mx-1.5,my-1.5,mw+3,7,3.5);g.fill();
-    const full=f.meter>=100;g.fillStyle=full?`hsl(${45+Math.sin(G.clock*.2)*10},100%,${60+Math.sin(G.clock*.3)*10}%)`:c.acc;const mv=mw*f.meter/100;if(full){const p=.5+.5*Math.sin(G.clock*.14);g.save();g.shadowColor='#ffc72e';g.shadowBlur=(7+9*p)*DPR;g.fillStyle='#ffdf6e';rr(mx,my,mw,4,2);g.fill();if(QUAL>1)g.fill();g.restore();g.save();rr(mx,my,mw,4,2);g.clip();g.fillStyle='rgba(255,255,255,.55)';g.fillRect(mx,my,mw,1.2);const u=(G.clock*3)%(mw+90)-50;g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.moveTo(mx+u,my+4);g.lineTo(mx+u+8,my);g.lineTo(mx+u+34,my);g.lineTo(mx+u+26,my+4);g.fill();g.restore()}else if(mv>0){g.save();rr(mx,my,mw,4,2);g.clip();g.fillRect(L?mx:mx+mw-mv,my,mv,4);g.fillStyle='rgba(255,255,255,.3)';g.fillRect(L?mx:mx+mw-mv,my,mv,1.2);g.restore()}
+    const mw=180,mx=L?x0:x0+bw-mw,my=by+42;
+    const full=f.meter>=100;g.fillStyle=full?`hsl(${45+Math.sin(G.clock*.2)*10},100%,${60+Math.sin(G.clock*.3)*10}%)`:c.acc;const mv=mw*f.meter/100;if(full){const p=.5+.5*Math.sin(G.clock*.14);for(const[z,al]of[[7,.10],[4.5,.16],[2,.3]]){g.fillStyle=`rgba(255,199,46,${al*(.6+.7*p)})`;rr(mx-z,my-z,mw+2*z,4+2*z,2+z);g.fill()}g.fillStyle='#ffdf6e';rr(mx,my,mw,4,2);g.fill();g.save();rr(mx,my,mw,4,2);g.clip();g.fillStyle='rgba(255,255,255,.55)';g.fillRect(mx,my,mw,1.2);const u=(G.clock*3)%(mw+90)-50;g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.moveTo(mx+u,my+4);g.lineTo(mx+u+8,my);g.lineTo(mx+u+34,my);g.lineTo(mx+u+26,my+4);g.fill();g.restore()}else if(mv>0){g.save();rr(mx,my,mw,4,2);g.clip();g.fillRect(L?mx:mx+mw-mv,my,mv,4);g.fillStyle='rgba(255,255,255,.3)';g.fillRect(L?mx:mx+mw-mv,my,mv,1.2);g.restore()}
     g.fillStyle='rgba(0,0,0,.6)';for(const s of [SPC,SPC*2])g.fillRect(L?mx+mw*s/100:mx+mw-mw*s/100,my,1.5,4);
     if(f.scd>0&&!full){const k=f.scd/RECHARGE;g.fillStyle='rgba(0,0,0,.55)';rr(mx-1.5,my+6,mw*.4+3,5,2.5);g.fill();g.fillStyle='#cdbcff';const z=mw*.4*(1-k);g.fillRect(L?mx:mx+mw*.4-z,my+7.2,z,2.6)}
-    if(full){g.font='800 13px Inter, sans-serif';g.fillStyle='#ffe27a';g.fillText(t('ready'),L?mx+mw+12:mx-12,my+7)}
+    if(full){g.textAlign=L?'left':'right';g.font='800 13px Inter, sans-serif';g.fillStyle='#ffe27a';g.fillText(t('ready'),L?mx+mw+12:mx-12,my+7)}
   });
   // timer
-  circ(W/2,30,26,'rgba(0,0,0,.7)');g.strokeStyle='#c9a04a';g.lineWidth=2;g.beginPath();g.arc(W/2,30,26,0,Math.PI*2);g.stroke();
   g.font='400 24px Anton, Impact, sans-serif';g.fillStyle='#f6eee6';g.textAlign='center';g.fillText(Math.ceil(M.timer/60),W/2,39);
   // combo
   if(M.comboShow&&M.comboShow.n>=2){const cs=M.comboShow,L=cs.i===0;g.globalAlpha=Math.min(1,cs.t/20);g.textAlign=L?'left':'right';g.font='400 40px Anton, Impact, sans-serif';g.fillStyle=M.p[cs.i].c.acc;g.strokeStyle='#000';g.lineWidth=5;const x=L?36:W-36;g.strokeText(cs.n,x,150);g.fillText(cs.n,x,150);g.font='800 13px Inter, sans-serif';g.fillStyle='#f6eee6';g.fillText(t('hits'),x,168);g.globalAlpha=1}
@@ -1200,13 +1205,13 @@ const KEYS={L:['A','J','✕ · A'],H:['B','K','○ · B'],S:['X','L','△ · Y']
 const IN3=(dirs,btn)=>{const a=dirs?arrows(dirs)+' + ':'';const k=KEYS[btn];return [a+k[0],(dirs?arrows(dirs)+' + ':'')+k[1],(dirs?arrows(dirs)+' + ':'')+k[2]]};
 const cdmg=list=>Math.round(list.reduce((s,d,i)=>s+d*Math.max(.45,1-.08*i),0));
 const SH={fr:{basic:'Coups de base',specials:'Coups spéciaux',combos:'Combos',finisher:'Coup de grâce',mech:'Mécaniques',move:'Coup',touch:'Tactile',kb:'Clavier',pad:'Manette PS · Xbox',dmg:'Dégâts',note:'Remarque',easy:'FACILE',inter:'INTERMÉDIAIRE',adv:'AVANCÉ',tip:'Conseil',ver:'UFA prototype v0.4 · 21 décembre 2026. Les dégâts sont ceux d’un coup qui touche sans garde, avant la baisse des combos longs.',
-  low:'Coup bas',lowN:'Accroupi. Se bloque seulement accroupi.',sweep:'Balayage',sweepN:'Accroupi. Fait tomber, se bloque seulement accroupi.',jl:'Coup sauté rapide',jlN:'En l’air. Se bloque seulement debout.',m5:'Haut et bas : les coups bas se bloquent accroupi (garde + ↓), les coups sautés se bloquent debout. Varier les deux casse la garde.',jab:'Coup rapide',jabN:'Le plus rapide. Jusqu’à 3 coups enchaînés.',heavy:'Coup lourd',heavyN:'Plus lent, plus loin. Raté, il laisse une ouverture.',air:'Coup sauté',airN:'En l’air. Se bloque seulement debout, projette l’adversaire.',guard:'Garde',guardN:'Ou recule. Petits dégâts quand même.',parry:'Parade parfaite',parryN:'Garde juste avant l’impact : aucun dégât, l’adversaire est sonné, +12 % de jauge.',dash:'Dash',dashN:'Deux fois avant ou arrière. En arrière : courte invincibilité.',
+  low:'Coup bas',lowN:'Accroupi. Se bloque seulement accroupi.',sweep:'Balayage',sweepN:'Accroupi. Fait tomber, se bloque seulement accroupi.',jl:'Coup sauté rapide',jlN:'En l’air. Se bloque seulement debout.',m5:'Haut et bas : les coups bas se bloquent accroupi (garde + ↓), les coups sautés se bloquent debout. Varier les deux casse la garde.',jab:'Coup rapide',jabN:'Le plus rapide. Jusqu’à 3 coups enchaînés.',heavy:'Coup lourd',heavyN:'Plus lent, plus loin. Raté, il laisse une ouverture.',air:'Coup sauté',airN:'En l’air. Se bloque seulement debout, projette l’adversaire.',guard:'Garde',guardN:'Ou recule. Petits dégâts quand même.',parry:'Parade parfaite',parryN:'Garde juste avant l’impact : aucun dégât, l’adversaire est sonné, +12 % de jauge.',dash:'Ruée',dashN:'Bouton RUÉE, ou deux fois avant ou arrière. Garde la direction : tu cours. Saute pendant la ruée : saut lancé. En l’air : une ruée de plus.',
   spM:'version jauge',spMN:'Coûte un tiers de jauge, recharge 3 secondes. ',spC:'version technique',spCN:'Sans jauge, 20 % moins forte, recharge 3 secondes. Peut s’enchaîner après un coup qui touche. ',kName:'Posture de contre',kN:'Si on te frappe pendant la posture, tu contre-attaques. Inutile contre les projectiles et les prises.',ultN:'Jauge pleine. Plusieurs coups puis un coup final.',
   cEasyT:'Appuie au rythme des coups, chacun doit toucher.',cInterT:'Fais le quart de cercle pendant le 2e coup, puis appuie sur {L}.',cAdvT:'Saute vers lui, frappe en l’air juste avant d’atterrir, enchaîne le combo, puis {S} dès que la jauge brille.',
   finN:'Après le dernier K.O., pendant « ACHÈVE-LE ! » (4 secondes) : touche n’importe quel bouton d’attaque.',distL:'Distance',
   m1:'Distance : chaque coup a sa portée. Un coup qui frappe dans le vide te laisse sans défense un instant.',m2:'Contre : toucher l’adversaire pendant qu’il lance son attaque fait 30 % de dégâts en plus.',m3:'Pointe : avec une lance, un bâton ou une chaîne, toucher en bout de portée fait 15 % de plus.',m4:'Recul : après un coup qui touche ou qui est bloqué, tu recules un peu. Il faut revenir à portée.'},
  en:{basic:'Basic moves',specials:'Special moves',combos:'Combos',finisher:'Final blow',mech:'Mechanics',move:'Move',touch:'Touch',kb:'Keyboard',pad:'PS · Xbox pad',dmg:'Damage',note:'Note',easy:'EASY',inter:'INTERMEDIATE',adv:'ADVANCED',tip:'Tip',ver:'UFA prototype v0.4 · 21 December 2026. Damage is for an unblocked hit, before long-combo scaling.',
-  low:'Low hit',lowN:'Crouching. Must be blocked low.',sweep:'Sweep',sweepN:'Crouching. Knocks down, must be blocked low.',jl:'Fast jump hit',jlN:'In the air. Must be blocked standing.',m5:'High and low: low hits must be blocked crouching (guard + ↓), jump hits standing. Mixing both breaks the guard.',jab:'Fast hit',jabN:'Fastest move. Chains up to 3 times.',heavy:'Heavy hit',heavyN:'Slower, longer. Leaves an opening if it misses.',air:'Jump attack',airN:'In the air. Must be blocked standing, launches the opponent.',guard:'Guard',guardN:'Or walk back. Still a little damage.',parry:'Perfect parry',parryN:'Guard just before impact: no damage, opponent is stunned, +12% gauge.',dash:'Dash',dashN:'Double tap forward or back. Back dash: brief invincibility.',
+  low:'Low hit',lowN:'Crouching. Must be blocked low.',sweep:'Sweep',sweepN:'Crouching. Knocks down, must be blocked low.',jl:'Fast jump hit',jlN:'In the air. Must be blocked standing.',m5:'High and low: low hits must be blocked crouching (guard + ↓), jump hits standing. Mixing both breaks the guard.',jab:'Fast hit',jabN:'Fastest move. Chains up to 3 times.',heavy:'Heavy hit',heavyN:'Slower, longer. Leaves an opening if it misses.',air:'Jump attack',airN:'In the air. Must be blocked standing, launches the opponent.',guard:'Guard',guardN:'Or walk back. Still a little damage.',parry:'Perfect parry',parryN:'Guard just before impact: no damage, opponent is stunned, +12% gauge.',dash:'Dash',dashN:'DASH button, or double tap forward or back. Hold the direction to run. Jump out of a dash for a long jump. One more dash in the air.',
   spM:'gauge version',spMN:'Costs a third of the gauge, 3 second cooldown. ',spC:'technical version',spCN:'No gauge, 20% weaker, 3 second cooldown. Can follow a hit that lands. ',kName:'Counter stance',kN:'If hit during the stance, you counter-attack. Useless against projectiles and grabs.',ultN:'Full gauge. Several hits then a final blow.',
   cEasyT:'Press in rhythm, each hit must land.',cInterT:'Do the quarter circle during the 2nd hit, then press {L}.',cAdvT:'Jump in, hit just before landing, do the combo, then {S} as soon as the gauge glows.',
   finN:'After the last K.O., during “FINISH THEM!” (4 seconds): press any attack button.',distL:'Distance',
@@ -1230,9 +1235,9 @@ const icT=s=>s.replace(/\{(\w)\}/g,(m,k)=>bt(k));
 const cmbTxt=c=>`<span class="sq2">${c.combo.split('').map(bt).join('')}</span>`;
 // carte illustree : la pose du combattant, le nom du coup, les boutons
 const mCard=(c,pose,name,btn,note,dmg)=>`<div class="mc"><div class="mp" style="--ac:${c.acc}"><img src="sprites/${c.id}_${pose}.webp" alt="" loading="lazy"></div><div class="mt"><b>${name}</b><div class="mb">${btn}</div>${note||dmg!=null?`<small>${dmg!=null?`<em>${dmg}</em> `:''}${note||''}</small>`:''}</div></div>`;
-const HP={fr:{b:'Les bases',a:'Aller plus loin',mv:'Avancer, reculer',mvN:'Reculer te protège aussi.',ju:'Sauter',juN:'Passe au-dessus des tirs.',cr:'S’accroupir',l:'Coup',lN:'Rapide. Trois à la suite.',h:'Coup lourd',hN:'Plus fort, plus lent.',g:'Garde',gN:'Garde appuyé pour bloquer.',d:'Ruée',dN:'Fonce vers l’adversaire.',s:'Spéciale',sN:'Un tiers de jauge, 3 s de recharge.',u:'Ultime',uN:'Quand la jauge est pleine.',
+const HP={fr:{b:'Les bases',a:'Aller plus loin',mv:'Avancer, reculer',mvN:'Reculer te protège aussi.',ju:'Sauter',juN:'Passe au-dessus des tirs.',cr:'S’accroupir',l:'Coup',lN:'Rapide. Trois à la suite.',h:'Coup lourd',hN:'Plus fort, plus lent.',g:'Garde',gN:'Garde appuyé pour bloquer.',d:'Ruée',dN:'Garde la direction : tu cours. Marche aussi en l’air.',s:'Spéciale',sN:'Un tiers de jauge, 3 s de recharge.',u:'Ultime',uN:'Quand la jauge est pleine.',
    cl:'Coup bas',clN:'Il doit bloquer accroupi.',ch:'Balayage',chN:'Fait tomber.',ja:'Coup sauté',jaN:'Il doit bloquer debout.',gb:'Garde basse',gbN:'Bloque les coups bas.',pa:'Parade parfaite',paN:'Juste avant le coup : il est sonné.',fr:'Spéciale gratuite',frN:'Sans jauge, un peu moins forte.',ct:'Contre',ctN:'S’il te frappe, tu ripostes.',cb:'Combo signature',cbN:'Finit par la spéciale.',fi:'Coup de grâce',fiN:'Quand « Achève-le ! » s’affiche.',then:'puis',pad:'Manette PS / Xbox',dg:'dégâts',mine:'Tes coups'},
- en:{b:'The basics',a:'Going further',mv:'Move',mvN:'Walking back also guards.',ju:'Jump',juN:'Goes over projectiles.',cr:'Crouch',l:'Hit',lN:'Fast. Three in a row.',h:'Heavy hit',hN:'Stronger, slower.',g:'Guard',gN:'Hold to block.',d:'Dash',dN:'Rush at the opponent.',s:'Special',sN:'A third of the gauge, 3 s cooldown.',u:'Ultimate',uN:'When the gauge is full.',
+ en:{b:'The basics',a:'Going further',mv:'Move',mvN:'Walking back also guards.',ju:'Jump',juN:'Goes over projectiles.',cr:'Crouch',l:'Hit',lN:'Fast. Three in a row.',h:'Heavy hit',hN:'Stronger, slower.',g:'Guard',gN:'Hold to block.',d:'Dash',dN:'Hold the direction to run. Works in the air too.',s:'Special',sN:'A third of the gauge, 3 s cooldown.',u:'Ultimate',uN:'When the gauge is full.',
    cl:'Low hit',clN:'Must be blocked crouching.',ch:'Sweep',chN:'Knocks down.',ja:'Jump hit',jaN:'Must be blocked standing.',gb:'Low guard',gbN:'Blocks low hits.',pa:'Perfect parry',paN:'Just before the hit: stuns.',fr:'Free special',frN:'No gauge, a bit weaker.',ct:'Counter',ctN:'If they hit you, you strike back.',cb:'Signature combo',cbN:'Ends with the special.',fi:'Final blow',fiN:'When “Finish them!” appears.',then:'then',pad:'PS / Xbox pad',dg:'damage',mine:'Your moves'}};
 let HTAB='b';
 function dashH(){return TOUCH?bt('D'):seqH('66')}
