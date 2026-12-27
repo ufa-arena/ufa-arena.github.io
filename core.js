@@ -316,36 +316,40 @@ function reach(f,o,k){const m=f.M[k];if(!m||!m.rng)return 0;const back=(o.state=
 // L'ordinateur retient ce que le joueur repete : plus le meme coup revient, plus il le lit, le bloque, le pare et le punit
 const CAT={JL:'J',JH:'J',CL:'B',CH:'B',L:'L',H:'H'};
 function aiDef(M,f,o,I,d,dir,D){
-  const K=Math.max(.1,Math.min(1,(D-.5)/.65)),R=Math.random,c=M.clock,tow=dir>0?'r':'l',away=dir>0?'l':'r';
+  const K=Math.max(.1,Math.min(1,(D-.5)/.65)),LG=D>=1.58,R=Math.random,c=M.clock,tow=dir>0?'r':'l',away=dir>0?'l':'r';
   const mem=f.aiMem||(f.aiMem=[]);
   if(o.state==='atk'&&o.move){const id=o.clock-o.t;if(f.aiAt!==id){f.aiAt=id;f.aiR1=R();f.aiR2=R();f.aiR3=R();mem.push({k:CAT[o.move.anim]||(o.mkey==='K'?'K':'S'),c});if(mem.length>7)mem.shift()}}
   while(mem.length&&c-mem[0].c>420)mem.shift();
   const n={};let dom='',rep=0;for(const m of mem){n[m.k]=(n[m.k]||0)+1;if(n[m.k]>rep){rep=n[m.k];dom=m.k}}
   const A=k=>{const q=n[k]||0;return q>=3?K*Math.max(0,Math.min(1,(q/mem.length-.55)/.25))*Math.min(1,(q-1)/3):0};
+  if(LG&&f.state==='hit'){I.b=1;return true}
   if(f.state==='bstun'){I.b=1;if(o.state==='atk'&&o.move&&o.move.low)I.d=1;return true}
   if(!NEUTRAL[f.state]||f.y<0||f.aiQ&&f.aiQ.length)return false;
   const combo=()=>{f.aiHold=0;f.aiQ=f.c.combo.split('');f.aiPlan='wait';if(d<reach(f,o,f.aiQ[0])+6)I.buf[f.aiQ.shift()]=2;else I[tow]=1;return true};
   // apres une parade ou une chute de garde : il punit
-  if(o.state==='hit'&&!f.combo&&o.stun-o.t>5&&d<reach(f,o,'L')+34&&f.aiPn!==o.clock-o.t){f.aiPn=o.clock-o.t;if(R()<.1+.4*K*K+.9*Math.max(A('L'),A('H'),A('J'),A('B')))return combo()}
-  if(o.state==='atk'&&o.move&&o.t>=o.move.st+o.move.ac&&d<reach(f,o,'L')+12){const p=.16*K*K*K+1.5*A(CAT[o.move.anim]||'S');if(f.aiR2<p)return combo()}
+  if(o.state==='hit'&&!f.combo&&o.stun-o.t>5&&d<reach(f,o,'L')+34&&f.aiPn!==o.clock-o.t){f.aiPn=o.clock-o.t;if(R()<(LG?.95:.1+.4*K*K)+.9*Math.max(A('L'),A('H'),A('J'),A('B')))return combo()}
+  if(o.state==='atk'&&o.move&&o.t>=o.move.st+o.move.ac&&d<reach(f,o,'L')+12){const p=(LG?.6:.16*K*K*K)+1.5*A(CAT[o.move.anim]||'S');if(f.aiR2<p)return combo()}
   // saut : coup montant, coup en l'air, ou garde debout puis punition
   if(o.state==='jump'||(o.state==='atk'&&o.y<0)){const id=o.state==='jump'?o.clock-o.t:f.aiJ;if(f.aiJ!==id){f.aiJ=id;f.aiJr=R();f.aiJc=R()}
-    if(d<250&&f.aiJr<.18*K*K*K+.95*A('J')){
+    if(d<250&&f.aiJr<(LG?.72:.18*K*K*K)+.95*A('J')){
       if(f.aiJc<.3&&o.state==='jump'&&o.vy<0&&d>70&&d<230&&!f.noJump){I.u=1;I[tow]=1;f.aiPlan='air';return true}
       if(f.aiJc<.62&&d<reach(f,o,'H')+16&&o.state==='jump'&&o.y<-20&&o.vy>-7){I.buf.H=2;return true}
       if(o.vy>-3&&d<190||o.state==='atk'){I.b=1;f.cpuParryBlock=1;if(o.state==='atk'&&f.aiR3<.45*A('J')&&o.t<o.move.st-2&&f.state!=='block'){I.b=0}else if(o.state==='atk'&&f.aiR3<.45*A('J'))f.cpuParryBlock=0;return true}
       return false}}
   // coups au sol repetes : garde (basse si besoin), parade quand il a bien lu
-  if(o.state==='atk'&&o.move&&o.y>=0&&o.move.rng&&!o.hitThis&&o.t<o.move.st+o.move.ac&&d<(o.move.dash?300:tipOf(o,o.move).x+90)){const k=CAT[o.move.anim]||'S',lire=A(k),p=(o.move.st>=7?.2:.1)*K*K*K+1.2*lire;
+  if(o.state==='atk'&&o.move&&o.y>=0&&o.move.rng&&!o.hitThis&&o.t<o.move.st+o.move.ac&&d<(o.move.dash?300:tipOf(o,o.move).x+90)){const k=CAT[o.move.anim]||'S',lire=A(k),p=(LG?(o.move.st>=7?.8:.62):(o.move.st>=7?.2:.1)*K*K*K)+1.2*lire;
     if(f.aiR1<p){if(o.move.grab){I.u=1;I[away]=1;return true}
-      if(o.move.low)I.d=1;const par=f.aiR3<.05*K*K+.95*lire;if(par&&o.t<o.move.st-3&&f.state!=='block'){f.vx=0;return true}
+      if(o.move.low)I.d=1;const par=f.aiR3<(LG?.2:.05*K*K)+.95*lire;if(par&&o.t<o.move.st-3&&f.state!=='block'){f.vx=0;return true}
       I.b=1;f.cpuParryBlock=par?0:1;return true}}
+  if(LG&&rep>=3&&(dom==='L'||dom==='H')&&d<150&&f.aiKt!==mem[mem.length-1].c&&c-mem[mem.length-1].c>5&&c-mem[mem.length-1].c<30){f.aiKt=mem[mem.length-1].c;if(R()<.6){f.taps=[2,1,4].map(q=>({d:q,t:f.clock}));I.buf.H=2;return true}}
   // l'autre colle et recommence : garde d'avance
   if(rep>=3&&(dom==='L'||dom==='H'||dom==='B')&&NEUTRAL[o.state]&&d<175&&c-mem[mem.length-1].c<45){if(c%16===0||f.aiG==null)f.aiG=R();if(f.aiG<A(dom)*1.15){I.b=1;if(dom==='B')I.d=1;f.cpuParryBlock=1;return true}}
   // l'autre recule et tire : il fonce entre deux tirs
   if(A('S')>0&&d>190&&!M.projs.some(p=>p.o===o&&!p.sky&&Math.abs(p.x-f.x)<230)){if(c%24===0)f.aiZ=R();if(f.aiZ<A('S')*.6){if((o.state==='atk'||o.scd>40)&&c%22===0)I.buf.D=2;I[tow]=1;return true}}
   return false}
-function ai(M,f,o){
+// Legende : pas de coup lent au nez de quelqu'un qui frappe vite
+function ai(M,f,o){const I=ai0(M,f,o),m=f.aiMem;if(M.diff[f.idx]>=1.58&&I.buf.H&&NEUTRAL[f.state]&&!motion(f,/214$/)&&Math.abs(o.x-f.x)<reach(f,o,'L')+14&&m&&m.length&&M.clock-m[m.length-1].c<50&&o.state!=='hit'&&o.state!=='dazed'){I.buf.H=0;I.buf.L=2}return I}
+function ai0(M,f,o){
   const I=NOIN();const h=f.hab;if(o.state!==h.ls){if(o.state==='jump')h.jump++;if(o.state==='crouch')h.low++;if(o.state==='bstun'){if(o.blockLow)h.loB++;else h.hiB++}if(o.state==='atk'&&o.move){if(o.move.lvl==='H')h.heavy++;if(o.move.proj)h.proj++;if(o.move.low)h.lows++}h.ls=o.state;if(++h.n%60===0)for(const k of ['jump','low','hiB','loB','heavy','proj','lows'])h[k]*=.85}
   if(aiScript(f,o,I))return I;const d=Math.abs(o.x-f.x),dir=o.x>f.x?1:-1,tow=dir>0?'r':'l',away=dir>0?'l':'r';const D=M.diff[f.idx],P=f.pers;
   if(aiDef(M,f,o,I,d,dir,D))return I;
@@ -353,13 +357,14 @@ function ai(M,f,o){
     if(o.state==='jump'&&o.vy>-3&&d<reach(f,o,'H')+25&&Math.random()<(.03+Math.min(.22,h.jump*.035))*D){I.buf.H=1;return I}
     if(o.state==='atk'&&o.move&&!o.hitThis&&o.t>o.move.st+o.move.ac&&d<reach(f,o,'H')&&Math.random()<(P==='pat'?.07:P==='ctr'?.05:.03)*D){I.buf[d<reach(f,o,'L')?'L':'H']=1;return I}
     if(P==='ctr'&&o.state==='atk'&&o.move&&o.move.lvl==='H'&&d<165&&o.t<o.move.st-2&&Math.random()<(.05+Math.min(.12,h.heavy*.02))*D){f.aiS=scriptFor('214','H');aiScript(f,o,I);return I}}
-  if(NEUTRAL[f.state]&&f.y===0&&o.state==='atk'&&o.blkd&&d<reach(f,o,'L')&&Math.random()<.3*D){I.buf.L=1;return I}
+  if(NEUTRAL[f.state]&&f.y===0&&o.state==='atk'&&o.blkd&&d<reach(f,o,'L')&&Math.random()<(D>=1.58?.95:.3*D)){if(D>=1.58){f.aiQ=f.c.combo.split('');I.buf[f.aiQ.shift()]=2}else I.buf.L=1;return I}
   const threat=(o.state==='atk'&&d<240&&o.t<o.move.st+o.move.ac)||M.projs.some(p=>p.o===o&&Math.abs(p.x-f.x)<200&&!p.low&&!p.sky);
   const sky=M.projs.find(p=>p.o===o&&p.sky&&p.life<34&&Math.abs(p.x-f.x)<p.r+30);
   if(sky&&(NEUTRAL[f.state]||f.state==='bstun')){if(f.aiSky!==sky.id){f.aiSky=sky.id;f.aiSkR=Math.random()}
     if(f.aiSkR<.42*D){I[f.x>=sky.x?'r':'l']=1;return I}
     if(f.aiSkR<.78*D&&sky.life<10){I.b=1;f.cpuParryBlock=1;f.aiHold=3;f.aiLow=0;return I}}
   if(f.aiHold>0){f.aiHold--;I.b=1;if(f.aiLow)I.d=1;if(!f.aiHold)f.cpuParryBlock=0;return I}
+  if(D>=1.58&&f.state==='atk'&&f.hitThis&&f.t>=f.move.st&&(f.meter>=100||f.meter>=SPC&&!f.scd&&f.seq.length>1)&&f.mkey!=='S'&&f.mkey!=='U'&&d<190&&o.state!=='bstun'){I.buf.S=2;f.aiQ=null;return I}
   if(f.aiQ&&f.aiQ.length){if(f.state==='atk'&&f.hitThis&&f.t>=f.move.st){I.buf[f.aiQ.shift()]=1;return I}if(NEUTRAL[f.state]&&f.aiQ.length===3){if(d<reach(f,o,f.aiQ[0])-4){I.buf[f.aiQ.shift()]=1}else I[tow]=1;return I}if(f.state!=='atk')f.aiQ=null;else return I}
   if(threat&&NEUTRAL[f.state]&&o.state==='atk'&&Math.abs(o.x-f.x)<165&&o.t<o.move.st-2&&Math.random()<.015*D){f.aiS=scriptFor('214','H');aiScript(f,o,I);return I}
   if(o.state==='atk'){const id=o.clock-o.t;if(f.aiSeen!==id){f.aiSeen=id;f.aiRoll=Math.random()}}else if(M.clock%20===0)f.aiRoll=Math.random();
