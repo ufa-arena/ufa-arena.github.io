@@ -430,7 +430,7 @@ function ptCard(c,cx,cy,w,h,k,flip){if(!ptOk(c.id))return false;g.save();g.trans
   g.globalAlpha=k;p(5);g.fillStyle=c.acc;g.fill();p(0);g.save();g.clip();ptDraw(g,c.id,-w/2-sk,-h/2,w+2*sk,h,.98,.42);g.restore();g.restore();return true}
 const ART={};for(const c of CH){const im=new Image();im.src='sprites/fx_'+c.id+'.webp';ART[c.id]=im}{const im=new Image();im.src='sprites/fx_hit.webp';ART.hit=im}
 // effets dessines : 4 etapes par image (debut, montee, pleine puissance, disparition). Au sol pour foudre, feu, rayon, tornade ; sur le point d'impact pour les autres.
-{const im=new Image();im.src='sprites/fin_aldric.webp';ART.aldfin=im}
+{const im=new Image();im.src='sprites/fin_aldric.webp?r=2';ART.aldfin=im}
 const ARTG={ogun:1,ashar:1,selene:1,kair:1,aldfin:1},ARTX={hit:.5,dario:.36,greta:.42,ren:.5,nyx:.42,aldric:.72};
 function art(id,st,x,y,h,o){const im=ART[id];if(!im||!im.complete||!im.naturalWidth)return;o=o||{};const a=o.a==null?1:o.a;if(a<=.01||st<0)return;st=Math.min(3,st);const c=im.naturalWidth/2,q=Math.floor(st),f=st-q,ax=ARTG[id]?.5:ARTX[id],ay=id==='aldfin'?.82:ARTG[id]?.935:.5,w=h*(o.w||1);
   g.save();g.translate(x,y);if(o.r)g.rotate(o.r);g.scale(o.f||1,1);if(o.add)g.globalCompositeOperation='lighter';
