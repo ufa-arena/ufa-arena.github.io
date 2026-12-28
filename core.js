@@ -149,6 +149,8 @@ function startMove(M,f,key){f.run=0;const m=f.M[key];f.move=m;f.mkey=key;setS(f,
   if(m.inv0)f.inv=m.inv0;
   M.fx('swing',{f,key});
 }
+// etats ou le combattant ne peut pas agir : le dernier bouton appuye est garde pour la sortie
+const SAUTM=12,PRIS={hit:1,launch:1,down:1,getup:1,bstun:1,mur:1};
 const NEUTRAL={idle:1,walk:1,crouch:1,block:1};
 function numpad(f,inp){const fw=f.face>0?inp.r:inp.l,bk=f.face>0?inp.l:inp.r;const h=fw?6:bk?4:5;if(inp.d)return h===6?3:h===4?1:2;if(inp.u)return h===6?9:h===4?7:8;return h}
 function motion(f,re,win){const tp=f.taps.filter(x=>f.clock-x.t<=(win||16)).map(x=>x.d).join('');return re.test(tp)}
@@ -164,7 +166,7 @@ function stepF(M,f,o,inp){
     if(u>=1){f.y=0;f.vx=0;f.face=o.x>f.x?1:-1;setS(f,'idle');f.vol=0;M.shake=Math.max(M.shake,10);M.fx('atterri',{f,x:f.x})}return}
   {const i=padDe(f);if(i>=0&&!M.pads[i]&&f.y>=0&&M.phase==='fight'&&(i?f.x>=o.x:f.x<=o.x)&&(NEUTRAL[f.state]||f.state==='bstun')){f.pad=(f.pad||0)+1;if(f.pad>=PADT){envol(M,f,o,i);return}}else f.pad=Math.max(0,(f.pad||0)-2)}
   if(f.seqT>0&&--f.seqT===0&&f.state!=='atk')f.seq='';
-  f.clock++;f.t++;if(f.scd>0)f.scd--;
+  f.clock++;f.t++;if(f.scd>0)f.scd--;if(!f.cpu){if(inp.u&&!f.uP&&!peek(inp,'J'))inp.buf.J=SAUTM;f.uP=inp.u}
   {const d=numpad(f,inp);if(d!==f.pdir){if(d!==5)f.taps.push({d,t:f.clock});if(f.taps.length>10)f.taps.shift();f.pdir=d}}
   if(f.inv>0)f.inv--;f.gb=inp.b?1:0;if(!inp.b)f.bHold=0;
   const ground=f.y>=0,c=f.c;
@@ -184,21 +186,21 @@ function stepF(M,f,o,inp){
       if(take(inp,'L')){f.seq='L';startMove(M,f,'L');break}
       const blocking=inp.b||(away&&oAtk&&threatOf(M,o,f));
       if(blocking){if(f.state!=='block')f.blockStart=f.clock;f.state='block';f.blockLow=!!inp.d;f.vx=away?-fwd*(inp.b?1.5:3.5)*c.spd:tow&&inp.b?fwd*1.5*c.spd:0;break}
-      if(inp.u&&ground&&!f.noJump){setS(f,'jump');f.vy=-17;f.mom=f.run&&tow?1:0;f.vx=(tow?1:away?-1:0)*fwd*(f.mom?7.6:5.4)*c.spd;f.run=0;break}
+      if((inp.u||peek(inp,'J'))&&ground&&!f.noJump){inp.buf.J=0;setS(f,'jump');f.vy=-17;f.mom=f.run&&tow?1:0;f.vx=(tow?1:away?-1:0)*fwd*(f.mom?7.6:5.4)*c.spd;f.run=0;break}
       if(inp.d){f.state='crouch';f.vx*=.5;break}
       {const tw=tow?1:away?-1:0;if(tw&&tw!==f.ldir){if(f.lastTap===tw&&f.clock-f.tapT<14&&ground){setS(f,'dash');f.dd=tw;f.vx=fwd*tw*(tw>0?10.5:9)*c.spd;if(tw<0)f.inv=8;f.lastTap=0;f.ldir=tw;M.fx('dash',{f});break}f.lastTap=tw;f.tapT=f.clock}f.ldir=tw}
       if(!tow)f.run=0;if(tow){const v=fwd*(f.run?7.3:4.7)*c.spd;if(f.run&&f.clock%9===0)M.fx('run',{f});f.vx+=(v-f.vx)*.5;f.state='walk'}
       else if(away){const v=-fwd*4*c.spd;f.vx+=(v-f.vx)*.5;f.state='walk'}
       else{f.vx*=.5;if(Math.abs(f.vx)<.3)f.vx=0;f.state='idle'}
       break}
-    case 'dash':if(inp.u&&f.t>=3&&ground&&!f.noJump){const d=f.dd;setS(f,'jump');f.vy=-16;f.vx=fwd*d*8*c.spd;f.mom=1;break}if(f.t>=9&&f.dd>0&&tow&&ground&&!anyBtn(inp)&&!inp.b){setS(f,'walk');f.run=1;f.ldir=1;break}if(f.t>=12||(f.t>=2&&(anyBtn(inp)||inp.b))||(f.t>=4&&((f.dd>0?away:tow)||inp.u))){setS(f,'idle');f.vx*=.55}break;
+    case 'dash':if((inp.u||peek(inp,'J'))&&f.t>=3&&ground&&!f.noJump){const d=f.dd;inp.buf.J=0;setS(f,'jump');f.vy=-16;f.vx=fwd*d*8*c.spd;f.mom=1;break}if(f.t>=9&&f.dd>0&&tow&&ground&&!anyBtn(inp)&&!inp.b){setS(f,'walk');f.run=1;f.ldir=1;break}if(f.t>=12||(f.t>=2&&(anyBtn(inp)||inp.b))||(f.t>=4&&((f.dd>0?away:tow)||inp.u))){setS(f,'idle');f.vx*=.55}break;
     case 'jump':{const ax=(inp.r?1:0)-(inp.l?1:0),mx=(f.mom?8:5.9)*c.spd;if(ax)f.vx=Math.max(-mx,Math.min(mx,f.vx+ax*.8))}
       if(!f.ad0&&f.y<-24&&take(inp,'D')){f.ad0=1;f.ad=9;f.mom=1;f.adv=(away?-1:1)*fwd*10*c.spd;M.fx('dash',{f:Object.assign(Object.create(f),{dd:away?-1:1})})}
       if(take(inp,'H')){startMove(M,f,'JH');f.airAtk=1}else if(take(inp,'L')){startMove(M,f,'JL');f.airAtk=1}
       break;
     case 'atk':runMove(M,f,o,inp);break;
     case 'hit':case 'bstun':if(f.state==='bstun'&&(inp.b||away))f.blockLow=!!inp.d;if(f.state==='hit'&&inp.b&&f.y>=0&&o.combo>=2&&f.t>=2){goBlock(f,inp);o.combo=0;f.cD=0;break}if(f.t>=f.stun&&inp.b&&f.y>=0){goBlock(f,inp);f.blockStart=-99}else if(f.t>=f.stun){if(f.state==='hit')f.inv=Math.max(f.inv,7);setS(f,'idle')}break;
-    case 'down':if(f.t>=(inp.l||inp.r||inp.u||inp.b||anyBtn(inp)?12:26)){setS(f,'getup');f.inv=18}break;
+    case 'down':if(f.t>=(inp.l||inp.r||inp.u||inp.b||anyBtn(inp)||peek(inp,'D')||peek(inp,'J')?12:26)){setS(f,'getup');f.inv=18}break;
     case 'getup':if(f.t>=7)setS(f,'idle');break;
     case 'dazed':f.vx*=.8;break;
     case 'finisher':f.vx=0;break;
@@ -240,7 +242,7 @@ function runMove(M,f,o,inp){
     if(peek(inp,'S')&&(f.meter>=100||(f.meter>=SPC&&!f.scd&&f.mkey!=='C'&&f.mkey!=='S'))){take(inp,'S');startMove(M,f,f.meter>=100?'U':'S');return}
   }
   if(f.y>=0&&!m.dash&&!m.rise&&(m.lvl==='L'||m.lvl==='H')&&t<a1){const ax=(inp.r?1:0)-(inp.l?1:0);if(ax)f.vx=Math.abs(f.vx)>2.8?f.vx:ax*2.8*f.c.spd}
-  if(f.y>=0&&!f.blkd&&!m.ult&&t>=(m.lvl==='K'?8:a1+(m.lvl==='L'?1:m.lvl==='H'?3:6))&&(inp.l||inp.r||inp.u||inp.d||inp.b||(anyBtn(inp)&&t>=a1+(m.lvl==='L'?2:5))||peek(inp,'D'))){if(!f.cpu&&(f.mkey==='L'||f.mkey==='H')&&f.seq&&f.seq.length<3)f.seqT=16;else f.seq='';setS(f,'idle');return}
+  if(f.y>=0&&!f.blkd&&!m.ult&&t>=(m.lvl==='K'?8:a1+(m.lvl==='L'?1:m.lvl==='H'?3:6))&&(inp.l||inp.r||inp.u||inp.d||inp.b||(anyBtn(inp)&&t>=a1+(m.lvl==='L'?2:5))||peek(inp,'D')||peek(inp,'J'))){if(!f.cpu&&(f.mkey==='L'||f.mkey==='H')&&f.seq&&f.seq.length<3)f.seqT=16;else f.seq='';setS(f,'idle');return}
   if(t>=end){if(!f.cpu&&(f.mkey==='L'||f.mkey==='H')&&f.seq&&f.seq.length<3){f.seqT=16}else f.seq='';if(f.y<0)setS(f,'jump');else setS(f,'idle')}
 }
 function inRange(f,o,m,M){
