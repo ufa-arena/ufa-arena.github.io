@@ -1614,7 +1614,7 @@ function frame(now){requestAnimationFrame(frame);const dt=now-last;last=now;if(d
   const t0=performance.now();for(let i=0;i<n;i++)try{avant();tick()}catch(e){oops('jeu',e)}
   NT=n;try{n?image():image0()}catch(e){oops('image',e);cv.width=cv.width}
   COUT+=(performance.now()-t0-COUT)*.04;if(CHAUFFE.length)chauffe1();
-  if(G.demo&&G.mode==='title'&&!document.hidden&&dt<300){const D=G.demo;D.n=(D.n||0)+1;if(D.n>30){D.l=(D.l||0)*.97+(dt>30?1:0);if(D.l>13){G.demoNon=1;demoFin()}}}
+  if(G.demo&&G.mode==='title'&&!document.hidden&&dt<300){const D=G.demo;D.n=(D.n||0)+1;if(D.n>75){D.l=(D.l||0)*.98+(dt>48?1:0);if(D.l>22){G.demoNon=1;demoFin()}}}
   if(QMODE==='auto'&&G.mode==='fight'&&!document.hidden&&!G.paused){if(CHAUD<50||dt>300){CHAUD++;return}vite(dt);const l=dt>25?1:0;VUES++;LATE+=l;FEN.push(l);if(FEN.length>60)FEN.shift();if(l&&LV>0&&FEN.length>40&&FEN.reduce((a,b)=>a+b,0)>9){RATE[LV]++;setLv(LV-1);garde();resize();FEN=[];CHAUD=20}}}
 function garde(){try{localStorage.setItem('ufa_lv',JSON.stringify({n:LV,r:RATE}))}catch(e){}}
 // entre deux combats seulement : on tente mieux si tout etait fluide et que ce niveau n'a jamais rame
