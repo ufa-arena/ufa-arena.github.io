@@ -445,7 +445,7 @@ function stepMatch(M,in1,in2){
   const i1=act?(a.cpu?ai(M,a,b):in1):NOIN(),i2=act?(M.training?(M.dummy?dummyIn(M,b,a):NOIN()):b.cpu?ai(M,b,a):in2):NOIN();
   if(M.clock&1){stepF(M,a,b,i1);stepF(M,b,a,i2)}else{stepF(M,b,a,i2);stepF(M,a,b,i1)}
   // push apart
-  if(a.state!=='mur'&&b.state!=='mur'&&a.state!=='roule'&&b.state!=='roule'&&Math.abs(a.y-b.y)<100&&a.state!=='ko'&&b.state!=='ko'){const minD=28*(a.c.bw+b.c.bw),dx=b.x-a.x;if(Math.abs(dx)<minD){const s=Math.min(8,(minD-Math.abs(dx))/2)*(dx>=0?1:-1);a.x-=s;b.x+=s}}
+  if(a.state!=='mur'&&b.state!=='mur'&&a.state!=='roule'&&b.state!=='roule'&&Math.abs(a.y-b.y)<100&&a.state!=='ko'&&b.state!=='ko'){const minD=28*(a.c.bw+b.c.bw),dx=b.x-a.x;if(Math.abs(dx)<minD){const s=Math.min(8,(minD-Math.abs(dx))/2)*(dx>=0?1:-1);a.x-=s;b.x+=s;for(const[p,q]of[[a,b],[b,a]]){const m=p.x<40?40-p.x:p.x>STAGE-40?STAGE-40-p.x:0;if(m){p.x+=m;q.x+=m}}}}
   updProjs(M);
   if(!NEUTRAL[b.state]&&b.state!=='atk'){}else if(b.state!=='hit')a.combo=0;
   if(!NEUTRAL[a.state]&&a.state!=='atk'){}else if(a.state!=='hit')b.combo=0;
