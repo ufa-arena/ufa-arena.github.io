@@ -50,8 +50,8 @@ function spriteFor(f,M){const p=spriteFor0(f,M),alt=p+'2';if(p!=='win'&&HB[f.c.i
 const FINS={kair:[134,-10,6,165],selene:[126,-2,1,170],dario:[50,-12,9,120],ren:[106,-5,3,130],greta:[100,-15,3,125],ashar:[138,-2,1,165],nyx:[120,-2,1,150],ogun:[108,-6,3,165],aldric:[134,-3,2,185]};
 function finPose(id,t){const F=FINS[id];if(id==='greta')return t<44?'special':t<52?'strike':t<60?'guard':t<70?'heavy':t<80?'crouch':t<92?'jump':t<98?'jheavy':t<122?'crouch':'win';
   if(id==='ren')return t<40?'special':t<98?['strike','heavy','cstrike','special'][(t-40)/7&3]:t<108?'heavy':'win';if(id==='dario')return t<36?'guard':t<44?'special':t<74?'heavy':'win';if(id==='nyx')return t<44?'special':t<58?'strike':t<82?'guard':t<96?'heavy':'win';return t<46?'special':t<62?'heavy':t<F[0]?'special':'win'}
-function finPas(M,w,l){const F=FINS[w.c.id],t=++M.fatal.t,id=w.c.id,A=M.fatal,B=Math.max(40,Math.min(STAGE-40,l.x));if(t===1){A.x=B;A.wx=w.x;A.f=w.face}
-  const X=A.x,f=A.f,lim=x=>Math.max(40,Math.min(STAGE-40,x)),but=lim(X-f*F[3]),u=Math.max(0,Math.min(1,(t-8)/26)),e=u*u*(3-2*u);stepF(M,w,l,NOIN());w.vx=w.vy=0;w.y=0;w.x=A.wx+(but-A.wx)*e;w.face=f;
+function finPas(M,w,l){const F=FINS[w.c.id],t=++M.fatal.t,id=w.c.id,A=M.fatal,B=Math.max(40,Math.min(STAGE-40,l.x));const wy0=w.y;if(t===1){A.x=B;A.wx=w.x;A.f=w.face}
+  const X=A.x,f=A.f,lim=x=>Math.max(40,Math.min(STAGE-40,x)),but=lim(X-f*F[3]),u=Math.max(0,Math.min(1,(t-8)/26)),e=u*u*(3-2*u);stepF(M,w,l,NOIN());if(t===1)A.wy=wy0;w.vx=w.vy=0;w.y=(A.wy||0)*Math.pow(Math.max(0,1-t/13),2);w.x=A.wx+(but-A.wx)*e;w.face=f;
   if(id==='ren'&&t>=40&&t<98){const n=(t-40)/7|0,d=n&1?1:-1;w.x=lim(X+f*d*(95+(n%3)*22));w.face=-f*d;w.y=n%3===1?-70:0}
   if(id==='greta'){if(t>=44&&t<80)w.x=lim(X-f*72);if(t>=80&&t<98){const q=(t-80)/18;w.y=-165*Math.sin(Math.PI*Math.pow(q,.8));w.x=lim(X-f*(72-46*q))}else if(t>=98){const q=Math.min(1,(t-98)/24);w.x=lim(X-f*(26+90*q));if(t<122)w.y=-26*Math.sin(Math.PI*q)}}
   if(t<F[0]){if(t<44)stepF(M,l,w,NOIN());else{if(l.state!=='hit')setS(l,'hit');l.t=8;l.stun=999;l.vx=l.vy=0;const T=t-44,m=Math.min(1,T/16);
@@ -66,6 +66,7 @@ function finPas(M,w,l){const F=FINS[w.c.id],t=++M.fatal.t,id=w.c.id,A=M.fatal,B=
     return}
   if(t===F[0]){l.x=lim(l.x);setS(l,'launch');l.face=-f;l.vy=F[1];l.vx=f*F[2];l.ko=1}stepF(M,l,w,NOIN());
   }
+const HANGP=f=>f.c.id==='aldric'?'win':'up';
 function spriteFor0(f,M){
   const st=f.state,P=HB[f.c.id];
   if(st==='win')return 'win';
@@ -77,11 +78,11 @@ function spriteFor0(f,M){
   if(st==='block'||st==='bstun')return f.blockLow?'cblock':'block';
   if(st==='crouch')return 'crouch';
   if(st==='jump')return 'jump';
-  if(st==='mur'){const p=(f.t-VOLA)/(VOLT-VOLA-VOLB);return p<=0||p>=1||p>.2&&p<.74?'crouch':'jump'}
+  if(st==='mur'){const v=volPos(f,f.t);return v.ph===0?(f.t<3?'crouch':HANGP(f)):v.ph===1?HANGP(f):v.ph===2?(v.u<.16||v.u>.8?'jump':'crouch'):'crouch'}
   if(st==='roule')return 'crouch';
   if(st==='getup')return f.t<7?'down':'block';
   if(st==='dash')return f.dd>0?'walk':'block';
-  if(st==='walk')return ((f.clock/9|0)%2)?'walk':'guard';
+  if(st==='walk')return ((Math.abs(f.x)/(42*f.c.bh)|0)%2)?'walk':'guard';
   if(st==='atk'&&f.move){const m=f.move,t=f.t,a0=m.st,a1=m.st+m.ac;
     if(m.lvl==='K')return 'block';
     // l'image du coup tendu est affichee EXACTEMENT pendant les images qui touchent
@@ -178,18 +179,24 @@ function motion(f,re,win){const tp=f.taps.filter(x=>f.clock-x.t<=(win||16)).map(
 function threatOf(M,o,f){const d=Math.abs(o.x-f.x);if(M.projs.some(p=>p.o===o&&(p.sky?p.life<14&&Math.abs(p.x-f.x)<p.r+34:Math.abs(p.x-f.x)<150)))return true;const m=o.move;return o.state==='atk'&&m&&!o.hitThis&&o.t<m.st+m.ac&&d<(m.dash?300:m.rng?tipOf(o,m).x+110:0)}
 const anyBtn=i=>peek(i,'L')||peek(i,'H')||peek(i,'S');
 function doDash(M,f,tw){setS(f,'dash');f.dd=tw;f.vx=f.face*tw*(tw>0?10.5:9)*f.c.spd;if(tw<0)f.inv=8;f.lastTap=0;f.ldir=tw;M.fx('dash',{f})}
-const PADX=176,PADR=74,PADT=14,PADCD=360,VOLT=78,VOLA=6,VOLB=8,VOLH=172;
-const volP=t=>{const p=Math.max(0,Math.min(1,(t-VOLA)/(VOLT-VOLA-VOLB)));return p+.42*Math.sin(2*Math.PI*p)/(2*Math.PI)};
-// un cercle a chaque bord : on y reste une demi-seconde, il nous envoie dans le ciel et on retombe au centre
-function padDe(f){return f.x<PADX+28?0:f.x>STAGE-PADX-28?1:-1}
-function envol(M,f,o,i){M.pads[i]=PADCD;f.pad=0;f.murX=f.x;{const s=i?-1:1,c=(STAGE/2-f.x)*s,m=(o.x-f.x)*s+375;f.murD=s*Math.max(300,Math.min(c,m))}setS(f,'mur');f.vol=1;f.seq='';f.seqT=0;f.run=0;f.trail=[];f.vx=i?-12:12;f.vy=0;f.taps=[];f.lastTap=0;o.combo=0;f.volI=i}
+const PADX=40,PADZ=34,PADT=6,PADCD=540,VOLA=11,VOLS=33,VOLB=5,VOLT=76,CHL=640;
+// position pendant le vol : saut vers la chaine, balancier, salto. h = la main sur la chaine, p = le haut de la chaine
+function volPos(f,t){const s=f.murD<0?-1:1,D=Math.abs(f.murD),H=HMN[f.c.id]||226,a=.42*D,b=.3*D,py=-16-H-CHL,px=f.murX+s*a,A0=Math.asin(a/CHL),A1=Math.asin(b/CHL),pt=q=>{const e=(1-Math.cos(2.45*q))/(1-Math.cos(2.45)),A=-A0+(A0+A1)*e;return{x:px+s*CHL*Math.sin(A),y:py+CHL*Math.cos(A)+H,A:A*s}};
+  if(t<=VOLA){const u=Math.max(0,(t-2)/(VOLA-2)),e=1-(1-u)*(1-u),o=pt(0);return{ph:0,u,x:f.murX,y:o.y*e,A:o.A*u*u,px,py,H}}
+  if(t<=VOLA+VOLS){const u=(t-VOLA)/VOLS,o=pt(u);return{ph:1,u,x:o.x,y:o.y,A:o.A,px,py,H}}
+  const u=Math.min(1,(t-VOLA-VOLS)/(VOLT-VOLB-VOLA-VOLS)),o=pt(1),X1=f.murX+s*D;return{ph:u<1?2:3,u,x:o.x+(X1-o.x)*(u*(1.35-.35*u)),y:u>=1?0:o.y*(1-u)-138*4*u*(1-u),A:o.A,px,py,H}}
+function padDe(f){return f.x<PADX+PADZ?0:f.x>STAGE-PADX-PADZ?1:-1}
+const HMN={kair:224,selene:194,dario:234,ren:217,greta:228,ashar:221,nyx:211,ogun:280,aldric:200};
+function envol(M,f,o,i){M.pads[0]=M.pads[1]=PADCD;f.pad=0;f.murX=f.x;{const s=i?-1:1,c=(STAGE/2-f.x)*s,m=(o.x-f.x)*s+375;f.murD=s*Math.max(300,Math.min(c,m))}setS(f,'mur');f.vol=1;f.seq='';f.seqT=0;f.run=0;f.trail=[];f.vx=i?-12:12;f.vy=0;f.taps=[];f.lastTap=0;o.combo=0;f.volI=i}
 function stepF(M,f,o,inp){
-  if(f.state==='mur'){f.clock++;f.t++;f.inv=3;if(f.scd>0)f.scd--;const p=volP(f.t);f.x=f.murX+f.murD*p;f.y=-VOLH*4*p*(1-p);if(p>0&&p<1&&Math.abs(f.murD)>1)f.face=f.murD>0?1:-1;
-    if(f.t===VOLA+1){M.shake=Math.max(M.shake,7);M.fx('envol',{f,o,x:f.murX})}
-    if(f.t===VOLT-VOLB){f.y=0;f.face=o.x>f.x?1:-1;M.shake=Math.max(M.shake,8);M.fx('atterri',{f,x:f.x})}
-    if(f.t>=VOLT||f.t>=VOLT-VOLB+3&&(inp.l||inp.r||inp.u||inp.b||inp.d||anyBtn(inp)||peek(inp,'D'))){f.y=0;f.vx=0;f.face=o.x>f.x?1:-1;setS(f,'idle');f.vol=0}return}
+  if(f.state==='mur'){f.clock++;f.t++;f.inv=3;if(f.scd>0)f.scd--;const v=volPos(f,f.t);f.x=v.x;f.y=Math.min(0,v.y);f.face=f.murD>0?1:-1;
+    if(f.t===VOLA)M.fx('envol',{f,o,x:f.x,y:f.y});if(f.t===VOLA+VOLS)M.fx('lache',{f,x:f.x,y:f.y});
+    // en plein salto, un bouton de coup le transforme en attaque sautee
+    if(!f.cpu&&v.ph===2&&v.u>.3&&f.y<-30&&(peek(inp,'L')||peek(inp,'H'))){const w=volPos(f,f.t-1);setS(f,'jump');f.vx=Math.max(-7,Math.min(7,v.x-w.x));f.vy=Math.max(-8,Math.min(9,v.y-w.y));f.inv=0;f.vol=0;f.mom=0;f.face=o.x>f.x?1:-1;return}
+    if(f.t===VOLT-VOLB){f.y=0;f.face=o.x>f.x?1:-1;M.shake=Math.max(M.shake,5);M.fx('atterri',{f,x:f.x})}
+    if(f.t>=VOLT||f.t>=VOLT-VOLB&&(inp.l||inp.r||inp.u||inp.b||inp.d||anyBtn(inp)||peek(inp,'D'))){f.y=0;f.vx=0;f.face=o.x>f.x?1:-1;setS(f,'idle');f.vol=0}return}
   if(f.state==='roule'){f.clock++;f.t++;if(f.inv>0)f.inv--;if(f.scd>0)f.scd--;const e=q=>1-(1-q)*(1-q),lo=Math.max(40,M.cam-GW/2+40),hi=Math.min(STAGE-40,M.cam+GW/2-40);f.x=Math.max(lo,Math.min(hi,f.x+f.rd*ROULD*(e(f.t/ROULT)-e((f.t-1)/ROULT))));f.y=0;if(f.t>=ROULT){f.vx=0;f.face=o.x>f.x?1:-1;setS(f,'idle')}return}
-  {const i=padDe(f);if(i>=0&&!M.pads[i]&&f.y>=0&&M.phase==='fight'&&(i?f.x>=o.x:f.x<=o.x)&&(NEUTRAL[f.state]||f.state==='bstun')){f.pad=Math.min(PADT,(f.pad||0)+1);if(f.cpu?inp.u||f.pad===PADT&&Math.random()<.02:inp.u&&!f.uP||peek(inp,'J')){inp.buf.J=0;f.uP=1;envol(M,f,o,i);return}}else f.pad=Math.max(0,(f.pad||0)-1)}
+  {const i=padDe(f);if(i>=0&&!M.pads[i]&&f.y>=0&&M.phase==='fight'&&(i?f.x>=o.x:f.x<=o.x)&&NEUTRAL[f.state]&&!(f.state==='block'&&f.t<12)&&!o.combo){f.pad=Math.min(PADT,(f.pad||0)+1);if(f.cpu?inp.u||f.pad===PADT&&Math.random()<.02:inp.u&&!f.uP||peek(inp,'J')){inp.buf.J=0;f.uP=1;envol(M,f,o,i);return}}else f.pad=Math.max(0,(f.pad||0)-1)}
   if(f.seqT>0&&--f.seqT===0&&f.state!=='atk')f.seq='';
   f.clock++;f.t++;if(f.scd>0)f.scd--;if(!f.cpu){if(inp.u&&!f.uP&&!peek(inp,'J'))inp.buf.J=SAUTM;f.uP=inp.u}
   {const d=numpad(f,inp);if(d!==f.pdir){if(d!==5)f.taps.push({d,t:f.clock});if(f.taps.length>10)f.taps.shift();f.pdir=d}}
@@ -212,14 +219,14 @@ function stepF(M,f,o,inp){
       const blocking=inp.b||(away&&oAtk&&threatOf(M,o,f));
       if(blocking){if(f.state!=='block')f.blockStart=f.clock;f.state='block';f.blockLow=!!inp.d;f.vx=away?-fwd*(inp.b?1.5:3.5)*c.spd:tow&&inp.b?fwd*1.5*c.spd:0;break}
       if((inp.u||peek(inp,'J'))&&ground&&!f.noJump){inp.buf.J=0;setS(f,'jump');f.vy=-17;f.mom=f.run&&tow?1:0;f.vx=(tow?1:away?-1:0)*fwd*(f.mom?7.6:5.4)*c.spd;f.run=0;break}
-      if(inp.d){f.state='crouch';f.vx*=.5;break}
+      if(inp.d){if(f.state!=='crouch')setS(f,'crouch');f.run=0;f.vx=tow?fwd*2.3*c.spd:away?-fwd*2*c.spd:f.vx*.4;break}
       {const tw=tow?1:away?-1:0;if(tw&&tw!==f.ldir){if(f.lastTap===tw&&f.clock-f.tapT<14&&ground){setS(f,'dash');f.dd=tw;f.vx=fwd*tw*(tw>0?10.5:9)*c.spd;if(tw<0)f.inv=8;f.lastTap=0;f.ldir=tw;M.fx('dash',{f});break}f.lastTap=tw;f.tapT=f.clock}f.ldir=tw}
-      if(!tow)f.run=0;if(tow){const v=fwd*(f.run?7.3:4.7)*c.spd;if(f.run&&f.clock%9===0)M.fx('run',{f});f.vx+=(v-f.vx)*.5;f.state='walk'}
-      else if(away){const v=-fwd*4*c.spd;f.vx+=(v-f.vx)*.5;f.state='walk'}
-      else{f.vx*=.5;if(Math.abs(f.vx)<.3)f.vx=0;f.state='idle'}
+      if(!tow)f.run=0;if(tow){const v=fwd*(f.run?7.3:4.7)*c.spd;if(f.run&&f.clock%9===0)M.fx('run',{f});f.vx+=(v-f.vx)*.62;f.state='walk'}
+      else if(away){const v=-fwd*4*c.spd;f.vx+=(v-f.vx)*.62;f.state='walk'}
+      else{f.vx*=.36;if(Math.abs(f.vx)<.3)f.vx=0;f.state='idle'}
       break}
     case 'dash':if((inp.u||peek(inp,'J'))&&f.t>=3&&ground&&!f.noJump){const d=f.dd;inp.buf.J=0;setS(f,'jump');f.vy=-16;f.vx=fwd*d*8*c.spd;f.mom=1;break}if(f.t>=9&&f.dd>0&&tow&&ground&&!anyBtn(inp)&&!inp.b){setS(f,'walk');f.run=1;f.ldir=1;break}if(f.t>=12||(f.t>=2&&(anyBtn(inp)||inp.b))||(f.t>=4&&((f.dd>0?away:tow)||inp.u))){setS(f,'idle');f.vx*=.55}break;
-    case 'jump':{const ax=(inp.r?1:0)-(inp.l?1:0),mx=(f.mom?8:5.9)*c.spd;if(ax)f.vx=Math.max(-mx,Math.min(mx,f.vx+ax*.8))}
+    case 'jump':{const ax=(inp.r?1:0)-(inp.l?1:0),mx=(f.mom?8:5.9)*c.spd;if(ax)f.vx=Math.max(-mx,Math.min(mx,f.vx+ax*(ax*f.vx<0?1.35:1)))}
       if(!f.ad0&&f.y<-24&&take(inp,'D')){f.ad0=1;f.ad=9;f.mom=1;f.adv=(away?-1:1)*fwd*10*c.spd;M.fx('dash',{f:Object.assign(Object.create(f),{dd:away?-1:1})})}
       if(take(inp,'H')){startMove(M,f,'JH');f.airAtk=1}else if(take(inp,'L')){startMove(M,f,'JL');f.airAtk=1}
       break;
