@@ -17,7 +17,7 @@ const CH=[
  title:{fr:'L’Ombre Sans Clan',en:'The Clanless Shadow'},
  bio:{fr:'Ninja banni de son clan pour avoir refusé une mission. Il veut savoir qui a sonné la Grande Cloche.',en:'A ninja banished for refusing a mission. He wants to know who rang the Great Bell.'},
  spN:{fr:'Shuriken d’Ombre',en:'Shadow Shuriken'},ulN:{fr:'Mille Ombres',en:'Thousand Shadows'}},
-{id:'greta',fin:{seq:'662',btn:'H',dist:'close',n:{fr:'Presse Hydraulique',en:'Hydraulic Press'}},combo:'HHH',name:'Greta Rivet',nat:-1,bh:1.05,bw:1.25,acc:'#ff8a2a',fx:'#ffc27a',wpn:'gauntlet',sp:'grab',spd:.82,pow:0.812,hp:119,
+{id:'greta',fin:{seq:'662',btn:'H',dist:'close',n:{fr:'Marteau-Pilon',en:'Steam Hammer'}},combo:'HHH',name:'Greta Rivet',nat:-1,bh:1.05,bw:1.25,acc:'#ff8a2a',fx:'#ffc27a',wpn:'gauntlet',sp:'grab',spd:.82,pow:0.812,hp:119,
  title:{fr:'La Forge Vivante',en:'The Living Forge'},
  bio:{fr:'Forgeronne du Nord qui a fabriqué son propre bras d’acier. Elle veut prouver que sa machine vaut tous les dons.',en:'A northern smith who built her own steel arm. She wants to prove her machine beats any gift.'},
  spN:{fr:'Étau de Vapeur',en:'Steam Vice'},ulN:{fr:'Surchauffe',en:'Overheat'}},
@@ -46,11 +46,31 @@ const HBH=12,HB={"kair":{"guard":{"b":[[-59,59],[-56,59],[-51,50],[-47,51],[-44,
 const LACT={ogun:'cstrike',nyx:'hw2'};
 const HWACT={dario:'hw2',ashar:'hw2',greta:'hw2',kair:'hw2',ogun:'hw2',selene:'cstrike'};
 function spriteFor(f,M){const p=spriteFor0(f,M),alt=p+'2';if(p!=='win'&&HB[f.c.id][alt]&&p.slice(0,2)!=='hw'&&p.slice(0,2)!=='sw'){const v=f.state==='atk'?(f.clock-f.t)%2:(f.clock>>8)&1;if(v)return alt}return p}
+// COUPS DE GRACE : [instant ou la victime est lachee, elan vertical, elan horizontal, distance du vainqueur]
+const FINS={kair:[134,-10,6,165],selene:[126,-2,1,170],dario:[50,-12,9,120],ren:[106,-5,3,130],greta:[100,-15,3,125],ashar:[138,-2,1,165],nyx:[120,-2,1,150],ogun:[108,-6,3,165],aldric:[134,-3,2,185]};
+function finPose(id,t){const F=FINS[id];if(id==='greta')return t<44?'special':t<52?'strike':t<60?'guard':t<70?'heavy':t<80?'crouch':t<92?'jump':t<98?'jheavy':t<122?'crouch':'win';
+  if(id==='ren')return t<40?'special':t<98?['strike','heavy','cstrike','special'][(t-40)/7&3]:t<108?'heavy':'win';if(id==='dario')return t<36?'guard':t<44?'special':t<74?'heavy':'win';if(id==='nyx')return t<44?'special':t<58?'strike':t<82?'guard':t<96?'heavy':'win';return t<46?'special':t<62?'heavy':t<F[0]?'special':'win'}
+function finPas(M,w,l){const F=FINS[w.c.id],t=++M.fatal.t,id=w.c.id,A=M.fatal,B=Math.max(40,Math.min(STAGE-40,l.x));if(t===1){A.x=B;A.wx=w.x;A.f=w.face}
+  const X=A.x,f=A.f,lim=x=>Math.max(40,Math.min(STAGE-40,x)),but=lim(X-f*F[3]),u=Math.max(0,Math.min(1,(t-8)/26)),e=u*u*(3-2*u);stepF(M,w,l,NOIN());w.vx=w.vy=0;w.y=0;w.x=A.wx+(but-A.wx)*e;w.face=f;
+  if(id==='ren'&&t>=40&&t<98){const n=(t-40)/7|0,d=n&1?1:-1;w.x=lim(X+f*d*(95+(n%3)*22));w.face=-f*d;w.y=n%3===1?-70:0}
+  if(id==='greta'){if(t>=44&&t<80)w.x=lim(X-f*72);if(t>=80&&t<98){const q=(t-80)/18;w.y=-165*Math.sin(Math.PI*Math.pow(q,.8));w.x=lim(X-f*(72-46*q))}else if(t>=98){const q=Math.min(1,(t-98)/24);w.x=lim(X-f*(26+90*q));if(t<122)w.y=-26*Math.sin(Math.PI*q)}}
+  if(t<F[0]){if(t<44)stepF(M,l,w,NOIN());else{if(l.state!=='hit')setS(l,'hit');l.t=8;l.stun=999;l.vx=l.vy=0;const T=t-44,m=Math.min(1,T/16);
+      if(id==='kair'){l.x=X+Math.sin(t*.32)*34*m;l.y=-(118*m+16*Math.sin(t*.19));l.face=Math.cos(t*.32)>0?1:-1}
+      else if(id==='selene'){l.x=X+f*6*m;l.y=-(70*m*m+5*Math.sin(t*.2))}
+      else if(id==='ogun'){l.x=X-f*20*m+(t%4<2?5:-5);l.y=-(18*m)}
+      else if(id==='aldric'){l.x=X;l.y=-(t<64?14*m:44+3*Math.sin(t*.25))}
+      else if(id==='ren'){l.x=X+((t*7)%5-2)*2.4;l.y=-Math.min(40,T*.9)}
+      else if(id==='ashar'){l.x=X-f*22*m+Math.sin(t*.9)*4;l.y=0}
+      else if(id==='nyx'){l.x=X-f*14*m+Math.sin(t*.5)*5;l.y=0}
+      else if(id==='greta'){const r=t<48?0:t<60?(t-48)*1.2:t<64?14:14+(t-64)*.8;l.x=lim(X+f*Math.min(24,r));l.y=0}}
+    return}
+  if(t===F[0]){l.x=lim(l.x);setS(l,'launch');l.face=-f;l.vy=F[1];l.vx=f*F[2];l.ko=1}stepF(M,l,w,NOIN());
+  }
 function spriteFor0(f,M){
   const st=f.state,P=HB[f.c.id];
   if(st==='win')return 'win';
   if(st==='dazed')return 'hit';
-  if(st==='finisher'){const ft=M&&M.fatal?M.fatal.t:0;return ft<30?'special':ft<70?'heavy':'win'}
+  if(st==='finisher'){return finPose(f.c.id,M&&M.fatal?M.fatal.t:0)}
   if(st==='down'||st==='ko')return 'down';
   if(st==='launch')return f.vy<2||f.y<-60?'hit':'down';
   if(st==='hit')return 'hit';
@@ -441,7 +461,7 @@ function stepMatch(M,in1,in2){
     w.noJump=1;if(wi)tryFinisher(M,w,l,wi);if(M.phase!=='finish')return;w.lastTap=0;stepF(M,w,l,wi?{...wi,buf:{}}:NOIN());if(w.state==='atk')setS(w,'idle');stepF(M,l,w,NOIN());
     if(M.phase==='finish'&&M.phaseT>=240){setS(l,'launch');l.vy=-8;l.vx=w.face*5;l.ko=1;M.phase='ko';M.phaseT=70;M.ann='ko'}
     const mid0=(a.x+b.x)/2;M.cam+=(Math.max(GW/2,Math.min(STAGE-GW/2,mid0))-M.cam)*.16;return}
-  if(M.phase==='fatal'){const w=M.p[M.fatal.i],l=M.p[M.fatal.i^1];M.fatal.t++;stepF(M,w,l,NOIN());if(M.fatal.t===50){setS(l,'launch');l.vy=-12;l.vx=w.face*7;l.ko=1}stepF(M,l,w,NOIN());if(M.fatal.t===50)M.shake=16;if(M.fatal.t>=200){setS(w,'win');M.phase='ko';M.phaseT=150;M.ann='victory'}return}
+  if(M.phase==='fatal'){const w=M.p[M.fatal.i],l=M.p[M.fatal.i^1];finPas(M,w,l);{const t=M.fatal.t,q=({greta:{48:9,64:12,98:24},ogun:{48:16,62:12,88:16},aldric:{64:18},ren:{98:16},dario:{50:20}}[w.c.id]||{50:14})[t];if(q)M.shake=q}if(M.fatal.t>=200){setS(w,'win');M.phase='ko';M.phaseT=150;M.ann='victory'}return}
   const i1=act?(a.cpu?ai(M,a,b):in1):NOIN(),i2=act?(M.training?(M.dummy?dummyIn(M,b,a):NOIN()):b.cpu?ai(M,b,a):in2):NOIN();
   if(M.clock&1){stepF(M,a,b,i1);stepF(M,b,a,i2)}else{stepF(M,b,a,i2);stepF(M,a,b,i1)}
   // push apart
