@@ -133,7 +133,7 @@ const NOIN=()=>({l:0,r:0,u:0,d:0,b:0,buf:{}});
 function take(i,k){if(i.buf[k]>0){i.buf[k]=0;return true}return false}
 function peek(i,k){return i.buf[k]>0}
 function newMatch(c1,c2,arena,o){o=o||{};
-  const PERS=['agg','pat','ctr'];const M={need:o.manches||2,training:!!o.training,dummy:o.dummy||null,p:[mkF(c1,STAGE/2-160,1,!!o.cpu1,0),mkF(c2,STAGE/2+160,-1,o.cpu2!==false,1)],projs:[],round:1,timer:60*60,phase:'intro',phaseT:0,cam:STAGE/2,stop:0,shake:0,slow:0,cine:0,cineF:null,arena,over:false,winner:null,clock:0,fast:!!o.fast,
+  const PERS=['agg','pat','ctr'];const M={pads:[0,0],need:o.manches||2,training:!!o.training,dummy:o.dummy||null,p:[mkF(c1,STAGE/2-160,1,!!o.cpu1,0),mkF(c2,STAGE/2+160,-1,o.cpu2!==false,1)],projs:[],round:1,timer:60*60,phase:'intro',phaseT:0,cam:STAGE/2,stop:0,shake:0,slow:0,cine:0,cineF:null,arena,over:false,winner:null,clock:0,fast:!!o.fast,
     diff:[o.diff1||1,o.diff2||1],fx:o.fx||(()=>{}),comboShow:null,ann:'round',lastRoundWinner:null,
     st:{hits:[0,0],maxCombo:[0,0],sp:[0,0],ult:[0,0],blocked:[0,0],combos:[0,0],mixups:[0,0],lows:[0,0],cmd:[0,0],counters:[0,0],parries:[0,0],whiffs:[0,0],tips:[0,0],fatal:[0,0],dmg:[0,0],rounds:0,timeouts:0,frames:0}};
   M.p[0].pers=o.pers1||PERS[Math.random()*3|0];M.p[1].pers=o.pers2||PERS[Math.random()*3|0];return M;
@@ -155,15 +155,15 @@ function motion(f,re,win){const tp=f.taps.filter(x=>f.clock-x.t<=(win||16)).map(
 function threatOf(M,o,f){const d=Math.abs(o.x-f.x);if(M.projs.some(p=>p.o===o&&(p.sky?p.life<14&&Math.abs(p.x-f.x)<p.r+34:Math.abs(p.x-f.x)<150)))return true;const m=o.move;return o.state==='atk'&&m&&!o.hitThis&&o.t<m.st+m.ac&&d<(m.dash?300:m.rng?tipOf(o,m).x+110:0)}
 const anyBtn=i=>peek(i,'L')||peek(i,'H')||peek(i,'S');
 function doDash(M,f,tw){setS(f,'dash');f.dd=tw;f.vx=f.face*tw*(tw>0?10.5:9)*f.c.spd;if(tw<0)f.inv=8;f.lastTap=0;f.ldir=tw;M.fx('dash',{f})}
-const MURT=26,MURCD=210;
-// 0 : pas au bord ; 1 ou -1 : sens du centre
-function auMur(f){return f.x<=100?1:f.x>=STAGE-100?-1:0}
-function murPret(f){return !f.murC&&f.y>=0&&(NEUTRAL[f.state]||f.state==='bstun')?auMur(f):0}
-function rebond(M,f,o){const s=auMur(f),d=(o.x-f.x)*s;f.murX=f.x;f.murD=s*Math.max(300,d>0&&d<330?d+105:0);f.murC=MURCD;setS(f,'mur');f.seq='';f.seqT=0;f.run=0;f.trail=[];f.vx=s*12;f.vy=0;f.lastTap=0;f.taps=[];o.combo=0;M.fx('mur',{f,o,x:f.x})}
-function stepF(M,f,o,inp){if(f.murC>0)f.murC--;
-  if(f.state==='mur'){f.clock++;f.t++;f.inv=3;const u=Math.min(1,f.t/MURT),e=u*(2-u)*.55+u*.45;f.x=Math.max(40,Math.min(STAGE-40,f.murX+f.murD*e));f.y=-168*Math.sin(Math.PI*u);f.trail.push({x:f.x,y:f.y});if(f.trail.length>5)f.trail.shift();
-    if(u>=1){f.y=0;f.vx=0;f.face=o.x>f.x?1:-1;setS(f,'idle');M.fx('land',{f})}return}
-  if(!f.cpu||f.murV){const w=murPret(f);if(w&&peek(inp,'D')){take(inp,'D');f.murV=0;rebond(M,f,o);return}}if(f.seqT>0&&--f.seqT===0&&f.state!=='atk')f.seq='';
+const PADX=176,PADR=74,PADT=30,PADCD=360,VOLT=70;
+// un cercle a chaque bord : on y reste une demi-seconde, il nous envoie dans le ciel et on retombe au centre
+function padDe(f){return f.x<PADX+28?0:f.x>STAGE-PADX-28?1:-1}
+function envol(M,f,o,i){M.pads[i]=PADCD;f.pad=0;f.murX=f.x;{const s=i?-1:1,c=(STAGE/2-f.x)*s,m=(o.x-f.x)*s+455;f.murD=s*Math.max(300,Math.min(c,m))}setS(f,'mur');f.vol=1;f.seq='';f.seqT=0;f.run=0;f.trail=[];f.vx=i?-12:12;f.vy=0;f.taps=[];f.lastTap=0;o.combo=0;M.shake=Math.max(M.shake,8);M.fx('envol',{f,o,x:i?STAGE-PADX:PADX})}
+function stepF(M,f,o,inp){
+  if(f.state==='mur'){f.clock++;f.t++;f.inv=3;const T=VOLT,u=Math.min(1,f.t/T);if(f.vol){const e=Math.max(0,Math.min(1,(u-.12)/.5));f.x=f.murX+f.murD*e*e*(3-2*e);f.y=u<.36?-158*Math.sin(Math.PI/2*u/.36):u<.74?-158-5*Math.sin((u-.36)/.38*Math.PI):-158*(1-((u-.74)/.26)**2)}f.trail.push({x:f.x,y:f.y});if(f.trail.length>5)f.trail.shift();
+    if(u>=1){f.y=0;f.vx=0;f.face=o.x>f.x?1:-1;setS(f,'idle');f.vol=0;M.shake=Math.max(M.shake,10);M.fx('atterri',{f,x:f.x})}return}
+  {const i=padDe(f);if(i>=0&&!M.pads[i]&&f.y>=0&&M.phase==='fight'&&(i?f.x>=o.x:f.x<=o.x)&&(NEUTRAL[f.state]||f.state==='bstun')){f.pad=(f.pad||0)+1;if(f.pad>=PADT){envol(M,f,o,i);return}}else f.pad=Math.max(0,(f.pad||0)-2)}
+  if(f.seqT>0&&--f.seqT===0&&f.state!=='atk')f.seq='';
   f.clock++;f.t++;if(f.scd>0)f.scd--;
   {const d=numpad(f,inp);if(d!==f.pdir){if(d!==5)f.taps.push({d,t:f.clock});if(f.taps.length>10)f.taps.shift();f.pdir=d}}
   if(f.inv>0)f.inv--;f.gb=inp.b?1:0;if(!inp.b)f.bHold=0;
@@ -186,7 +186,7 @@ function stepF(M,f,o,inp){if(f.murC>0)f.murC--;
       if(blocking){if(f.state!=='block')f.blockStart=f.clock;f.state='block';f.blockLow=!!inp.d;f.vx=away?-fwd*(inp.b?1.5:3.5)*c.spd:tow&&inp.b?fwd*1.5*c.spd:0;break}
       if(inp.u&&ground&&!f.noJump){setS(f,'jump');f.vy=-17;f.mom=f.run&&tow?1:0;f.vx=(tow?1:away?-1:0)*fwd*(f.mom?7.6:5.4)*c.spd;f.run=0;break}
       if(inp.d){f.state='crouch';f.vx*=.5;break}
-      {const tw=tow?1:away?-1:0;if(tw&&tw!==f.ldir){if(f.lastTap===tw&&f.clock-f.tapT<14&&ground){if(!f.cpu&&murPret(f)&&murPret(f)===-fwd*tw){rebond(M,f,o);break}setS(f,'dash');f.dd=tw;f.vx=fwd*tw*(tw>0?10.5:9)*c.spd;if(tw<0)f.inv=8;f.lastTap=0;f.ldir=tw;M.fx('dash',{f});break}f.lastTap=tw;f.tapT=f.clock}f.ldir=tw}
+      {const tw=tow?1:away?-1:0;if(tw&&tw!==f.ldir){if(f.lastTap===tw&&f.clock-f.tapT<14&&ground){setS(f,'dash');f.dd=tw;f.vx=fwd*tw*(tw>0?10.5:9)*c.spd;if(tw<0)f.inv=8;f.lastTap=0;f.ldir=tw;M.fx('dash',{f});break}f.lastTap=tw;f.tapT=f.clock}f.ldir=tw}
       if(!tow)f.run=0;if(tow){const v=fwd*(f.run?7.3:4.7)*c.spd;if(f.run&&f.clock%9===0)M.fx('run',{f});f.vx+=(v-f.vx)*.5;f.state='walk'}
       else if(away){const v=-fwd*4*c.spd;f.vx+=(v-f.vx)*.5;f.state='walk'}
       else{f.vx*=.5;if(Math.abs(f.vx)<.3)f.vx=0;f.state='idle'}
@@ -357,7 +357,7 @@ function aiDef(M,f,o,I,d,dir,D){
   if(A('S')>0&&d>190&&!M.projs.some(p=>p.o===o&&!p.sky&&Math.abs(p.x-f.x)<230)){if(c%24===0)f.aiZ=R();if(f.aiZ<A('S')*.6){if((o.state==='atk'||o.scd>40)&&c%22===0)I.buf.D=2;I[tow]=1;return true}}
   return false}
 // Legende : pas de coup lent au nez de quelqu'un qui frappe vite
-function ai(M,f,o){if(f.calme)return NOIN();if(murPret(f)&&auMur(f)===(o.x>f.x?1:-1)&&Math.abs(o.x-f.x)<150&&Math.random()<.012*M.diff[f.idx]){f.murV=1;const J=NOIN();J.buf.D=2;return J}const I=ai0(M,f,o),m=f.aiMem;if(M.diff[f.idx]>=1.58&&I.buf.H&&NEUTRAL[f.state]&&!motion(f,/214$/)&&Math.abs(o.x-f.x)<reach(f,o,'L')+14&&m&&m.length&&M.clock-m[m.length-1].c<50&&o.state!=='hit'&&o.state!=='dazed'){I.buf.H=0;I.buf.L=2}return I}
+function ai(M,f,o){if(f.calme)return NOIN();const I=ai0(M,f,o),m=f.aiMem;if(M.diff[f.idx]>=1.58&&I.buf.H&&NEUTRAL[f.state]&&!motion(f,/214$/)&&Math.abs(o.x-f.x)<reach(f,o,'L')+14&&m&&m.length&&M.clock-m[m.length-1].c<50&&o.state!=='hit'&&o.state!=='dazed'){I.buf.H=0;I.buf.L=2}return I}
 function ai0(M,f,o){
   const I=NOIN();const h=f.hab;if(o.state!==h.ls){if(o.state==='jump')h.jump++;if(o.state==='crouch')h.low++;if(o.state==='bstun'){if(o.blockLow)h.loB++;else h.hiB++}if(o.state==='atk'&&o.move){if(o.move.lvl==='H')h.heavy++;if(o.move.proj)h.proj++;if(o.move.low)h.lows++}h.ls=o.state;if(++h.n%60===0)for(const k of ['jump','low','hiB','loB','heavy','proj','lows'])h[k]*=.85}
   if(aiScript(f,o,I))return I;const d=Math.abs(o.x-f.x),dir=o.x>f.x?1:-1,tow=dir>0?'r':'l',away=dir>0?'l':'r';const D=M.diff[f.idx],P=f.pers;
@@ -419,7 +419,8 @@ function dummyIn(M,f,o){const I=NOIN(),d=Math.abs(o.x-f.x),tow=o.x>f.x?'r':'l';
   return I}
 function resetRound(M){
   const [a,b]=M.p;
-  for(const f of [a,b]){f.hp=f.c.hp;f.hpShow=f.hp;f.y=0;f.vx=0;f.vy=0;f.state='idle';f.t=0;f.ko=0;f.combo=0;f.chain=0;f.taps=[];f.aiFinT=0;f.aiFinDone=0;f.aiS=null;f.noJump=0;f.inv=0;f.alpha=1;f.scd=0;f.murC=0;f.trail=[]}
+  for(const f of [a,b]){f.hp=f.c.hp;f.hpShow=f.hp;f.y=0;f.vx=0;f.vy=0;f.state='idle';f.t=0;f.ko=0;f.combo=0;f.chain=0;f.taps=[];f.aiFinT=0;f.aiFinDone=0;f.aiS=null;f.noJump=0;f.inv=0;f.alpha=1;f.scd=0;f.pad=0;f.vol=0;f.trail=[]}
+  M.pads=[0,0];
   a.x=STAGE/2-160;b.x=STAGE/2+160;a.face=1;b.face=-1;M.cam=STAGE/2;M.projs=[];M.fatal=null;M.timer=60*60;M.phase='intro';M.phaseT=0;M.ann='round';
 }
 function stepMatch(M,in1,in2){
@@ -427,7 +428,7 @@ function stepMatch(M,in1,in2){
   if(M.cine>0){M.cine--;return}
   if(M.stop>0){M.stop--;return}
   if(M.slow>0){M.slow--;if(M.slow%3!==0)return}
-  M.clock++;M.phaseT++;
+  M.clock++;M.phaseT++;if(M.pads[0]>0)M.pads[0]--;if(M.pads[1]>0)M.pads[1]--;
   const [a,b]=M.p,act=M.phase==='fight';
   if(M.phase==='finish'){const w=M.lastRoundWinner,l=M.p[w.idx^1];const wi=w.cpu?aiFinish(M,w,l):(w.idx===0?in1:in2);
     w.noJump=1;if(wi)tryFinisher(M,w,l,wi);if(M.phase!=='finish')return;w.lastTap=0;stepF(M,w,l,wi?{...wi,buf:{}}:NOIN());if(w.state==='atk')setS(w,'idle');stepF(M,l,w,NOIN());
@@ -454,4 +455,4 @@ function stepMatch(M,in1,in2){
   }
 }
 //CORE-END
-if(typeof module!=='undefined')module.exports={auMur,murPret,hitDist,tipOf,spriteFor,mkMoves,CH,newMatch,stepMatch,NOIN,W,H,STAGE};
+if(typeof module!=='undefined')module.exports={hitDist,tipOf,spriteFor,mkMoves,CH,newMatch,stepMatch,NOIN,W,H,STAGE};
