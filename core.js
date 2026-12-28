@@ -357,7 +357,7 @@ function aiDef(M,f,o,I,d,dir,D){
   if(A('S')>0&&d>190&&!M.projs.some(p=>p.o===o&&!p.sky&&Math.abs(p.x-f.x)<230)){if(c%24===0)f.aiZ=R();if(f.aiZ<A('S')*.6){if((o.state==='atk'||o.scd>40)&&c%22===0)I.buf.D=2;I[tow]=1;return true}}
   return false}
 // Legende : pas de coup lent au nez de quelqu'un qui frappe vite
-function ai(M,f,o){if(murPret(f)&&auMur(f)===(o.x>f.x?1:-1)&&Math.abs(o.x-f.x)<150&&Math.random()<.012*M.diff[f.idx]){f.murV=1;const J=NOIN();J.buf.D=2;return J}const I=ai0(M,f,o),m=f.aiMem;if(M.diff[f.idx]>=1.58&&I.buf.H&&NEUTRAL[f.state]&&!motion(f,/214$/)&&Math.abs(o.x-f.x)<reach(f,o,'L')+14&&m&&m.length&&M.clock-m[m.length-1].c<50&&o.state!=='hit'&&o.state!=='dazed'){I.buf.H=0;I.buf.L=2}return I}
+function ai(M,f,o){if(f.calme)return NOIN();if(murPret(f)&&auMur(f)===(o.x>f.x?1:-1)&&Math.abs(o.x-f.x)<150&&Math.random()<.012*M.diff[f.idx]){f.murV=1;const J=NOIN();J.buf.D=2;return J}const I=ai0(M,f,o),m=f.aiMem;if(M.diff[f.idx]>=1.58&&I.buf.H&&NEUTRAL[f.state]&&!motion(f,/214$/)&&Math.abs(o.x-f.x)<reach(f,o,'L')+14&&m&&m.length&&M.clock-m[m.length-1].c<50&&o.state!=='hit'&&o.state!=='dazed'){I.buf.H=0;I.buf.L=2}return I}
 function ai0(M,f,o){
   const I=NOIN();const h=f.hab;if(o.state!==h.ls){if(o.state==='jump')h.jump++;if(o.state==='crouch')h.low++;if(o.state==='bstun'){if(o.blockLow)h.loB++;else h.hiB++}if(o.state==='atk'&&o.move){if(o.move.lvl==='H')h.heavy++;if(o.move.proj)h.proj++;if(o.move.low)h.lows++}h.ls=o.state;if(++h.n%60===0)for(const k of ['jump','low','hiB','loB','heavy','proj','lows'])h[k]*=.85}
   if(aiScript(f,o,I))return I;const d=Math.abs(o.x-f.x),dir=o.x>f.x?1:-1,tow=dir>0?'r':'l',away=dir>0?'l':'r';const D=M.diff[f.idx],P=f.pers;
