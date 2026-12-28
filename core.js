@@ -58,6 +58,7 @@ function spriteFor0(f,M){
   if(st==='crouch')return 'crouch';
   if(st==='jump')return 'jump';
   if(st==='mur')return f.t<4?'crouch':'jump';
+  if(st==='roule')return 'crouch';
   if(st==='getup')return f.t<7?'down':'block';
   if(st==='dash')return f.dd>0?'walk':'block';
   if(st==='walk')return ((f.clock/9|0)%2)?'walk':'guard';
@@ -150,7 +151,7 @@ function startMove(M,f,key){f.run=0;const m=f.M[key];f.move=m;f.mkey=key;setS(f,
   M.fx('swing',{f,key});
 }
 // etats ou le combattant ne peut pas agir : le dernier bouton appuye est garde pour la sortie
-const SAUTM=12,PRIS={hit:1,launch:1,down:1,getup:1,bstun:1,mur:1};
+const SAUTM=12,PRIS={hit:1,launch:1,down:1,getup:1,bstun:1,mur:1,roule:1},ROULT=24,ROULD=175;
 const NEUTRAL={idle:1,walk:1,crouch:1,block:1};
 function numpad(f,inp){const fw=f.face>0?inp.r:inp.l,bk=f.face>0?inp.l:inp.r;const h=fw?6:bk?4:5;if(inp.d)return h===6?3:h===4?1:2;if(inp.u)return h===6?9:h===4?7:8;return h}
 function motion(f,re,win){const tp=f.taps.filter(x=>f.clock-x.t<=(win||16)).map(x=>x.d).join('');return re.test(tp)}
@@ -164,6 +165,7 @@ function envol(M,f,o,i){M.pads[i]=PADCD;f.pad=0;f.murX=f.x;{const s=i?-1:1,c=(ST
 function stepF(M,f,o,inp){
   if(f.state==='mur'){f.clock++;f.t++;f.inv=3;const T=VOLT,u=Math.min(1,f.t/T);if(f.vol){const e=Math.max(0,Math.min(1,(u-.12)/.5));f.x=f.murX+f.murD*e*e*(3-2*e);f.y=u<.36?-158*Math.sin(Math.PI/2*u/.36):u<.74?-158-5*Math.sin((u-.36)/.38*Math.PI):-158*(1-((u-.74)/.26)**2)}f.trail.push({x:f.x,y:f.y});if(f.trail.length>5)f.trail.shift();
     if(u>=1){f.y=0;f.vx=0;f.face=o.x>f.x?1:-1;setS(f,'idle');f.vol=0;M.shake=Math.max(M.shake,10);M.fx('atterri',{f,x:f.x})}return}
+  if(f.state==='roule'){f.clock++;f.t++;if(f.inv>0)f.inv--;if(f.scd>0)f.scd--;const e=q=>1-(1-q)*(1-q),lo=Math.max(40,M.cam-GW/2+40),hi=Math.min(STAGE-40,M.cam+GW/2-40);f.x=Math.max(lo,Math.min(hi,f.x+f.rd*ROULD*(e(f.t/ROULT)-e((f.t-1)/ROULT))));f.y=0;if(f.t>=ROULT){f.vx=0;f.face=o.x>f.x?1:-1;setS(f,'idle')}return}
   {const i=padDe(f);if(i>=0&&!M.pads[i]&&f.y>=0&&M.phase==='fight'&&(i?f.x>=o.x:f.x<=o.x)&&(NEUTRAL[f.state]||f.state==='bstun')){f.pad=(f.pad||0)+1;if(f.pad>=PADT){envol(M,f,o,i);return}}else f.pad=Math.max(0,(f.pad||0)-2)}
   if(f.seqT>0&&--f.seqT===0&&f.state!=='atk')f.seq='';
   f.clock++;f.t++;if(f.scd>0)f.scd--;if(!f.cpu){if(inp.u&&!f.uP&&!peek(inp,'J'))inp.buf.J=SAUTM;f.uP=inp.u}
@@ -200,7 +202,7 @@ function stepF(M,f,o,inp){
       break;
     case 'atk':runMove(M,f,o,inp);break;
     case 'hit':case 'bstun':if(f.state==='bstun'&&(inp.b||away))f.blockLow=!!inp.d;if(f.state==='hit'&&inp.b&&f.y>=0&&o.combo>=2&&f.t>=2){goBlock(f,inp);o.combo=0;f.cD=0;break}if(f.t>=f.stun&&inp.b&&f.y>=0){goBlock(f,inp);f.blockStart=-99}else if(f.t>=f.stun){if(f.state==='hit')f.inv=Math.max(f.inv,7);setS(f,'idle')}break;
-    case 'down':if(f.t>=(inp.l||inp.r||inp.u||inp.b||anyBtn(inp)||peek(inp,'D')||peek(inp,'J')?12:26)){setS(f,'getup');f.inv=18}break;
+    case 'down':if(f.t===5)f.rl=!f.cpu||Math.random()<.3;if(f.t>=5&&f.rl&&!f.ko&&M.phase==='fight'&&!!inp.l!==!!inp.r){f.rd=inp.r?1:-1;setS(f,'roule');f.inv=19;f.vx=f.rd*4;f.cD=0;o.combo=0;M.fx('dash',{f:Object.assign(Object.create(f),{dd:f.rd*fwd})});break}if(f.t>=(inp.l||inp.r||inp.u||inp.b||anyBtn(inp)||peek(inp,'D')||peek(inp,'J')?12:26)){setS(f,'getup');f.inv=18}break;
     case 'getup':if(f.t>=7)setS(f,'idle');break;
     case 'dazed':f.vx*=.8;break;
     case 'finisher':f.vx=0;break;
@@ -393,7 +395,7 @@ function ai0(M,f,o){
     if(P==='pat'&&f.aiPlan==='in'&&d<260&&Math.random()<.3)f.aiPlan='wait';
     if(h.proj>3&&d>230&&Math.random()<.3)f.aiPlan='jump';
   }
-  const p=f.aiPlan;const untouch=o.inv>0||o.state==='down'||o.state==='getup'||o.state==='ko'||(o.state==='launch'&&o.y<-40);
+  const p=f.aiPlan;const untouch=o.inv>0||o.state==='down'||o.state==='getup'||o.state==='roule'||o.state==='ko'||(o.state==='launch'&&o.y<-40);
   if(untouch&&p!=='in'&&p!=='out'&&p!=='jump'&&p!=='jatk'){if(d>140)I[tow]=1;else if(d<70)I[away]=1;return I}
   if(p==='in'){I[tow]=1;if(d>260&&Math.random()<.02*D&&f.state==='walk'){f.ldir=0;f.lastTap=dir>0?1:-1;f.tapT=f.clock}}
   if(p==='out')I[away]=1;
@@ -440,7 +442,7 @@ function stepMatch(M,in1,in2){
   const i1=act?(a.cpu?ai(M,a,b):in1):NOIN(),i2=act?(M.training?(M.dummy?dummyIn(M,b,a):NOIN()):b.cpu?ai(M,b,a):in2):NOIN();
   if(M.clock&1){stepF(M,a,b,i1);stepF(M,b,a,i2)}else{stepF(M,b,a,i2);stepF(M,a,b,i1)}
   // push apart
-  if(a.state!=='mur'&&b.state!=='mur'&&Math.abs(a.y-b.y)<100&&a.state!=='ko'&&b.state!=='ko'){const minD=28*(a.c.bw+b.c.bw),dx=b.x-a.x;if(Math.abs(dx)<minD){const s=(minD-Math.abs(dx))/2*(dx>=0?1:-1);a.x-=s;b.x+=s}}
+  if(a.state!=='mur'&&b.state!=='mur'&&a.state!=='roule'&&b.state!=='roule'&&Math.abs(a.y-b.y)<100&&a.state!=='ko'&&b.state!=='ko'){const minD=28*(a.c.bw+b.c.bw),dx=b.x-a.x;if(Math.abs(dx)<minD){const s=(minD-Math.abs(dx))/2*(dx>=0?1:-1);a.x-=s;b.x+=s}}
   updProjs(M);
   if(!NEUTRAL[b.state]&&b.state!=='atk'){}else if(b.state!=='hit')a.combo=0;
   if(!NEUTRAL[a.state]&&a.state!=='atk'){}else if(a.state!=='hit')b.combo=0;
