@@ -214,7 +214,7 @@ function startMove(M,f,key){f.run=0;const m=f.M[key];f.move=m;f.mkey=key;setS(f,
   if(key==='SC'){M.st.cmd[f.idx]++;M.fx('sp',{f})}
   if(key==='K'){M.fx('stance',{f})}
   if(key==='S'){f.meter-=SPC;M.st.sp[f.idx]++;M.fx('sp',{f})}
-  if(key==='U'){f.meter=0;M.st.ult[f.idx]++;if(!M.fast){M.cine=34;M.cineF=f}M.fx('ult',{f})}
+  if(key==='U'){f.meter=0;M.st.ult[f.idx]++;if(!M.fast){M.cine=24;M.cineF=f}M.fx('ult',{f})}
   if(m.inv0)f.inv=m.inv0;
   M.fx('swing',{f,key});
 }
@@ -338,11 +338,11 @@ function applyHit(M,f,o,m,dir){
   if(o.state==='atk'&&o.mkey==='K'&&o.t>=o.move.st&&o.t<o.move.st+o.move.ac&&!m.grab&&!m.isProj&&M.phase==='fight'){
     M.st.counters[o.idx]++;o.face=f.x>o.x?1:-1;startMove(M,o,'KC');o.inv=16;M.fx('counter',{f:o,o:f,kind:'stance'});applyHit(M,o,f,o.M.KC,o.face);o.hitThis=1;return}
   if(o.state==='block'&&!m.grab&&o.y>=0&&guardOk(o,m)&&o.clock-o.blockStart<=4&&!o.cpuParryBlock&&M.phase==='fight'){
-    M.st.parries[o.idx]++;o.meter=Math.min(100,o.meter+12);if(!m.isProj){setS(f,'hit');f.stun=20;f.vx=-dir*3}o.blockStart=-99;M.stop=M.fast?0:6;M.fx('parry',{f:o,o:f});return}
+    M.st.parries[o.idx]++;o.meter=Math.min(100,o.meter+12);if(!m.isProj){setS(f,'hit');f.stun=20;f.vx=-dir*3}o.blockStart=-99;M.stop=M.fast?0:4;M.fx('parry',{f:o,o:f});return}
   const blocking=(o.state==='block'||o.state==='bstun')&&!m.grab&&o.y>=0&&guardOk(o,m);
   if((o.state==='block'||o.state==='bstun')&&!blocking&&!m.grab)M.st.mixups[f.idx]++;
   let dmg=m.dmg;
-  if(blocking){if(m.lvl!=='L'&&m.lvl!=='H')o.hp-=dmg*.05;setS(o,'bstun');o.stun=m.bs||10;if(!m.isProj)f.blkd=1;o.vx=dir*(m.isProj?3:(m.lvl==='L'?1.4:(m.kb||4)*.3+.6));f.meter=Math.min(100,f.meter+3);o.meter=Math.min(100,o.meter+7);M.st.blocked[o.idx]++;if(M.training&&o.hp<=0)o.hp=1;M.stop=M.fast?0:2;M.fx('block',{f,o});if(o.hp<=0){o.hp=0;KO(M,f,o)}return}
+  if(blocking){if(m.lvl!=='L'&&m.lvl!=='H')o.hp-=dmg*.05;setS(o,'bstun');o.stun=m.bs||10;if(!m.isProj)f.blkd=1;o.vx=dir*(m.isProj?3:(m.lvl==='L'?1.4:(m.kb||4)*.3+.6));f.meter=Math.min(100,f.meter+3);o.meter=Math.min(100,o.meter+7);M.st.blocked[o.idx]++;if(M.training&&o.hp<=0)o.hp=1;M.stop=0;M.fx('block',{f,o});if(o.hp<=0){o.hp=0;KO(M,f,o)}return}
   if(m.grab&&o.y<0)return;
   let ch=false;if(o.state==='atk'&&o.move&&o.t<o.move.st&&!m.isProj){ch=true;dmg*=1.3;M.st.counters[f.idx]++}
   if(f.M.tip&&!m.isProj&&m.rng&&Math.abs(o.x-f.x)>hitDist(f,o,f.mkey)*.82){dmg*=1.15;M.st.tips[f.idx]++;M.fx('tip',{f,o})}
@@ -361,7 +361,7 @@ function applyHit(M,f,o,m,dir){
   if(ch)M.fx('counter',{f,o,kind:'hit'});
   if(!m.isProj&&Math.abs(o.x-f.x)<110&&!((f.mkey==='L'||f.mkey==='H')&&f.seq.length<3))f.vx-=dir*(m.lvl==='L'?1.4:2.6);
   const big=m.lvl!=='L';
-  M.stop=M.fast?0:(m.lvl==='L'?1:m.lvl==='H'?3:m.multi?2:5);M.shake=Math.max(M.shake,m.lvl==='L'?2.5:m.lvl==='H'?9:7);
+  M.stop=M.fast?0:(m.lvl==='L'?0:m.lvl==='H'?2:m.multi?0:3);M.shake=Math.max(M.shake,m.lvl==='L'?2.5:m.lvl==='H'?9:7);
   M.fx('hit',m.isProj?{f,o,lvl:m.lvl}:{f,o,lvl:m.lvl,x:f.cx,y:f.cy});
   if(M.training&&o.hp<=0)o.hp=1;
   if(o.hp<=0){o.hp=0;KO(M,f,o)}
