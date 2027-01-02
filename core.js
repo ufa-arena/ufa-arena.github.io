@@ -201,6 +201,7 @@ function mkF(c,x,face,cpu,idx){return{c,M:mkMoves(c),idx,x,y:0,vx:0,vy:0,face,hp
 const NOIN=()=>({l:0,r:0,u:0,d:0,b:0,buf:{}});
 function take(i,k){if(i.buf[k]>0){i.buf[k]=0;return true}return false}
 function peek(i,k){return i.buf[k]>0}
+for(const c of CH)c.hp=Math.round(c.hp*1.25);
 function newMatch(c1,c2,arena,o){o=o||{};
   const PERS=['agg','pat','ctr'];const M={pads:[0,0],need:o.manches||2,training:!!o.training,dummy:o.dummy||null,p:[mkF(c1,STAGE/2-160,1,!!o.cpu1,0),mkF(c2,STAGE/2+160,-1,o.cpu2!==false,1)],projs:[],round:1,timer:60*60,phase:'intro',phaseT:0,cam:STAGE/2,stop:0,shake:0,slow:0,cine:0,cineF:null,arena,over:false,winner:null,clock:0,fast:!!o.fast,
     diff:[o.diff1||1,o.diff2||1],fx:o.fx||(()=>{}),comboShow:null,ann:'round',lastRoundWinner:null,
@@ -333,8 +334,9 @@ function inRange(f,o,m,M){
   f.cx=f.face>0?Math.max(f.x+14,Math.min(x1,near+8)):Math.min(f.x-14,Math.max(x1,near-8));f.cy=Math.max(6,Math.min(b[2],tp.hi-f.y));
   return true;
 }
-function guardOk(o,m){if(o.gb)return !(m.sweep&&!o.blockLow);return !(m.low&&!o.blockLow)&&!(m.high&&o.blockLow)}
+function guardOk(o,m){if(o.gb)return !(m.sweep&&!o.blockLow)&&!(m.high&&o.blockLow);return !(m.low&&!o.blockLow)&&!(m.high&&o.blockLow)}
 function applyHit(M,f,o,m,dir){
+  if(M.gong)return;
   if(o.state==='atk'&&o.mkey==='K'&&o.t>=o.move.st&&o.t<o.move.st+o.move.ac&&!m.grab&&!m.isProj&&M.phase==='fight'){
     M.st.counters[o.idx]++;o.face=f.x>o.x?1:-1;startMove(M,o,'KC');o.inv=16;M.fx('counter',{f:o,o:f,kind:'stance'});applyHit(M,o,f,o.M.KC,o.face);o.hitThis=1;return}
   if(o.state==='block'&&!m.grab&&o.y>=0&&guardOk(o,m)&&o.clock-o.blockStart<=4&&!o.cpuParryBlock&&M.phase==='fight'){
@@ -461,7 +463,7 @@ function ai0(M,f,o){
     if(f.aiSkR<.78*D&&sky.life<10){I.b=1;f.cpuParryBlock=1;f.aiHold=3;f.aiLow=0;return I}}
   if(f.aiHold>0){f.aiHold--;I.b=1;if(f.aiLow)I.d=1;if(!f.aiHold)f.cpuParryBlock=0;return I}
   if(D>=1.58&&f.state==='atk'&&f.hitThis&&f.t>=f.move.st&&(f.meter>=100||f.meter>=SPC&&!f.scd&&f.seq.length>1)&&f.mkey!=='S'&&f.mkey!=='U'&&d<190&&o.state!=='bstun'){I.buf.S=2;f.aiQ=null;return I}
-  if(f.aiQ&&f.aiQ.length){if(f.state==='atk'&&f.hitThis&&f.t>=f.move.st){I.buf[f.aiQ.shift()]=1;return I}if(NEUTRAL[f.state]&&f.aiQ.length===3){if(d<reach(f,o,f.aiQ[0])-4){I.buf[f.aiQ.shift()]=1}else I[tow]=1;return I}if(f.state!=='atk')f.aiQ=null;else return I}
+  if(f.aiQ&&f.aiQ.length){if(f.state==='atk'&&f.hitThis&&f.t>=f.move.st+(D<1.1?3:0)){I.buf[f.aiQ.shift()]=1;return I}if(NEUTRAL[f.state]&&f.aiQ.length===3){if(d<reach(f,o,f.aiQ[0])-4){I.buf[f.aiQ.shift()]=1}else I[tow]=1;return I}if(f.state!=='atk')f.aiQ=null;else return I}
   if(threat&&NEUTRAL[f.state]&&o.state==='atk'&&Math.abs(o.x-f.x)<165&&o.t<o.move.st-2&&Math.random()<.015*D){f.aiS=scriptFor('214','H');aiScript(f,o,I);return I}
   if(o.state==='atk'){const id=o.clock-o.t;if(f.aiSeen!==id){f.aiSeen=id;f.aiRoll=Math.random()}}else if(M.clock%20===0)f.aiRoll=Math.random();
   const slow=o.state==='atk'&&o.move&&o.move.st>=5,react=o.state!=='atk'||(slow?o.t>=Math.min(6,o.move.st-1):true);
@@ -505,6 +507,7 @@ function dummyIn(M,f,o){const I=NOIN(),d=Math.abs(o.x-f.x),tow=o.x>f.x?'r':'l';
   if(f.state==='jump'&&f.vy>0&&M.dummy==='jump')I.buf.H=1;
   return I}
 function resetRound(M){
+  M.gong=0;M.egal=0;
   const [a,b]=M.p;
   for(const f of [a,b]){f.hp=f.c.hp;f.hpShow=f.hp;f.psn=0;f.fdr=0;f.y=0;f.vx=0;f.vy=0;f.state='idle';f.t=0;f.ko=0;f.combo=0;f.chain=0;f.taps=[];f.aiFinT=0;f.aiFinDone=0;f.aiS=null;f.noJump=0;f.inv=0;f.alpha=1;f.scd=0;f.pad=0;f.vol=0;f.trail=[]}
   M.pads=[0,0];
@@ -536,7 +539,7 @@ function stepMatch(M,in1,in2){
   const mid=(a.x+b.x)/2;{const w=(Math.max(GW/2,Math.min(STAGE-GW/2,mid))-M.cam)*.15,v=M.cv||0;M.cv=w*v<0?w:Math.abs(w)<Math.abs(v)?w:v+Math.max(-1.3,Math.min(1.3,w-v));M.cam+=M.cv}
   if(M.comboShow&&--M.comboShow.t<=0)M.comboShow=null;
   if(M.phase==='intro'){if(M.phaseT===62)M.ann='fight';if(M.phaseT>=100){M.phase='fight';M.ann=null}}
-  else if(M.phase==='fight'){if(M.training){M.timer=99*60;for(const f of M.p)if(NEUTRAL[f.state]&&M.p[f.idx^1].combo===0&&f.t>40&&f.hp<f.c.hp)f.hp=Math.min(f.c.hp,f.hp+1.5)}M.timer--;if(M.timer<=0){M.timer=0;M.st.timeouts++;const w=a.hp/a.c.hp>=b.hp/b.c.hp?a:b,l=w===a?b:a;M.phase='ko';M.phaseT=0;M.ann='time';w.wins++;M.lastRoundWinner=w;M.fx('timeup',{})}}
+  else if(M.phase==='fight'){if(M.training){M.timer=99*60;for(const f of M.p)if(NEUTRAL[f.state]&&M.p[f.idx^1].combo===0&&f.t>40&&f.hp<f.c.hp)f.hp=Math.min(f.c.hp,f.hp+1.5)}M.timer--;if(M.timer<=0){M.timer=0;const ra=a.hp/a.c.hp,rb=b.hp/b.c.hp,eg=Math.abs(ra-rb)<1e-4;if(eg&&(M.egal=(M.egal||0)+1)<4){M.timer=600;M.fx('egalite',{});return}M.st.timeouts++;M.gong=1;const w=eg?M.p[Math.random()*2|0]:ra>rb?a:b,l=w===a?b:a;M.phase='ko';M.phaseT=0;M.ann='time';w.wins++;M.lastRoundWinner=w;M.fx('timeup',{})}}
   else if(M.phase==='ko'){
     if(M.phaseT===2&&M.ann!=='time')M.ann='ko';
     if(M.phaseT===70){const w=M.lastRoundWinner;if(w.state!=='ko'){setS(w,'win')}M.ann=w.wins>=M.need?'victory':'roundwin'}
